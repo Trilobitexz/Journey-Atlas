@@ -128,5 +128,65 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionRequired": true
+  },
+  {
+    "cityId": "siem-reap",
+    "spotName": "巴肯寺",
+    "fileName": "Phnom Bakheng temple at Angkor, Cambodia.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Phnom_Bakheng_temple_at_Angkor%2C_Cambodia.jpg/960px-Phnom_Bakheng_temple_at_Angkor%2C_Cambodia.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Satdeep Gill",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "oxford",
+    "spotName": "聖母玛利亞大學教堂",
+    "fileName": "University Church of St Mary the Virgin.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/University_Church_of_St_Mary_the_Virgin.jpg/500px-University_Church_of_St_Mary_the_Virgin.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "pettifoggist",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "seville",
+    "spotName": "西班牙廣場 (塞维利亞)",
+    "fileName": "Plaza de España de Sevilla.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Plaza_de_Espa%C3%B1a_de_Sevilla.jpg/960px-Plaza_de_Espa%C3%B1a_de_Sevilla.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Glauka",
+    "license": "CC BY-SA 3.0 Spain",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "bergen",
+    "spotName": "十字架堂 (卑爾根)",
+    "fileName": "Korskirken, Bergen.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Korskirken%2C_Bergen.jpg/960px-Korskirken%2C_Bergen.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Thomasg74",
+    "license": "CC BY-SA 3.0 Norway",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/no",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "valencia",
+    "spotName": "瓦倫西亞美術館",
+    "fileName": "Valencia - Museu de Belles Arts 2.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Valencia_-_Museu_de_Belles_Arts_2.jpg/960px-Valencia_-_Museu_de_Belles_Arts_2.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Zarateman",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attributionRequired": false
+  },
+  {
+    "cityId": "arequipa",
+    "spotName": "聖卡塔莉娜修道院",
+    "fileName": "Convento de Santa Catalina de Arequipa.jpg",
+    "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Convento_de_Santa_Catalina_de_Arequipa.jpg/960px-Convento_de_Santa_Catalina_de_Arequipa.jpg",
+    "author": "Fatima Flores",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionRequired": true
   }
 ]

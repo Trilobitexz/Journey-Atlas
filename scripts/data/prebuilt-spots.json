@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:55:25.720Z",
+  "generatedAt": "2026-11-29T17:03:51.452Z",
   "source": "Chinese and English Wikipedia geosearch with Wikidata fallback; city coordinates from project gazetteer or Nominatim",
   "validation": {
     "minimumSpotsPerCity": 3,
@@ -9188,15 +9188,16 @@
           "summary": "巴肯寺（高棉語：ប្រាសាទភ្នំបាខែង，羅馬化：Phnom Bakheng）是柬埔寨吳哥古跡中供奉濕婆的印度教寺廟。它是9世紀時吳哥王朝國王耶輸跋摩一世建都吳哥後在巴肯山上建立的寺廟。 如今，巴肯寺是一個受歡迎的旅遊景點，該棟寺廟的景關可以可以欣賞到位於東南約1.5公里的寺廟吳哥窟的日落美景，然而近年來，大量遊客的到訪及破壞使金邊巴肯寺成為吳哥遺跡最受威脅的古蹟之一。",
           "note": "巴肯寺（高棉語：ប្រាសាទភ្នំបាខែង，羅馬化：Phnom Bakheng）是柬埔寨吳哥古跡中供奉濕婆的印度教寺廟。它是9世紀時吳哥王朝國王耶輸跋摩一世建都吳哥後在巴肯山上建立的寺廟。 如今，巴肯寺是一個受歡迎的旅遊景點，該棟寺廟的景關可以可以欣賞到位於東南約1.5公里的寺廟吳哥窟的日落美景，然而近年來，大量遊客的到訪及破壞使金邊巴肯寺成為吳哥遺跡最受威脅的古蹟之一。",
           "description": "巴肯寺（高棉語：ប្រាសាទភ្នំបាខែង，羅馬化：Phnom Bakheng）是柬埔寨吳哥古跡中供奉濕婆的印度教寺廟。它是9世紀時吳哥王朝國王耶輸跋摩一世建都吳哥後在巴肯山上建立的寺廟。 如今，巴肯寺是一個受歡迎的旅遊景點，該棟寺廟的景關可以可以欣賞到位於東南約1.5公里的寺廟吳哥窟的日落美景，然而近年來，大量遊客的到訪及破壞使金邊巴肯寺成為吳哥遺跡最受威脅的古蹟之一。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Phnom_Bakheng_temple_at_Angkor%2C_Cambodia.jpg/960px-Phnom_Bakheng_temple_at_Angkor%2C_Cambodia.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Phnom_Bakheng_temple_at_Angkor%2C_Cambodia.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E8%82%AF%E5%AF%BA",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 6.95,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Phnom Bakheng temple at Angkor, Cambodia.jpg · Satdeep Gill · CC BY-SA 4.0",
+          "imageArtist": "Satdeep Gill",
+          "imageLicense": "CC BY-SA 4.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true
         },
         {
           "name": "吳哥古跡",
@@ -11261,15 +11262,16 @@
           "summary": "聖母玛利亞大學教堂（University Church of St Mary the Virgin）是牛津最大的本堂，位於牛津中心高街北側，北側是拉德克利夫廣場，周圍被牛津大學建築環繞。 該堂的尖顶被一些教會歷史學家稱為英格蘭最美麗的尖顶之一。其13世紀的鐘樓向公眾收費開放，登塔可欣赏牛津中心區景色。",
           "note": "聖母玛利亞大學教堂（University Church of St Mary the Virgin）是牛津最大的本堂，位於牛津中心高街北側，北側是拉德克利夫廣場，周圍被牛津大學建築環繞。 該堂的尖顶被一些教會歷史學家稱為英格蘭最美麗的尖顶之一。其13世紀的鐘樓向公眾收費開放，登塔可欣赏牛津中心區景色。",
           "description": "聖母玛利亞大學教堂（University Church of St Mary the Virgin）是牛津最大的本堂，位於牛津中心高街北側，北側是拉德克利夫廣場，周圍被牛津大學建築環繞。 該堂的尖顶被一些教會歷史學家稱為英格蘭最美麗的尖顶之一。其13世紀的鐘樓向公眾收費開放，登塔可欣赏牛津中心區景色。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/University_Church_of_St_Mary_the_Virgin.jpg/500px-University_Church_of_St_Mary_the_Virgin.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:University_Church_of_St_Mary_the_Virgin.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%AF%8D%E7%8E%9B%E5%88%A9%E4%BA%9A%E5%A4%A7%E5%AD%A6%E6%95%99%E5%A0%82",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 0.17,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "University Church of St Mary the Virgin.jpg · pettifoggist · CC BY-SA 2.0",
+          "imageArtist": "pettifoggist",
+          "imageLicense": "CC BY-SA 2.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "attributionRequired": true
         },
         {
           "name": "拉德克利夫廣場",
@@ -16040,11 +16042,16 @@
           "summary": "西班牙廣場（Plaza de España）是西班牙塞维利亞最容易確認的建築物，西班牙摩爾復興建築的缩影。塞维利亞在1929年主辦了西美展览，為此在玛利亞路易莎公園的邊缘興建目前的西班牙廣場，舉行西班牙的工業和技術展览。 該廣場是一個巨大的半圆形，連續不斷的建築環繞着廣場邊缘，可通過有许多美麗橋梁的護城河到達。",
           "note": "西班牙廣場（Plaza de España）是西班牙塞维利亞最容易確認的建築物，西班牙摩爾復興建築的缩影。塞维利亞在1929年主辦了西美展览，為此在玛利亞路易莎公園的邊缘興建目前的西班牙廣場，舉行西班牙的工業和技術展览。 該廣場是一個巨大的半圆形，連續不斷的建築環繞着廣場邊缘，可通過有许多美麗橋梁的護城河到達。",
           "description": "西班牙廣場（Plaza de España）是西班牙塞维利亞最容易確認的建築物，西班牙摩爾復興建築的缩影。塞维利亞在1929年主辦了西美展览，為此在玛利亞路易莎公園的邊缘興建目前的西班牙廣場，舉行西班牙的工業和技術展览。 該廣場是一個巨大的半圆形，連續不斷的建築環繞着廣場邊缘，可通過有许多美麗橋梁的護城河到達。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E7%8F%AD%E7%89%99%E5%B9%BF%E5%9C%BA_(%E5%A1%9E%E7%BB%B4%E5%88%A9%E4%BA%9A)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Plaza_de_Espa%C3%B1a_de_Sevilla.jpg/960px-Plaza_de_Espa%C3%B1a_de_Sevilla.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_de_Sevilla.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E7%8F%AD%E7%89%99%E5%B9%BF%E5%9C%BA_(%E5%A1%9E%E7%BB%B4%E5%88%A9%E4%BA%9A)",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 1.49
+          "distanceKm": 1.49,
+          "imageAttribution": "Plaza de España de Sevilla.jpg · Glauka · CC BY-SA 3.0 Spain",
+          "imageArtist": "Glauka",
+          "imageLicense": "CC BY-SA 3.0 Spain",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es",
+          "attributionRequired": true
         }
       ]
     },
@@ -16107,11 +16114,16 @@
           "summary": "瓦倫西亞美術館（華倫西亞語：Museu de Belles Arts de València；西班牙語：Museo de Bellas Artes de Valencia）是位於西班牙瓦倫西亞的一家美術館，成立於1913年，收藏有大約2,000件美術品，大多是14至17世紀的作品。博物館所在的建築是聖庇護五世宮，修建於17至18世紀。",
           "note": "瓦倫西亞美術館（華倫西亞語：Museu de Belles Arts de València；西班牙語：Museo de Bellas Artes de Valencia）是位於西班牙瓦倫西亞的一家美術館，成立於1913年，收藏有大約2,000件美術品，大多是14至17世紀的作品。博物館所在的建築是聖庇護五世宮，修建於17至18世紀。",
           "description": "瓦倫西亞美術館（華倫西亞語：Museu de Belles Arts de València；西班牙語：Museo de Bellas Artes de Valencia）是位於西班牙瓦倫西亞的一家美術館，成立於1913年，收藏有大約2,000件美術品，大多是14至17世紀的作品。博物館所在的建築是聖庇護五世宮，修建於17至18世紀。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%80%AB%E8%A5%BF%E4%BA%9E%E7%BE%8E%E8%A1%93%E9%A4%A8",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Valencia_-_Museu_de_Belles_Arts_2.jpg/960px-Valencia_-_Museu_de_Belles_Arts_2.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Valencia_-_Museu_de_Belles_Arts_2.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%80%AB%E8%A5%BF%E4%BA%9E%E7%BE%8E%E8%A1%93%E9%A4%A8",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 1.13
+          "distanceKm": 1.13,
+          "imageAttribution": "Valencia - Museu de Belles Arts 2.jpg · Zarateman · CC0 1.0",
+          "imageArtist": "Zarateman",
+          "imageLicense": "CC0 1.0",
+          "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
         },
         {
           "name": "索菲亞王後藝術歌劇院",
@@ -16746,15 +16758,16 @@
           "summary": "十字架堂（挪威語：Korskirken）是挪威卑爾根的一座路德宗教堂，位於市中心瓦根海湾（Vågen）東側。卑爾根教區.該堂建於1150年，能容纳600人。 2002年以後，該堂已並入其他堂會，但每天仍對外開放，配備人員，讓人们體驗靜默、點蜡烛、交谈、禮拜或聽音樂。",
           "note": "十字架堂（挪威語：Korskirken）是挪威卑爾根的一座路德宗教堂，位於市中心瓦根海湾（Vågen）東側。卑爾根教區.該堂建於1150年，能容纳600人。 2002年以後，該堂已並入其他堂會，但每天仍對外開放，配備人員，讓人们體驗靜默、點蜡烛、交谈、禮拜或聽音樂。",
           "description": "十字架堂（挪威語：Korskirken）是挪威卑爾根的一座路德宗教堂，位於市中心瓦根海湾（Vågen）東側。卑爾根教區.該堂建於1150年，能容纳600人。 2002年以後，該堂已並入其他堂會，但每天仍對外開放，配備人員，讓人们體驗靜默、點蜡烛、交谈、禮拜或聽音樂。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Korskirken%2C_Bergen.jpg/960px-Korskirken%2C_Bergen.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korskirken%2C_Bergen.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%8D%81%E5%AD%97%E6%9E%B6%E5%A0%82_(%E5%8D%91%E5%B0%94%E6%A0%B9)",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 0.12,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Korskirken, Bergen.jpg · Thomasg74 · CC BY-SA 3.0 Norway",
+          "imageArtist": "Thomasg74",
+          "imageLicense": "CC BY-SA 3.0 Norway",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/no",
+          "attributionRequired": true
         },
         {
           "name": "漢薩博物館",
@@ -18302,9 +18315,14 @@
           "sourceLabel": "Santa Catalina Monastery",
           "note": "聖卡塔莉娜修道院位於秘魯阿雷基帕歷史中心，創建於1579年，是一座多明我會修女修道院。封閉式院區保存殖民時期的火山凝灰岩建築、庭院與藝術收藏，並屬於2000年列入 UNESCO 世界遺產的阿雷基帕歷史中心。",
           "description": "聖卡塔莉娜修道院位於秘魯阿雷基帕歷史中心，創建於1579年，是一座多明我會修女修道院。封閉式院區保存殖民時期的火山凝灰岩建築、庭院與藝術收藏，並屬於2000年列入 UNESCO 世界遺產的阿雷基帕歷史中心。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://en.wikipedia.org/wiki/Monastery_of_Santa_Catalina_de_Siena,_Arequipa",
-          "distanceKm": 0.43
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Convento_de_Santa_Catalina_de_Arequipa.jpg/960px-Convento_de_Santa_Catalina_de_Arequipa.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Convento_de_Santa_Catalina_de_Arequipa.jpg",
+          "distanceKm": 0.43,
+          "imageAttribution": "Convento de Santa Catalina de Arequipa.jpg · Fatima Flores · CC BY-SA 4.0",
+          "imageArtist": "Fatima Flores",
+          "imageLicense": "CC BY-SA 4.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true
         },
         {
           "name": "阿雷基帕武器廣場",

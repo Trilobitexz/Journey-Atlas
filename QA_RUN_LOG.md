@@ -309,3 +309,12 @@
 - `node scripts/audit-city-spots.mjs` 通過：839 筆 AI 候選均有來源、有效座標及至少 40 字介紹；200 城每城至少 3 筆；來源、座標、介紹、距離及景點類型問題均為 0。圖片作者／授權／來源頁缺漏 0。
 - `node scripts/enrich-image-attributions.mjs --check`、`node scripts/smoke-ai-planning.mjs`、`node scripts/seed-city-catalog.mjs --validate-only`、套用腳本語法與 JSON 格式檢查通過；匯入前驗證未連線 Firebase、未寫入 Firestore。v139 本地資源與 Service Worker 版號一致；`git diff --check` 通過。
 - GitHub Pages workflow #114（run `46286894934`）以提交 `b2b3cbd` 成功發布；正式頁可載入，遠端 `index.html` 資源查詢參數為 v139。
+
+
+## v140 第二批 Commons 圖片與完整性回歸
+
+- 核對並新增 6 張 Commons 圖片：暹粒巴肯寺、牛津聖母瑪利亞大學教堂、塞維亞西班牙廣場、卑爾根十字架堂、瓦倫西亞美術館、阿雷基帕聖卡塔莉娜修道院。逐筆確認檔案頁的景點描述、縮圖、作者與授權；授權資料保留在精選清單及預建目錄。卑爾根聖喬治堂候選是室內近照，本輪未用作景點封面。
+- 預建資料仍為 200 城、839 筆景點；可核實圖片由 787 張增至 793 張，分類替代圖由 52 筆降至 46 筆。
+- `node scripts/audit-city-spots.mjs` 通過：839 筆合格 AI 候選全部具來源、有效座標、分類與 40 字以上介紹；200 城每城至少 3 筆；缺來源、介紹、座標、超距、非景點、重複名稱及城市中心錯置皆為 0。
+- `node scripts/smoke-ai-planning.mjs`、`node scripts/enrich-image-attributions.mjs --check`（793 張，缺署名 0）、`node scripts/seed-city-catalog.mjs --validate-only` 均通過。Firestore 匯入驗證未連線 Firebase、未寫入 Firestore；未以登入帳戶呼叫真實 Firebase AI Logic。
+- 本地網站資源與 Service Worker 快取升至 v140；`git diff --check` 通過。正式部署結果待本輪推送後確認。
