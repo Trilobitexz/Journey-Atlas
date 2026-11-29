@@ -307,4 +307,5 @@
 - 對照 Commons 檔案頁逐筆核對景點、縮圖、作者及授權，補入 13 張合適圖片；新增精選清單與冪等套用腳本，直接使用 Commons 縮圖網址，並保留每張圖片的來源頁與授權資訊。明確標示不具自由全景拍攝許可的釜山塔圖片未採用。
 - `node scripts/apply-curated-wikimedia-images.mjs` 可重複執行；`node scripts/build-city-spot-data.mjs` 清理 0 筆並重建 200 城、839 筆離線景點資料。合格圖片由 774 張增至 787 張，分類替代圖由 65 筆降至 52 筆。
 - `node scripts/audit-city-spots.mjs` 通過：839 筆 AI 候選均有來源、有效座標及至少 40 字介紹；200 城每城至少 3 筆；來源、座標、介紹、距離及景點類型問題均為 0。圖片作者／授權／來源頁缺漏 0。
-- `node scripts/enrich-image-attributions.mjs --check`、`node scripts/smoke-ai-planning.mjs`、`node scripts/seed-city-catalog.mjs --validate-only`、套用腳本語法與 JSON 格式檢查通過；匯入前驗證未連線 Firebase、未寫入 Firestore。v139 本地資源與 Service Worker 版號一致；`git diff --check` 通過。正式部署待推送後確認。
+- `node scripts/enrich-image-attributions.mjs --check`、`node scripts/smoke-ai-planning.mjs`、`node scripts/seed-city-catalog.mjs --validate-only`、套用腳本語法與 JSON 格式檢查通過；匯入前驗證未連線 Firebase、未寫入 Firestore。v139 本地資源與 Service Worker 版號一致；`git diff --check` 通過。
+- GitHub Pages workflow #114（run `46286894934`）以提交 `b2b3cbd` 成功發布；正式頁可載入，遠端 `index.html` 資源查詢參數為 v139。
