@@ -300,4 +300,4 @@
 - 發現規劃介面顯示景點來源時自行檢查網址，只驗證 HTTP(S) 與 hostname；其他 AI 資料流程使用的共用驗證器還會拒絕網址內嵌帳號或密碼，兩處結果不一致。
 - 規劃介面來源解析現在直接使用 `SpotTextService.isValidHttpUrl`；有效來源照常顯示，格式不正確或含帳密的網址不會當作可追溯來源。
 - AI smoke 覆蓋一般 HTTPS 來源可解析及憑證網址遭拒；既有行程來源、停留時間及 AI 輸出核驗案例仍通過。完整資料稽核通過：200 城、839 筆候選，來源、座標、介紹缺漏及其他待檢問題皆 0；Firestore budget allowlist 200 城一致。
-- `node --check`（plannerView.js、smoke-ai-planning.mjs、sw.js）與 `git diff --check` 通過；`index.html`、`sw.js` 和 Service Worker 快取名統一升至 v138。部署狀態待本次推送後核實。
+- `node --check`（plannerView.js、smoke-ai-planning.mjs、sw.js）與 `git diff --check` 通過；`index.html`、`sw.js` 和 Service Worker 快取名統一升至 v138。GitHub Pages workflow run `46284918055` 對應提交 `164015a` 並成功；正式頁回應 HTTP 200、標題正確且載入 v138。
