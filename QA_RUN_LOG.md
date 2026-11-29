@@ -287,3 +287,10 @@
 - 移除固定分鐘估算，改為提示依地圖路線確認；城市交通指南不再給無來源的分鐘範圍。複製的行程文字附每站 Google Maps 路線及即時查詢交通時間的提示。
 - `node scripts/smoke-ai-planning.mjs` 通過；回歸案例確認行程不含未核實的分鐘區間，含交通時間提示、地圖路線及景點資料來源。`node scripts/audit-city-spots.mjs` 通過：200 城、839 筆合格景點，來源、座標、介紹缺漏皆 0。`node scripts/sync-firestore-budget-rules.mjs --check` 通過，200 城白名單一致。
 - `node --check`（plannerView.js、smoke-ai-planning.mjs、sw.js）、`git diff --check` 通過；`index.html` 與 Service Worker 資源查詢／快取名稱統一升至 v136。GitHub Pages workflow run `46282869447` 對應提交 `c097936` 並成功；正式頁回應 HTTP 200、標題正確且載入 v136。Firebase 規則未部署。
+
+## v137 停留時間來源與 AI 備註核驗
+
+- 發現沒有 `visitHours` 資料的景點仍以 2 小時作為預設建議；AI 每日主題、備註與路線理由雖在提示中禁止猜測具體營業、預約、價格和交通資訊，顯示前卻沒有再檢查模型輸出。
+- 停留時長只有同時具備合理數值與專屬有效 HTTP(S) 來源連結時才顯示；否則清楚標示尚無可追溯來源。AI 主題、備註及路線理由若包含未核實的時刻、時長、費用、營業／休館、票價或預約陳述，改用不含具體營運資料的安全文字；複製行程使用相同處理。
+- AI smoke 覆蓋未附停留來源時不提供時數、有附有效來源時保留時數、無效來源拒絕，以及不安全時間／營業／票價主題與備註回退；既有路線連結與景點來源回歸仍通過。
+- 網站資源與 Service Worker 快取升至 v137；部署狀態待本次推送後核實。Firebase 規則未部署。

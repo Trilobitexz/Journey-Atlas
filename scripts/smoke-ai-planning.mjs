@@ -81,19 +81,44 @@ const itinerarySpots = [
 ];
 const itineraryCity = { id: "itinerary-key-test", name: "測試城市", spots: itinerarySpots };
 const reorderedItineraryCity = { ...itineraryCity, spots: [...itinerarySpots].reverse() };
+storedItineraryJson = JSON.stringify({
+  "itinerary-key-test": {
+    "1Meta": [{
+      theme: "停留 2 小時的博物館探索",
+      note: "景點停留 2 小時，交通時間約 30 分鐘。",
+      routingRationale: "博物館每天 09:00 開放，門票 200 元。"
+    }]
+  }
+});
 const itineraryText = sandbox.window.PlannerView.getItineraryText(itineraryCity, 1);
 const travelTimeLabel = sandbox.window.PlannerView.getTravelTimeGuidance();
 const itineraryRoutes = itineraryText.split("\n").filter(line => line.startsWith("地圖路線：")).map(line => new URL(line.slice("地圖路線：".length)));
 const itinerarySources = itineraryText.split("\n").filter(line => line.startsWith("資料來源："));
+const sourcedVisitDuration = sandbox.window.PlannerView.getSourcedVisitDuration({
+  visitHours: 2, visitHoursSourceUrl: "https://example.org/visit-hours", visitHoursSourceLabel: "停留時間來源"
+});
 if (/\d+\s*[-–]\s*\d+\s*分鐘/.test(itineraryText)
+  || itineraryText.includes("2 小時")
+  || !itineraryText.includes("抵達與城市暖身")
+  || itineraryText.includes("30 分鐘")
+  || itineraryText.includes("09:00")
+  || itineraryText.includes("200 元")
+  || !itineraryText.includes("以抵達時間為準，可將晚餐改為附近簡單用餐。")
+  || !itineraryText.includes("依景點清單安排；實際位置與地圖路線請再確認。")
+  || sandbox.window.PlannerView.getSafeItineraryNarrative("交通約三十分鐘，停留兩小時。", "安全提示") !== "安全提示"
+  || sandbox.window.PlannerView.getSafeItineraryNarrative("依旅遊偏好與景點座標安排，預留休息時間。", "安全提示") !== "依旅遊偏好與景點座標安排，預留休息時間。"
   || travelTimeLabel !== "交通時間以地圖路線為準"
   || !itineraryText.includes("請依地圖查詢可用路線與實際時間")
   || !itineraryText.includes("交通時間：請依地圖即時路線確認")
   || itineraryRoutes.length !== 2
   || itineraryRoutes[1].searchParams.get("origin") !== "Riverside Garden 測試城市"
   || itineraryRoutes[1].searchParams.get("destination") !== "Central Museum 測試城市"
-  || itinerarySources.length !== 2) {
-  throw new Error("An itinerary included an unsupported travel-time estimate or omitted its usable map route.");
+  || itinerarySources.length !== 2
+  || sandbox.window.PlannerView.getSourcedVisitDuration(itinerarySpots[0]) !== null
+  || sourcedVisitDuration?.hours !== 2
+  || sourcedVisitDuration?.source?.url !== "https://example.org/visit-hours"
+  || sandbox.window.PlannerView.getSourcedVisitDuration({ visitHours: 2, visitHoursSourceUrl: "https://" }) !== null) {
+  throw new Error("An itinerary included unverified operational details or visit duration, or omitted sourced routes and citations.");
 }
 const emptyDays = Array.from({ length: 5 }, () => []);
 const aiMeta = Array.from({ length: 5 }, () => ({ theme: "城市探索", note: "預留交通時間。" }));

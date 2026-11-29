@@ -16,6 +16,8 @@ function getPlannerSource(spot) {
   }
 }
 
+const UNVERIFIED_ITINERARY_DETAIL_PATTERN = /(?:\b\d{1,2}[:：]\d{2}\b|\d+(?:[.,]\d+)?(?:\s*[-–~至]\s*\d+(?:[.,]\d+)?)?\s*(?:分鐘|分|小時|元|美元|日圓|台幣|公里|公尺|km|minutes?|hours?|dollars?|USD|TWD|JPY)(?![A-Za-z])|(?:[零〇一二兩三四五六七八九十百千]+)\s*(?:分鐘|分|小時|元|美元|日圓|台幣|公里|公尺)|(?:上午|下午|早上|晚上|傍晚)?[零〇一二兩三四五六七八九十\d]{1,4}\s*(?:點|時)|營業時間|開放時間|休館(?:日)?|閉館|關閉|票價|門票|入場費|預約|訂位|交通時間|車程|營業中|暫停營業|已開放|已關閉|免費入場|reservation required|ticket price|\bopen daily\b)/i;
+
 function normalizePlannerDate(value) {
   const date = String(value || "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return "";
@@ -911,21 +913,21 @@ window.PlannerView = {
       const canOptimize = validCoordinateCount >= 3 && Boolean(this.getItineraryCoordinate(city, orderedSpots[0]?.spot));
       const load = orderedSpots.length <= 2 ? "輕鬆" : orderedSpots.length <= 4 ? "適中" : "偏滿";
       return `<details class="itinerary-day-card" data-itinerary-day="${dayIndex}" ${dayIndex === openDayIndex ? "open" : ""}>
-        <summary class="itinerary-day-summary"><strong>Day ${dayIndex + 1}${aiDayPlans[dayIndex]?.date ? ` · ${escapePlannerText(formatPlannerDate(aiDayPlans[dayIndex].date))}` : ""}</strong><span>${escapePlannerText(aiDayPlans[dayIndex]?.theme || day.theme)}</span><small>${orderedSpots.length} 個景點・${load}</small></summary>
-        <div class="itinerary-day-content"><div class="itinerary-day-heading"><small>${escapePlannerText(aiDayPlans[dayIndex]?.note || day.note)}</small>${aiDayPlans[dayIndex]?.routingRationale ? `<small class="itinerary-planning-rationale">路線安排：${escapePlannerText(aiDayPlans[dayIndex].routingRationale)}</small>` : ""}${mode === "driving" && orderedSpots.length > 1 ? `<small class="itinerary-driving-estimate" id="itinerary-driving-route-${dayIndex}" role="status" aria-live="polite">等待估算駕車路線…</small>` : ""}<div class="itinerary-day-actions"><button type="button" class="tool-outline-btn" data-view-day-route="${dayIndex}" ${validCoordinateCount ? "" : "disabled"}>🗺️ 檢視當日路線</button><button type="button" class="tool-outline-btn itinerary-optimize-button" data-optimize-day-route="${dayIndex}" ${canOptimize ? "" : "disabled"} title="至少需要 3 個含座標景點，且第一站必須有座標">✨ 一鍵順路排序</button></div>${directionsUrl ? `<a class="itinerary-google-route" href="${escapePlannerText(directionsUrl)}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟當日路線 ↗</a>` : ""}</div>
+        <summary class="itinerary-day-summary"><strong>Day ${dayIndex + 1}${aiDayPlans[dayIndex]?.date ? ` · ${escapePlannerText(formatPlannerDate(aiDayPlans[dayIndex].date))}` : ""}</strong><span>${escapePlannerText(this.getSafeItineraryNarrative(aiDayPlans[dayIndex]?.theme, day.theme))}</span><small>${orderedSpots.length} 個景點・${load}</small></summary>
+        <div class="itinerary-day-content"><div class="itinerary-day-heading"><small>${escapePlannerText(this.getSafeItineraryNarrative(aiDayPlans[dayIndex]?.note, day.note))}</small>${aiDayPlans[dayIndex]?.routingRationale ? `<small class="itinerary-planning-rationale">路線安排：${escapePlannerText(this.getSafeItineraryNarrative(aiDayPlans[dayIndex].routingRationale, "依景點清單安排；實際位置與地圖路線請再確認。"))}</small>` : ""}${mode === "driving" && orderedSpots.length > 1 ? `<small class="itinerary-driving-estimate" id="itinerary-driving-route-${dayIndex}" role="status" aria-live="polite">等待估算駕車路線…</small>` : ""}<div class="itinerary-day-actions"><button type="button" class="tool-outline-btn" data-view-day-route="${dayIndex}" ${validCoordinateCount ? "" : "disabled"}>🗺️ 檢視當日路線</button><button type="button" class="tool-outline-btn itinerary-optimize-button" data-optimize-day-route="${dayIndex}" ${canOptimize ? "" : "disabled"} title="至少需要 3 個含座標景點，且第一站必須有座標">✨ 一鍵順路排序</button></div>${directionsUrl ? `<a class="itinerary-google-route" href="${escapePlannerText(directionsUrl)}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟當日路線 ↗</a>` : ""}</div>
         <div class="itinerary-load ${load === "偏滿" ? "is-busy" : ""}">今日安排：${load}・${orderedSpots.length} 個景點 ${load === "偏滿" ? "— 建議移除或分配至其他天" : ""}</div>
         <div class="itinerary-schedule">
           ${orderedSpots.length ? orderedSpots.map(({ index, spot }, order) => {
             const opening = spot.openingHours || "營業時間未提供";
             const closed = spot.closedDays || "休館日未提供";
             const source = getPlannerSource(spot);
-            const duration = Number(spot.visitHours) || 2;
+            const sourcedDuration = this.getSourcedVisitDuration(spot);
             const travel = order === 0 ? "住宿／市區出發" : this.getTravelTimeGuidance();
             const routeUrl = this.routeUrl(orderedSpots[order - 1]?.spot?.name || city.name, spot.name, mode, city.name);
             return `<div class="itinerary-slot itinerary-spot-card" draggable="true" data-spot-index="${index}" data-day-index="${dayIndex}" tabindex="0" aria-label="${escapePlannerText(spot.name)}，可拖曳調整順序">
               <span class="itinerary-drag-handle" aria-hidden="true">⠿</span><div class="itinerary-stop-details"><strong>${order + 1}. ${escapePlannerText(spot.name)} <span class="itinerary-drag-hint">拖曳排序</span></strong>
               <small class="itinerary-transport">🚉 ${spot.isSearchSuggestion ? "搜尋附近實際景點" : `${escapePlannerText(travel)} · ${this.travelModes[mode]}`}${spot.isSearchSuggestion && spot.sourceUrl ? ` <a href="${escapePlannerText(spot.sourceUrl)}" target="_blank" rel="noopener noreferrer">開啟地圖搜尋</a>` : order ? ` <a href="${routeUrl}" target="_blank" rel="noopener noreferrer">查看路線</a>` : ""}</small>
-              <small>⏱ 建議停留 ${duration} 小時</small>
+              ${sourcedDuration ? `<small>⏱ 建議停留 ${sourcedDuration.hours} 小時；來源：<a href="${escapePlannerText(sourcedDuration.source.url)}" target="_blank" rel="noopener noreferrer">${escapePlannerText(sourcedDuration.source.label)}</a></small>` : '<small class="itinerary-data-warning">停留時間尚無可追溯資料來源，請依官方資訊與個人安排確認。</small>'}
               ${source ? '<small class="itinerary-source">\u8CC7\u6599\u4F86\u6E90\uFF1A<a href="' + escapePlannerText(source.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapePlannerText(source.label + '\uFF0C\u666F\u9EDE\u8CC7\u6599\u4F86\u6E90\uFF0C\u5728\u65B0\u5206\u9801\u958B\u555F') + '">' + escapePlannerText(source.label) + '</a></small>' : '<small class="itinerary-data-warning">\u5C1A\u7121\u53EF\u8FFD\u6EAF\u7684\u8CC7\u6599\u4F86\u6E90\uFF0C\u8ACB\u6838\u5BE6\u666F\u9EDE\u8CC7\u8A0A\u5F8C\u518D\u5B89\u6392\u3002</small>'}
               <small class="itinerary-opening">🕒 ${escapePlannerText(opening)}　📅 ${escapePlannerText(closed)}</small>
               ${!spot.openingHours || !spot.closedDays ? `<small class="itinerary-data-warning">營業／休館資訊未驗證，出發前請查官方公告。</small>` : ""}</div>
@@ -1175,6 +1177,19 @@ window.PlannerView = {
     return "請依地圖查詢可用路線與實際時間";
   },
 
+  getSafeItineraryNarrative: function (value, fallback) {
+    const text = String(value || "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, 180);
+    return !text || UNVERIFIED_ITINERARY_DETAIL_PATTERN.test(text) ? fallback : text;
+  },
+
+  getSourcedVisitDuration: function (spot) {
+    const hours = Number(spot?.visitHours);
+    const sourceUrl = String(spot?.visitHoursSourceUrl || "").trim();
+    if (!Number.isFinite(hours) || hours <= 0 || hours > 24
+      || !window.SpotTextService?.isValidHttpUrl(sourceUrl)) return null;
+    return { hours, source: getPlannerSource({ sourceUrl, sourceLabel: spot.visitHoursSourceLabel }) };
+  },
+
   getItinerarySpotKey: function (spot) {
     return String(spot?.name || "").normalize("NFKC").trim().toLocaleLowerCase().replace(/[\s\p{P}]+/gu, "");
   },
@@ -1308,7 +1323,12 @@ window.PlannerView = {
       const aiDay = aiDayPlans[index];
       const dateLabel = formatPlannerDate(aiDay?.date);
       const items = day.items.map(item => "【" + item.title + "】" + (item.transport ? "\n交通：" + item.transport : "") + (item.routeUrl ? "\n交通時間：請依地圖即時路線確認\n地圖路線：" + item.routeUrl : "") + citationFor(item)).join("\n");
-      return "Day " + (index + 1) + (dateLabel ? "（" + dateLabel + "）" : "") + "｜" + (aiDay?.theme || day.theme) + "\n" + (aiDay?.note || day.note) + (aiDay?.routingRationale ? "\n路線安排：" + aiDay.routingRationale : "") + "\n" + items;
+      const note = this.getSafeItineraryNarrative(aiDay?.note, day.note);
+      const routingRationale = aiDay?.routingRationale
+        ? this.getSafeItineraryNarrative(aiDay.routingRationale, "依景點清單安排；實際位置與地圖路線請再確認。")
+        : "";
+      const theme = this.getSafeItineraryNarrative(aiDay?.theme, day.theme);
+      return "Day " + (index + 1) + (dateLabel ? "（" + dateLabel + "）" : "") + "｜" + theme + "\n" + note + (routingRationale ? "\n路線安排：" + routingRationale : "") + "\n" + items;
     }).join("\n\n");
   },
 
