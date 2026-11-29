@@ -286,4 +286,4 @@
 - 檢查行程規劃介面時發現步行／大眾運輸提示及城市交通指南會以固定分鐘範圍呈現，沒有實際路線資料來源；複製行程也未附地圖路線。
 - 移除固定分鐘估算，改為提示依地圖路線確認；城市交通指南不再給無來源的分鐘範圍。複製的行程文字附每站 Google Maps 路線及即時查詢交通時間的提示。
 - `node scripts/smoke-ai-planning.mjs` 通過；回歸案例確認行程不含未核實的分鐘區間，含交通時間提示、地圖路線及景點資料來源。`node scripts/audit-city-spots.mjs` 通過：200 城、839 筆合格景點，來源、座標、介紹缺漏皆 0。`node scripts/sync-firestore-budget-rules.mjs --check` 通過，200 城白名單一致。
-- `node --check`（plannerView.js、smoke-ai-planning.mjs、sw.js）、`git diff --check` 通過；`index.html` 與 Service Worker 資源查詢／快取名稱統一升至 v136。此輪未部署正式網站或 Firebase 規則。
+- `node --check`（plannerView.js、smoke-ai-planning.mjs、sw.js）、`git diff --check` 通過；`index.html` 與 Service Worker 資源查詢／快取名稱統一升至 v136。GitHub Pages workflow run `46282869447` 對應提交 `c097936` 並成功；正式頁回應 HTTP 200、標題正確且載入 v136。Firebase 規則未部署。
