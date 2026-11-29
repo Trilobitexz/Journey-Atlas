@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T16:48:43.225Z",
+  "generatedAt": "2026-11-29T16:55:25.720Z",
   "source": "Chinese and English Wikipedia geosearch with Wikidata fallback; city coordinates from project gazetteer or Nominatim",
   "validation": {
     "minimumSpotsPerCity": 3,
@@ -394,15 +394,16 @@
           "summary": "意大利大厦（葡萄牙語：Edifício Itália）是巴西聖保羅的一座摩天大厦，為全市第二高的建築物。大厦樓高168米，有46層，於1965年落成。",
           "note": "意大利大厦（葡萄牙語：Edifício Itália）是巴西聖保羅的一座摩天大厦，為全市第二高的建築物。大厦樓高168米，有46層，於1965年落成。",
           "description": "意大利大厦（葡萄牙語：Edifício Itália）是巴西聖保羅的一座摩天大厦，為全市第二高的建築物。大厦樓高168米，有46層，於1965年落成。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Edif%C3%ADcio_It%C3%A1lia%2C_SP.jpg/500px-Edif%C3%ADcio_It%C3%A1lia%2C_SP.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_It%C3%A1lia%2C_SP.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E6%84%8F%E5%A4%A7%E5%88%A9%E5%A4%A7%E5%8E%A6",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 0.79,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Edifício Itália, SP.jpg · Dornicke (Lucas B. Salles) · Public domain",
+          "imageArtist": "Dornicke (Lucas B. Salles)",
+          "imageLicense": "Public domain",
+          "imageLicenseUrl": "",
+          "attributionRequired": false
         },
         {
           "name": "聖保羅藝術博物館",
@@ -2240,15 +2241,16 @@
           "summary": "武器廣場（Plaza de Armas或Plaza Mayor）是利馬的發祥地與核心，位於該市的古城區，周圍環繞着政府宮、主教座堂、總主教宮、市政宮與協和宮。",
           "note": "武器廣場（Plaza de Armas或Plaza Mayor）是利馬的發祥地與核心，位於該市的古城區，周圍環繞着政府宮、主教座堂、總主教宮、市政宮與協和宮。",
           "description": "武器廣場（Plaza de Armas或Plaza Mayor）是利馬的發祥地與核心，位於該市的古城區，周圍環繞着政府宮、主教座堂、總主教宮、市政宮與協和宮。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Plaza_de_Armas%2C_Lima.jpg/960px-Plaza_de_Armas%2C_Lima.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas%2C_Lima.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%99%A8%E5%B9%BF%E5%9C%BA_(%E5%88%A9%E9%A9%AC)",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 0.39,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Plaza de Armas, Lima.jpg · Art DiNo · CC BY-SA 2.0",
+          "imageArtist": "Art DiNo",
+          "imageLicense": "CC BY-SA 2.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "attributionRequired": true
         },
         {
           "name": "利馬主教座堂",
@@ -4502,11 +4504,16 @@
           "summary": "達拉斯藝術博物館（英語：The Dallas Museum of Art），坐落於美國德克薩斯州達拉斯市中心的藝術區。1984年，博物館由之前位於美麗公園的旧址遷至德州達拉斯藝術區。新館由2007年美國建築師學會金奖得主愛德華·L·巴莱斯（Edward Larrabee Barnes）設計。",
           "note": "達拉斯藝術博物館（英語：The Dallas Museum of Art），坐落於美國德克薩斯州達拉斯市中心的藝術區。1984年，博物館由之前位於美麗公園的旧址遷至德州達拉斯藝術區。新館由2007年美國建築師學會金奖得主愛德華·L·巴莱斯（Edward Larrabee Barnes）設計。",
           "description": "達拉斯藝術博物館（英語：The Dallas Museum of Art），坐落於美國德克薩斯州達拉斯市中心的藝術區。1984年，博物館由之前位於美麗公園的旧址遷至德州達拉斯藝術區。新館由2007年美國建築師學會金奖得主愛德華·L·巴莱斯（Edward Larrabee Barnes）設計。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E8%BE%BE%E6%8B%89%E6%96%AF%E8%89%BA%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dallas_Museum_of_Art.jpg/960px-Dallas_Museum_of_Art.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Dallas_Museum_of_Art.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E8%BE%BE%E6%8B%89%E6%96%AF%E8%89%BA%E6%9C%AF%E5%8D%9A%E7%89%A9%E9%A6%86",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 0.72
+          "distanceKm": 0.72,
+          "imageAttribution": "Dallas Museum of Art.jpg · Kent Wang · CC BY-SA 2.0",
+          "imageArtist": "Kent Wang",
+          "imageLicense": "CC BY-SA 2.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "attributionRequired": true
         },
         {
           "name": "美國航空中心",
@@ -4681,15 +4688,16 @@
           "summary": "太陽門（西班牙語：Puerta del Sol）是位於西班牙首都馬德里市中心的廣場，也是西班牙公路網的中心點（0公里），周圍有10條街道向外放射。廣場周邊環繞百貨公司與各式商店，是馬德里最主要的繁忙商圈與觀光景點之一。西班牙傳統上，伴隨十二響鐘聲吃下十二颗葡萄（Doce uvas）的跨年傳統就是起源於此。",
           "note": "太陽門（西班牙語：Puerta del Sol）是位於西班牙首都馬德里市中心的廣場，也是西班牙公路網的中心點（0公里），周圍有10條街道向外放射。廣場周邊環繞百貨公司與各式商店，是馬德里最主要的繁忙商圈與觀光景點之一。西班牙傳統上，伴隨十二響鐘聲吃下十二颗葡萄（Doce uvas）的跨年傳統就是起源於此。",
           "description": "太陽門（西班牙語：Puerta del Sol）是位於西班牙首都馬德里市中心的廣場，也是西班牙公路網的中心點（0公里），周圍有10條街道向外放射。廣場周邊環繞百貨公司與各式商店，是馬德里最主要的繁忙商圈與觀光景點之一。西班牙傳統上，伴隨十二響鐘聲吃下十二颗葡萄（Doce uvas）的跨年傳統就是起源於此。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Madrid-_Puerta_del_Sol.jpg/960px-Madrid-_Puerta_del_Sol.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Madrid-_Puerta_del_Sol.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E9%98%B3%E9%97%A8%E5%B9%BF%E5%9C%BA",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 0.1,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Madrid- Puerta del Sol.jpg · Jorge Franganillo · CC BY 2.0",
+          "imageArtist": "Jorge Franganillo",
+          "imageLicense": "CC BY 2.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "attributionRequired": true
         },
         {
           "name": "主廣場 (馬德里)",
@@ -4884,11 +4892,16 @@
           "summary": "柏林電視塔（德語：Berliner Fernsehturm）位於德國柏林東區的中心，靠近亞歷山大廣場，共高368米，是德國最高建築物，同時也是欧洲第四高的建築物。在1969年建成時，曾是世界第二高電視塔。現今，每年有超過100萬人次的游客會到訪柏林電視塔，属於德國十大最受歡迎的景點。",
           "note": "柏林電視塔（德語：Berliner Fernsehturm）位於德國柏林東區的中心，靠近亞歷山大廣場，共高368米，是德國最高建築物，同時也是欧洲第四高的建築物。在1969年建成時，曾是世界第二高電視塔。現今，每年有超過100萬人次的游客會到訪柏林電視塔，属於德國十大最受歡迎的景點。",
           "description": "柏林電視塔（德語：Berliner Fernsehturm）位於德國柏林東區的中心，靠近亞歷山大廣場，共高368米，是德國最高建築物，同時也是欧洲第四高的建築物。在1969年建成時，曾是世界第二高電視塔。現今，每年有超過100萬人次的游客會到訪柏林電視塔，属於德國十大最受歡迎的景點。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E6%9F%8F%E6%9E%97%E7%94%B5%E8%A7%86%E5%A1%94",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Fernsehturm_Berlin%2C_Germany.jpg/960px-Fernsehturm_Berlin%2C_Germany.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Berlin%2C_Germany.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E6%9F%8F%E6%9E%97%E7%94%B5%E8%A7%86%E5%A1%94",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 0.4
+          "distanceKm": 0.4,
+          "imageAttribution": "Fernsehturm Berlin, Germany.jpg · Patrick Joel Photography · CC BY-SA 4.0",
+          "imageArtist": "Patrick Joel Photography",
+          "imageLicense": "CC BY-SA 4.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true
         },
         {
           "name": "柏林大教堂",
@@ -5510,15 +5523,16 @@
           "summary": "聖若熱城堡（葡萄牙語：Castelo de São Jorge，葡萄牙語發音：[kɐʃˈtɛlu ðɨ sɐ̃w ˈʒɔɾʒɨ]）位於葡萄牙首都里斯本，在古堡觀景台可俯瞰城景和寬阔的特茹河，是里斯本主要的歷史古跡和旅游景點之一。",
           "note": "聖若熱城堡（葡萄牙語：Castelo de São Jorge，葡萄牙語發音：[kɐʃˈtɛlu ðɨ sɐ̃w ˈʒɔɾʒɨ]）位於葡萄牙首都里斯本，在古堡觀景台可俯瞰城景和寬阔的特茹河，是里斯本主要的歷史古跡和旅游景點之一。",
           "description": "聖若熱城堡（葡萄牙語：Castelo de São Jorge，葡萄牙語發音：[kɐʃˈtɛlu ðɨ sɐ̃w ˈʒɔɾʒɨ]）位於葡萄牙首都里斯本，在古堡觀景台可俯瞰城景和寬阔的特茹河，是里斯本主要的歷史古跡和旅游景點之一。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Castelo_de_S%C3%A3o_Jorge_-_Lisbon.jpg/960px-Castelo_de_S%C3%A3o_Jorge_-_Lisbon.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Castelo_de_S%C3%A3o_Jorge_-_Lisbon.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%9C%A3%E8%8B%A5%E7%83%AD%E5%9F%8E%E5%A0%A1",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 1.88,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Castelo de São Jorge - Lisbon.jpg · Ø11 · CC BY-SA 4.0",
+          "imageArtist": "Ø11",
+          "imageLicense": "CC BY-SA 4.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true
         },
         {
           "name": "阿爾法馬",
@@ -5549,11 +5563,16 @@
           "summary": "商業廣場（葡萄牙語：Praça do Comércio）是葡萄牙首都里斯本的一個廣場，毗邻特茹河。它又名宮殿廣場（Terreiro do Paço），因為毁於1755年大地震的里韦拉宮就曾位於此處。地震發生後，庞巴爾侯爵將廣場彻底改建為庞巴爾下城的一部分。",
           "note": "商業廣場（葡萄牙語：Praça do Comércio）是葡萄牙首都里斯本的一個廣場，毗邻特茹河。它又名宮殿廣場（Terreiro do Paço），因為毁於1755年大地震的里韦拉宮就曾位於此處。地震發生後，庞巴爾侯爵將廣場彻底改建為庞巴爾下城的一部分。",
           "description": "商業廣場（葡萄牙語：Praça do Comércio）是葡萄牙首都里斯本的一個廣場，毗邻特茹河。它又名宮殿廣場（Terreiro do Paço），因為毁於1755年大地震的里韦拉宮就曾位於此處。地震發生後，庞巴爾侯爵將廣場彻底改建為庞巴爾下城的一部分。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E5%95%86%E4%B8%9A%E5%B9%BF%E5%9C%BA",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Pra%C3%A7a_do_Com%C3%A9rcio_de_Lisboa.jpg/960px-Pra%C3%A7a_do_Com%C3%A9rcio_de_Lisboa.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Com%C3%A9rcio_de_Lisboa.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%95%86%E4%B8%9A%E5%B9%BF%E5%9C%BA",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 2.28
+          "distanceKm": 2.28,
+          "imageAttribution": "Praça do Comércio de Lisboa.jpg · Bene Riobó · CC BY-SA 4.0",
+          "imageArtist": "Bene Riobó",
+          "imageLicense": "CC BY-SA 4.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true
         }
       ]
     },
@@ -7170,15 +7189,16 @@
           "summary": "羅德·拉沃竞技場（英語：Rod Laver Arena）是一座位於澳洲維多利亞州墨爾本的一座大型網球競技場，亦是四大滿貫之一的澳洲網球公開賽現時的主要舉辦場地之一。1992年1月，為了紀念兩次贏得大滿貫的著名網球運動員羅德·拉沃，球場被正式命名為羅德·拉沃竞技場，作為墨爾本公園網球中心的一部分，球場竣工於1988年，最高可容納14,820名觀眾同時觀看賽事，為世界上上座率最高的網球場地之一。每年亦吸引了大約1500萬的游客參觀訪問。",
           "note": "羅德·拉沃竞技場（英語：Rod Laver Arena）是一座位於澳洲維多利亞州墨爾本的一座大型網球競技場，亦是四大滿貫之一的澳洲網球公開賽現時的主要舉辦場地之一。1992年1月，為了紀念兩次贏得大滿貫的著名網球運動員羅德·拉沃，球場被正式命名為羅德·拉沃竞技場，作為墨爾本公園網球中心的一部分，球場竣工於1988年，最高可容納14,820名觀眾同時觀看賽事，為世界上上座率最高的網球場地之一。每年亦吸引了大約1500萬的游客參觀訪問。",
           "description": "羅德·拉沃竞技場（英語：Rod Laver Arena）是一座位於澳洲維多利亞州墨爾本的一座大型網球競技場，亦是四大滿貫之一的澳洲網球公開賽現時的主要舉辦場地之一。1992年1月，為了紀念兩次贏得大滿貫的著名網球運動員羅德·拉沃，球場被正式命名為羅德·拉沃竞技場，作為墨爾本公園網球中心的一部分，球場竣工於1988年，最高可容納14,820名觀眾同時觀看賽事，為世界上上座率最高的網球場地之一。每年亦吸引了大約1500萬的游客參觀訪問。",
-          "imageUrl": "",
-          "imageSourceUrl": "",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Rod_laver_arena.jpg/960px-Rod_laver_arena.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Rod_laver_arena.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E7%BD%97%E5%BE%B7%C2%B7%E6%8B%89%E6%B2%83%E7%AB%9E%E6%8A%80%E5%9C%BA",
           "sourceLabel": "中文 Wikipedia geosearch",
           "distanceKm": 1.57,
-          "imageAttribution": "",
-          "imageArtist": "",
-          "imageLicense": "",
-          "imageLicenseUrl": ""
+          "imageAttribution": "Rod laver arena.jpg · apre · CC BY-SA 1.0",
+          "imageArtist": "apre",
+          "imageLicense": "CC BY-SA 1.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+          "attributionRequired": true
         },
         {
           "name": "阿爾伯特公園賽道",
@@ -8732,9 +8752,14 @@
           "sourceLabel": "English Wikipedia article",
           "note": "普吉島重要的佛教寺院之一，正式名稱為 Wat Chaiyathararam，位於查龍地區。",
           "description": "普吉島重要的佛教寺院之一，正式名稱為 Wat Chaiyathararam，位於查龍地區。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://en.wikipedia.org/wiki/Wat_Chalong",
-          "distanceKm": 8.34
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Wat_Chalong.jpg/960px-Wat_Chalong.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Chalong.jpg",
+          "distanceKm": 8.34,
+          "imageAttribution": "Wat Chalong.jpg · Gossipguy · CC BY-SA 3.0",
+          "imageArtist": "Gossipguy",
+          "imageLicense": "CC BY-SA 3.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "attributionRequired": true
         },
         {
           "name": "普吉大佛",
@@ -10714,11 +10739,16 @@
           "summary": "尼斯聖萊伯拉主教座堂（法語：Cathédrale Sainte-Réparate de Nice）是一座羅馬天主教主教座堂，位於法國南部海濱城市尼斯。它是天主教尼斯教區的中心，供奉尼斯的主保聖人聖女雷帕拉塔，拥有博索管風琴。該建築的外部和內部均為巴洛克式。",
           "note": "尼斯聖萊伯拉主教座堂（法語：Cathédrale Sainte-Réparate de Nice）是一座羅馬天主教主教座堂，位於法國南部海濱城市尼斯。它是天主教尼斯教區的中心，供奉尼斯的主保聖人聖女雷帕拉塔，拥有博索管風琴。該建築的外部和內部均為巴洛克式。",
           "description": "尼斯聖萊伯拉主教座堂（法語：Cathédrale Sainte-Réparate de Nice）是一座羅馬天主教主教座堂，位於法國南部海濱城市尼斯。它是天主教尼斯教區的中心，供奉尼斯的主保聖人聖女雷帕拉塔，拥有博索管風琴。該建築的外部和內部均為巴洛克式。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E5%B0%BC%E6%96%AF%E4%B8%BB%E6%95%99%E5%BA%A7%E5%A0%82",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Cathedrale_Sainte-Reparate_Nice.jpg/960px-Cathedrale_Sainte-Reparate_Nice.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedrale_Sainte-Reparate_Nice.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%B0%BC%E6%96%AF%E4%B8%BB%E6%95%99%E5%BA%A7%E5%A0%82",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 1.02
+          "distanceKm": 1.02,
+          "imageAttribution": "Cathedrale Sainte-Reparate Nice.jpg · Myrabella · CC BY-SA 3.0",
+          "imageArtist": "Myrabella",
+          "imageLicense": "CC BY-SA 3.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "attributionRequired": true
         },
         {
           "name": "地中海宮",
@@ -16500,11 +16530,16 @@
           "summary": "市政廳廣場（愛沙尼亞語：Raekoja plats）是愛沙尼亞首都塔林市中心的一個城市廣場，塔林市政廳位於廣場上。塔林旧城日（愛沙尼亞語：Tallinna Vanalinna Päevad）等節慶活動或音樂會在此舉行，有一些酒吧和餐館位於附近。",
           "note": "市政廳廣場（愛沙尼亞語：Raekoja plats）是愛沙尼亞首都塔林市中心的一個城市廣場，塔林市政廳位於廣場上。塔林旧城日（愛沙尼亞語：Tallinna Vanalinna Päevad）等節慶活動或音樂會在此舉行，有一些酒吧和餐館位於附近。",
           "description": "市政廳廣場（愛沙尼亞語：Raekoja plats）是愛沙尼亞首都塔林市中心的一個城市廣場，塔林市政廳位於廣場上。塔林旧城日（愛沙尼亞語：Tallinna Vanalinna Päevad）等節慶活動或音樂會在此舉行，有一些酒吧和餐館位於附近。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E5%B8%82%E6%94%BF%E5%8E%85%E5%B9%BF%E5%9C%BA_(%E5%A1%94%E6%9E%97)",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tallinn_Town_Hall_Square.jpg/960px-Tallinn_Town_Hall_Square.jpg",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Tallinn_Town_Hall_Square.jpg",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%B8%82%E6%94%BF%E5%8E%85%E5%B9%BF%E5%9C%BA_(%E5%A1%94%E6%9E%97)",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 0.68
+          "distanceKm": 0.68,
+          "imageAttribution": "Tallinn Town Hall Square.jpg · Timo · CC BY-SA 2.0",
+          "imageArtist": "Timo",
+          "imageLicense": "CC BY-SA 2.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "attributionRequired": true
         },
         {
           "name": "聖奧拉夫教堂 (塔林)",
@@ -16973,11 +17008,16 @@
           "summary": "克羅地亞考古文物博物館（克羅埃西亞語：Muzej hrvatskih arheoloških spomenika）位於克羅地亞斯普利特 Meštrovićevo šetalište 18號，是該國唯一一個致力於研究和展示中世紀（7-15世紀），尤其是中世紀早期（9-12世紀）克羅地亞文物的博物館。 該博物館於1893年在克寧成立，後來先後遷至錫尼、克利斯，最後遷至斯普利特，今天收藏品展示在專門建造的博物館中（1976年）。 這些藏品主要包括珠宝、武器和日用品，還包括大量曾經属於克羅地亞古代教堂內部的石制品。",
           "note": "克羅地亞考古文物博物館（克羅埃西亞語：Muzej hrvatskih arheoloških spomenika）位於克羅地亞斯普利特 Meštrovićevo šetalište 18號，是該國唯一一個致力於研究和展示中世紀（7-15世紀），尤其是中世紀早期（9-12世紀）克羅地亞文物的博物館。 該博物館於1893年在克寧成立，後來先後遷至錫尼、克利斯，最後遷至斯普利特，今天收藏品展示在專門建造的博物館中（1976年）。 這些藏品主要包括珠宝、武器和日用品，還包括大量曾經属於克羅地亞古代教堂內部的石制品。",
           "description": "克羅地亞考古文物博物館（克羅埃西亞語：Muzej hrvatskih arheoloških spomenika）位於克羅地亞斯普利特 Meštrovićevo šetalište 18號，是該國唯一一個致力於研究和展示中世紀（7-15世紀），尤其是中世紀早期（9-12世紀）克羅地亞文物的博物館。 該博物館於1893年在克寧成立，後來先後遷至錫尼、克利斯，最後遷至斯普利特，今天收藏品展示在專門建造的博物館中（1976年）。 這些藏品主要包括珠宝、武器和日用品，還包括大量曾經属於克羅地亞古代教堂內部的石制品。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://zh.wikipedia.org/wiki/%E5%85%8B%E7%BD%97%E5%9C%B0%E4%BA%9A%E8%80%83%E5%8F%A4%E6%96%87%E7%89%A9%E5%8D%9A%E7%89%A9%E9%A6%86",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Split_%E2%80%93_Archaeological_museum.JPG/960px-Split_%E2%80%93_Archaeological_museum.JPG",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Split_%E2%80%93_Archaeological_museum.JPG",
           "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%85%8B%E7%BD%97%E5%9C%B0%E4%BA%9A%E8%80%83%E5%8F%A4%E6%96%87%E7%89%A9%E5%8D%9A%E7%89%A9%E9%A6%86",
           "sourceLabel": "中文 Wikipedia geosearch",
-          "distanceKm": 0.61
+          "distanceKm": 0.61,
+          "imageAttribution": "Split – Archaeological museum.JPG · Völkerwanderer · CC0",
+          "imageArtist": "Völkerwanderer",
+          "imageLicense": "CC0",
+          "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attributionRequired": false
         },
         {
           "name": "薩羅納",
@@ -18277,9 +18317,14 @@
           "sourceLabel": "UNESCO World Heritage Centre",
           "note": "阿雷基帕武器廣場是秘魯阿雷基帕歷史中心的核心公共廣場，廣場周圍有拱廊、市政建築與城市主教座堂。廣場與鄰近街區構成西班牙殖民時期的城市格局，並納入 UNESCO 登錄的阿雷基帕歷史中心。",
           "description": "阿雷基帕武器廣場是秘魯阿雷基帕歷史中心的核心公共廣場，廣場周圍有拱廊、市政建築與城市主教座堂。廣場與鄰近街區構成西班牙殖民時期的城市格局，並納入 UNESCO 登錄的阿雷基帕歷史中心。",
-          "imageUrl": "",
-          "imageSourceUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=972",
-          "distanceKm": 0
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Plaza_de_Armas_Arequipa%2C_Peru.jpg/960px-Plaza_de_Armas_Arequipa%2C_Peru.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+          "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_Arequipa%2C_Peru.jpg",
+          "distanceKm": 0,
+          "imageAttribution": "Plaza de Armas Arequipa, Peru.jpg · AGnias47 · CC BY-SA 4.0",
+          "imageArtist": "AGnias47",
+          "imageLicense": "CC BY-SA 4.0",
+          "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true
         },
         {
           "name": "阿雷基帕聖殿主教座堂",

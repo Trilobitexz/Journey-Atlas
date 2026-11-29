@@ -1,0 +1,132 @@
+[
+  {
+    "cityId": "sao-paulo",
+    "spotName": "意大利大厦",
+    "fileName": "Edifício Itália, SP.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Edif%C3%ADcio_It%C3%A1lia%2C_SP.jpg/500px-Edif%C3%ADcio_It%C3%A1lia%2C_SP.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Dornicke (Lucas B. Salles)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "attributionRequired": false
+  },
+  {
+    "cityId": "lima",
+    "spotName": "武器廣場 (利馬)",
+    "fileName": "Plaza de Armas, Lima.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Plaza_de_Armas%2C_Lima.jpg/960px-Plaza_de_Armas%2C_Lima.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Art DiNo",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "nice",
+    "spotName": "尼斯主教座堂",
+    "fileName": "Cathedrale Sainte-Reparate Nice.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Cathedrale_Sainte-Reparate_Nice.jpg/960px-Cathedrale_Sainte-Reparate_Nice.jpg",
+    "author": "Myrabella",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "berlin",
+    "spotName": "柏林電視塔",
+    "fileName": "Fernsehturm Berlin, Germany.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Fernsehturm_Berlin%2C_Germany.jpg/960px-Fernsehturm_Berlin%2C_Germany.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Patrick Joel Photography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "dallas",
+    "spotName": "達拉斯藝術博物館",
+    "fileName": "Dallas Museum of Art.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dallas_Museum_of_Art.jpg/960px-Dallas_Museum_of_Art.jpg",
+    "author": "Kent Wang",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "madrid",
+    "spotName": "太陽門廣場",
+    "fileName": "Madrid- Puerta del Sol.jpg",
+    "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Madrid-_Puerta_del_Sol.jpg/960px-Madrid-_Puerta_del_Sol.jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "melbourne",
+    "spotName": "羅德·拉沃竞技場",
+    "fileName": "Rod laver arena.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Rod_laver_arena.jpg/960px-Rod_laver_arena.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "apre",
+    "license": "CC BY-SA 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "tallinn",
+    "spotName": "市政廳廣場 (塔林)",
+    "fileName": "Tallinn Town Hall Square.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tallinn_Town_Hall_Square.jpg/960px-Tallinn_Town_Hall_Square.jpg",
+    "author": "Timo",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "arequipa",
+    "spotName": "阿雷基帕武器廣場",
+    "fileName": "Plaza de Armas Arequipa, Peru.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Plaza_de_Armas_Arequipa%2C_Peru.jpg/960px-Plaza_de_Armas_Arequipa%2C_Peru.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "AGnias47",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "split",
+    "spotName": "克羅地亞考古文物博物館",
+    "fileName": "Split – Archaeological museum.JPG",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Split_%E2%80%93_Archaeological_museum.JPG/960px-Split_%E2%80%93_Archaeological_museum.JPG",
+    "author": "Völkerwanderer",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attributionRequired": false
+  },
+  {
+    "cityId": "lisbon",
+    "spotName": "聖若熱城堡",
+    "fileName": "Castelo de São Jorge - Lisbon.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Castelo_de_S%C3%A3o_Jorge_-_Lisbon.jpg/960px-Castelo_de_S%C3%A3o_Jorge_-_Lisbon.jpg",
+    "author": "Ø11",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "lisbon",
+    "spotName": "商業廣場",
+    "fileName": "Praça do Comércio de Lisboa.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Pra%C3%A7a_do_Com%C3%A9rcio_de_Lisboa.jpg/960px-Pra%C3%A7a_do_Com%C3%A9rcio_de_Lisboa.jpg",
+    "author": "Bene Riobó",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionRequired": true
+  },
+  {
+    "cityId": "phuket",
+    "spotName": "查龍寺",
+    "fileName": "Wat Chalong.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Wat_Chalong.jpg/960px-Wat_Chalong.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org",
+    "author": "Gossipguy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionRequired": true
+  }
+]

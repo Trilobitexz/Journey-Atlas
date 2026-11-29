@@ -5,6 +5,7 @@
   "scripts": {
     "enrich:city-spots": "node scripts/enrich-city-spots.mjs",
     "enrich:image-attributions": "node scripts/enrich-image-attributions.mjs",
+    "apply:curated-images": "node scripts/apply-curated-wikimedia-images.mjs",
     "check:image-attributions": "node scripts/enrich-image-attributions.mjs --check",
     "build:city-spot-data": "node scripts/build-city-spot-data.mjs",
     "seed:city-catalog": "node scripts/seed-city-catalog.mjs",
