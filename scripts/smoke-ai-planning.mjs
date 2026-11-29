@@ -97,6 +97,7 @@ const itinerarySources = itineraryText.split("\n").filter(line => line.startsWit
 const sourcedVisitDuration = sandbox.window.PlannerView.getSourcedVisitDuration({
   visitHours: 2, visitHoursSourceUrl: "https://example.org/visit-hours", visitHoursSourceLabel: "停留時間來源"
 });
+const displayedPlannerSource = sandbox.window.PlannerView.getPlannerSource({ sourceUrl: "https://example.org/central-museum" });
 if (/\d+\s*[-–]\s*\d+\s*分鐘/.test(itineraryText)
   || itineraryText.includes("2 小時")
   || !itineraryText.includes("抵達與城市暖身")
@@ -117,7 +118,9 @@ if (/\d+\s*[-–]\s*\d+\s*分鐘/.test(itineraryText)
   || sandbox.window.PlannerView.getSourcedVisitDuration(itinerarySpots[0]) !== null
   || sourcedVisitDuration?.hours !== 2
   || sourcedVisitDuration?.source?.url !== "https://example.org/visit-hours"
-  || sandbox.window.PlannerView.getSourcedVisitDuration({ visitHours: 2, visitHoursSourceUrl: "https://" }) !== null) {
+  || sandbox.window.PlannerView.getSourcedVisitDuration({ visitHours: 2, visitHoursSourceUrl: "https://" }) !== null
+  || displayedPlannerSource?.url !== "https://example.org/central-museum"
+  || sandbox.window.PlannerView.getPlannerSource({ sourceUrl: "https://user:password@example.org/spot" }) !== null) {
   throw new Error("An itinerary included unverified operational details or visit duration, or omitted sourced routes and citations.");
 }
 const emptyDays = Array.from({ length: 5 }, () => []);

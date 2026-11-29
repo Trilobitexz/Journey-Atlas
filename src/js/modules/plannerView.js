@@ -7,9 +7,9 @@ function escapePlannerText(value) {
 
 function getPlannerSource(spot) {
   const value = String(spot?.sourceUrl || "").trim();
+  if (!window.SpotTextService?.isValidHttpUrl(value)) return null;
   try {
     const url = new URL(value);
-    if (!/^https?:$/.test(url.protocol) || !url.hostname) return null;
     return { url: url.href, label: String(spot?.sourceLabel || "").trim() || url.hostname };
   } catch (error) {
     return null;
@@ -1175,6 +1175,10 @@ window.PlannerView = {
   },
   getTransitGuide: function (city) {
     return "請依地圖查詢可用路線與實際時間";
+  },
+
+  getPlannerSource: function (spot) {
+    return getPlannerSource(spot);
   },
 
   getSafeItineraryNarrative: function (value, fallback) {
