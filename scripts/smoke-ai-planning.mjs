@@ -12,7 +12,7 @@ const sandbox = {
     setTimeout,
     clearTimeout
   },
-  document: { scripts: [], baseURI: "https://journey-atlas.invalid/" },
+  document: { scripts: [], baseURI: "https://journey-atlas.invalid/", querySelector: () => null },
   location: { href: "https://journey-atlas.invalid/" },
   localStorage: {
     getItem: key => key === "journey-atlas-itineraries" ? storedItineraryJson : storedPlaceCaches.get(key) || null,
@@ -81,6 +81,20 @@ const itinerarySpots = [
 ];
 const itineraryCity = { id: "itinerary-key-test", name: "測試城市", spots: itinerarySpots };
 const reorderedItineraryCity = { ...itineraryCity, spots: [...itinerarySpots].reverse() };
+const itineraryText = sandbox.window.PlannerView.getItineraryText(itineraryCity, 1);
+const travelTimeLabel = sandbox.window.PlannerView.getTravelTimeGuidance();
+const itineraryRoutes = itineraryText.split("\n").filter(line => line.startsWith("地圖路線：")).map(line => new URL(line.slice("地圖路線：".length)));
+const itinerarySources = itineraryText.split("\n").filter(line => line.startsWith("資料來源："));
+if (/\d+\s*[-–]\s*\d+\s*分鐘/.test(itineraryText)
+  || travelTimeLabel !== "交通時間以地圖路線為準"
+  || !itineraryText.includes("請依地圖查詢可用路線與實際時間")
+  || !itineraryText.includes("交通時間：請依地圖即時路線確認")
+  || itineraryRoutes.length !== 2
+  || itineraryRoutes[1].searchParams.get("origin") !== "Riverside Garden 測試城市"
+  || itineraryRoutes[1].searchParams.get("destination") !== "Central Museum 測試城市"
+  || itinerarySources.length !== 2) {
+  throw new Error("An itinerary included an unsupported travel-time estimate or omitted its usable map route.");
+}
 const emptyDays = Array.from({ length: 5 }, () => []);
 const aiMeta = Array.from({ length: 5 }, () => ({ theme: "城市探索", note: "預留交通時間。" }));
 storedItineraryJson = JSON.stringify({

@@ -920,7 +920,7 @@ window.PlannerView = {
             const closed = spot.closedDays || "休館日未提供";
             const source = getPlannerSource(spot);
             const duration = Number(spot.visitHours) || 2;
-            const travel = order === 0 ? "住宿／市區出發" : this.estimateTravelTime(orderedSpots[order - 1].spot, spot, mode);
+            const travel = order === 0 ? "住宿／市區出發" : this.getTravelTimeGuidance();
             const routeUrl = this.routeUrl(orderedSpots[order - 1]?.spot?.name || city.name, spot.name, mode, city.name);
             return `<div class="itinerary-slot itinerary-spot-card" draggable="true" data-spot-index="${index}" data-day-index="${dayIndex}" tabindex="0" aria-label="${escapePlannerText(spot.name)}，可拖曳調整順序">
               <span class="itinerary-drag-handle" aria-hidden="true">⠿</span><div class="itinerary-stop-details"><strong>${order + 1}. ${escapePlannerText(spot.name)} <span class="itinerary-drag-hint">拖曳排序</span></strong>
@@ -1133,12 +1133,8 @@ window.PlannerView = {
     return "transit";
   },
 
-  estimateTravelTime: function (from, to, mode) {
-    const category = `${from.category || ""} ${to.category || ""}`;
-    const base = mode === "walking" ? 25 : mode === "driving" ? 20 : 30;
-    const adjustment = /近郊|海岸|島|機場/.test(category) ? 20 : /市中心|街區|商圈/.test(category) ? -8 : 0;
-    const range = Math.max(mode === "walking" ? 10 : 15, base + adjustment);
-    return `估計 ${range}-${range + 15} 分鐘`;
+  getTravelTimeGuidance: function () {
+    return "交通時間以地圖路線為準";
   },
 
   routeUrl: function (origin, destination, mode, cityName) {
@@ -1160,24 +1156,23 @@ window.PlannerView = {
       const primarySpot = dailySpots[0];
       const secondarySpot = dailySpots[1];
       const items = [
-        primarySpot ? { title: primarySpot.name, transport: `住宿出發・${transit}`, routeUrl: routeTo(primarySpot.name) } : { title: first ? "抵達與住宿周邊" : "自由活動", transport: "住宿周邊步行" },
-        secondarySpot ? { title: secondarySpot.name, transport: `上一景點前往・${transit}`, routeUrl: routeTo(secondarySpot.name, primarySpot?.name || city.name) } : { title: last ? "伴手禮與返程準備" : "街區散策與休息", transport: "步行或短程大眾運輸" }
+        primarySpot ? { title: primarySpot.name, spotName: primarySpot.name, transport: `住宿出發・${transit}` } : { title: first ? "抵達與住宿周邊" : "自由活動", transport: "住宿周邊步行" },
+        secondarySpot ? { title: secondarySpot.name, spotName: secondarySpot.name, transport: `上一景點前往・${transit}` } : { title: last ? "伴手禮與返程準備" : "街區散策與休息", transport: "步行或短程大眾運輸" }
       ];
       custom.forEach((spotIndex, customIndex) => {
         const spot = spots[spotIndex];
-        if (spot) items.splice(Math.min(1 + customIndex, items.length), 0, { title: `自訂景點｜${spot.name}`, transport: `從前一站前往，${this.travelModes[mode]}`, routeUrl: routeTo(spot.name, primarySpot?.name || city.name) });
+        if (spot) items.splice(Math.min(1 + customIndex, items.length), 0, { title: `自訂景點｜${spot.name}`, spotName: spot.name, transport: `從前一站前往，${this.travelModes[mode]}` });
+      });
+      items.forEach((item, itemIndex) => {
+        if (!item.spotName) return;
+        const previousSpot = items.slice(0, itemIndex).reverse().find(candidate => candidate.spotName)?.spotName || city.name;
+        item.routeUrl = routeTo(item.spotName, previousSpot);
       });
       return { theme: themes[Math.min(dayIndex, themes.length - 1)], note: first ? "以抵達時間為準，可將晚餐改為附近簡單用餐。" : last ? "最後一天請依航班時間縮短活動範圍。" : "景點依每日分組安排，請預留交通與休息時間。", items, custom };
     });
   },
   getTransitGuide: function (city) {
-    const text = `${city.name} ${city.englishName || ""} ${city.countryName || ""}`.toLowerCase();
-    if (/東京|tokyo/.test(text)) return "優先使用地鐵／JR，尖峰時段預留 30–45 分鐘";
-    if (/大阪|osaka/.test(text)) return "優先使用地鐵／JR，景點間預留 20–40 分鐘";
-    if (/首爾|seoul/.test(text)) return "優先使用地鐵，轉乘預留 30–45 分鐘";
-    if (/巴黎|paris|倫敦|london/.test(text)) return "優先使用地鐵／火車，避開尖峰時段";
-    if (/釜山|busan/.test(text)) return "優先使用地鐵與公車，海岸區預留 40–60 分鐘";
-    return "優先使用地鐵／公車，景點間預留 30–45 分鐘";
+    return "請依地圖查詢可用路線與實際時間";
   },
 
   getItinerarySpotKey: function (spot) {
@@ -1312,7 +1307,7 @@ window.PlannerView = {
     return this.buildItineraryPlan(city, days, mode).map((day, index) => {
       const aiDay = aiDayPlans[index];
       const dateLabel = formatPlannerDate(aiDay?.date);
-      const items = day.items.map(item => "【" + item.title + "】" + (item.transport ? "\n交通：" + item.transport : "") + citationFor(item)).join("\n");
+      const items = day.items.map(item => "【" + item.title + "】" + (item.transport ? "\n交通：" + item.transport : "") + (item.routeUrl ? "\n交通時間：請依地圖即時路線確認\n地圖路線：" + item.routeUrl : "") + citationFor(item)).join("\n");
       return "Day " + (index + 1) + (dateLabel ? "（" + dateLabel + "）" : "") + "｜" + (aiDay?.theme || day.theme) + "\n" + (aiDay?.note || day.note) + (aiDay?.routingRationale ? "\n路線安排：" + aiDay.routingRationale : "") + "\n" + items;
     }).join("\n\n");
   },

@@ -280,3 +280,10 @@
 - 城市深度資料卡改用 DOM `textContent` 呈現文字，避免資料字串直接拼入 HTML。
 - AI smoke 新增來源連結有效／缺失及氣候狀態的摘要判定案例；`node --check`（countryView.js、climateService.js、smoke-ai-planning.mjs、sw.js）與 AI smoke 通過。v134 的 `index.html`、`sw.js` 資源查詢及 Service Worker 快取名稱一致。
 - `node scripts/build-city-spot-data.mjs` 清理 0 筆；`node scripts/audit-city-spots.mjs` 通過，200 城有 839 筆完整 AI 景點，來源、介紹、座標、範圍及類型問題均為 0；`node scripts/seed-city-catalog.mjs --validate-only` 與 `node scripts/enrich-image-attributions.mjs --check` 通過。匯入驗證未連線或寫入 Firestore。正式頁部署與介面複驗待後續確認。
+
+## v136 行程交通時間來源與複製路線
+
+- 檢查行程規劃介面時發現步行／大眾運輸提示及城市交通指南會以固定分鐘範圍呈現，沒有實際路線資料來源；複製行程也未附地圖路線。
+- 移除固定分鐘估算，改為提示依地圖路線確認；城市交通指南不再給無來源的分鐘範圍。複製的行程文字附每站 Google Maps 路線及即時查詢交通時間的提示。
+- `node scripts/smoke-ai-planning.mjs` 通過；回歸案例確認行程不含未核實的分鐘區間，含交通時間提示、地圖路線及景點資料來源。`node scripts/audit-city-spots.mjs` 通過：200 城、839 筆合格景點，來源、座標、介紹缺漏皆 0。`node scripts/sync-firestore-budget-rules.mjs --check` 通過，200 城白名單一致。
+- `node --check`（plannerView.js、smoke-ai-planning.mjs、sw.js）、`git diff --check` 通過；`index.html` 與 Service Worker 資源查詢／快取名稱統一升至 v136。此輪未部署正式網站或 Firebase 規則。
