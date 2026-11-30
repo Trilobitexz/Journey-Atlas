@@ -338,3 +338,13 @@
 - `node --check sw.js`、`git diff --check` 通過；HTML 結構解析成功，96 個 DOM ID 唯一，搜尋／帳戶控制 ID 保留，README 相對文件連結皆有效。
 - `node scripts/smoke-ai-planning.mjs` 通過；`index.html` 與 Service Worker 預快取資源參數統一為 v142，快取名稱為 `journey-atlas-shell-v142`。
 - GitHub Pages workflow [#46346943142](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46346943142) 對應提交 `a6ecc62` 並成功；正式網站回應 HTTP 200，載入 CSS v142。
+
+
+## v143 頂部導覽列配置與登入選單樣式
+
+- 搜尋移至頂欄左側；登入帳戶及世界地圖導覽排列在右側，DOM 順序與視覺順序一致。
+- 桌面帳戶按鈕加大並維持文字單行；手機版保留緊湊圖示按鈕。頂欄與帳戶選單採實色底，取消霧面模糊。
+- `index.html` 與 Service Worker 資源版號統一為 v143。
+- `node --check sw.js`、`git diff --check` 通過；HTML 內 102 個 ID 唯一，搜尋、帳戶、所在位置的 DOM 順序正確；README 本地文件連結有效。
+- `node scripts/smoke-ai-planning.mjs` 通過；`index.html` 與 Service Worker 預快取資源參數一致為 v143，快取名稱為 `journey-atlas-shell-v143`。
+- GitHub Pages workflow 與正式網站 v143 狀態待推送後確認。
