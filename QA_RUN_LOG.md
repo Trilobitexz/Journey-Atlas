@@ -347,4 +347,4 @@
 - `index.html` 與 Service Worker 資源版號統一為 v143。
 - `node --check sw.js`、`git diff --check` 通過；HTML 內 102 個 ID 唯一，搜尋、帳戶、所在位置的 DOM 順序正確；README 本地文件連結有效。
 - `node scripts/smoke-ai-planning.mjs` 通過；`index.html` 與 Service Worker 預快取資源參數一致為 v143，快取名稱為 `journey-atlas-shell-v143`。
-- GitHub Pages workflow 與正式網站 v143 狀態待推送後確認。
+- GitHub Pages workflow [#46348749950](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46348749950) 對應提交 `1429d49` 並成功；正式網站回應 HTTP 200，CSS 資源參數為 v143。
