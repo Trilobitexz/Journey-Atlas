@@ -682,13 +682,6 @@ window.PlannerView = {
       const status = host.querySelector("#ai-itinerary-status");
       let cooldownActive = false;
       if (aiGenerationInFlight) return;
-      if (!window.firebaseAuth?.currentUser) {
-        status.textContent = "請先使用 Google 帳戶登入。";
-        const panel = document.getElementById("auth-menu-panel");
-        const trigger = document.getElementById("auth-menu-trigger");
-        if (panel && trigger) { panel.hidden = false; trigger.setAttribute("aria-expanded", "true"); }
-        return;
-      }
       aiGenerationInFlight = true;
       button.disabled = true;
       const dayButtons = Array.from(host.querySelectorAll("[data-days]"));
@@ -699,8 +692,18 @@ window.PlannerView = {
       status.dataset.state = "pending";
       status.textContent = "正在連線 AI 規劃服務…";
       try {
+        status.textContent = "正在連線 AI 規劃服務…";
         await window.FirebaseAIReady;
         if (!window.FirebaseAIPlanner?.available) throw window.FirebaseAIPlanner?.error || new Error("AI 服務尚未完成設定。");
+        status.textContent = "正在確認登入狀態…";
+        await window.FirebaseAuthReady;
+        if (!window.firebaseAuth?.currentUser) {
+          status.textContent = "請先使用 Google 帳戶登入。";
+          const panel = document.getElementById("auth-menu-panel");
+          const trigger = document.getElementById("auth-menu-trigger");
+          if (panel && trigger) { panel.hidden = false; trigger.setAttribute("aria-expanded", "true"); }
+          return;
+        }
         status.textContent = "正在整理城市景點資料…";
         // AI only needs the curated Firestore catalog. Avoid holding up generation
         // while slower live map providers finish their optional enrichment.

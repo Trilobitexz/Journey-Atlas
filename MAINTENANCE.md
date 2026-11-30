@@ -2,13 +2,21 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v144`，下一次發布遞增為 `v145`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v145`，下一次發布遞增為 `v146`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
 - 發布前依 [`QA_CHECKLIST.md`](./QA_CHECKLIST.md) 驗證；每次檢查結果與部署狀態記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
+
 ## 更新摘要
+
+### v145 AI 行程產生可靠性
+
+- Firebase AI 與 Auth readiness promise 都在外部 SDK 載入前建立；Firebase 初始化和登入狀態還原成功或失敗都會完成，避免過早點擊時誤判服務未就緒或把已登入帳戶當成未登入。
+- 將結構化回應解析與索引驗證獨立成服務；格式、天數或景點索引不合規時只自動重試一次，網路、登入、配額與 App Check 錯誤不重送。
+- 新增 AI response recovery smoke，並將服務列入首頁與 Service Worker 預快取；網站與快取版號升至 v145。
+- 端對端 Firebase AI Logic 仍需登入帳戶和已啟用的 Firebase／App Check 設定確認；本機 smoke 不代表已向 Gemini 成功送出請求。
 
 ### v144 手機頂欄世界地圖入口空間
 

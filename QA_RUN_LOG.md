@@ -359,3 +359,12 @@
 - GitHub Pages workflow [#46357509577](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46357509577) 對應提交 `250673a` 並成功；正式首頁與 Service Worker 回應 HTTP 200，CSS 資源及快取名稱均為 v144。
 - 手機版截圖以 390px 輸出時，Edge headless 回報 492–504 CSS px 版面寬度，截圖無法作為精確 390px 驗收；窄螢幕 CSS 已為世界地圖入口保留獨立欄位，仍需在真機或 viewport 可控的瀏覽器完成 320／375／390／430px 視覺驗收。
 - Google 登入、跨帳戶隔離、Firebase Console 設定及真機 PWA 更新仍屬需有效帳戶／裝置的人工驗收，未由本輪自動檢查代替。
+
+## v145 AI 行程產生可靠性
+
+- Firebase AI 與 Auth readiness promise 在外部 SDK 載入前建立；AI 初始化成功、缺設定、SDK 載入失敗，以及初次 Auth 狀態回報都會完成狀態。產生按鈕等待兩項 readiness，避免過早點擊或已登入狀態還原時誤判。
+- 結構化回應服務在 JSON、天數或景點索引不合規時最多重送一次；網路、App Check、登入與配額錯誤維持原錯誤路徑，不重送請求。行程只會在驗證完整通過後保存，既有行程在失敗時保留。
+- `node scripts/smoke-ai-response-recovery.mjs` 通過：啟動 readiness、格式錯誤重試一次、無效索引恢復、持續無效時安全失敗、網路錯誤不重試。
+- `node scripts/smoke-ai-planning.mjs` 通過：200 城 AI 候選、來源與座標驗證、資料補載、行程保存及路線輸出回歸通過。
+- `firebase-ai-config.js` 已設定 App Check 網站金鑰；`gemini-3.8-flash` 符合 [Firebase AI Logic 官方支援模型清單](https://firebase.google.com/docs/ai-logic/models)。本機已確認 App Check 網站金鑰欄位有值；尚未以登入帳戶實際呼叫 Gemini，也未確認 Firebase 專案中的 AI Logic 啟用、App Check 網域與正式金鑰是否相符。此環境沒有 npm／npx／Firebase CLI，未能執行 Firebase AI Logic provisioning 檢查。
+- `index.html`、Service Worker 快取名稱與預快取資源版號統一升至 v145；部署結果待推送後確認。
