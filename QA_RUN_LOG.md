@@ -374,6 +374,6 @@
 - 2026-11-30：氣候圖表移至城市標題下方，使用原生 SVG 顯示近十年每月平均氣溫與平均月雨量折線，兩組數值分開刻度；來源註記、非預報說明與逐月數值清單保留。
 - `node --check src/js/modules/countryView.js`、`node --check src/js/firebase.js`、`node --check src/js/services/aiItineraryResponse.js` 通過；`node scripts/smoke-ai-planning.mjs` 與 `node scripts/smoke-ai-response-recovery.mjs` 通過。
 - `node --check sw.js` 與 `git diff --check` 通過；臨時 SVG 結構檢查確認兩組刻度、缺值斷線、23 個有效資料點、12 個月份標籤及圖表無障礙角色；`index.html` 與 Service Worker 資源版號均為 v146。
-- 手動桌機／手機圖表視覺驗收尚未完成。此執行環境有 Node.js v24.22.3，但沒有 `npm`／`npx`；未執行 Firebase CLI 專案清單、`apps:list` 或 `npx -y firebase-tools@latest init ailogic`。
-- Firebase AI Logic Gemini Developer API 的真實請求仍待驗收。需在 `firebase.json` 所在專案目錄，以已登入並確認指向 `dt-action-app` 的 Firebase CLI 環境啟用 AI Logic，接著在授權網域的瀏覽器以 Google 帳戶登入並實際產生行程；也需 Firebase Console 的 Google 登入、Web App App Check／reCAPTCHA Enterprise 網域設定正確。尚未以真實帳戶驗證。
+- Firebase CLI 預檢透過內建 pnpm 的 `dlx firebase-tools@latest` 執行（環境有 Node.js v24.22.3，但無 npm／npx）：已驗證登入狀態可存取 `dt-action-app`，並找到 2 個 Web App。依 `src/js/firebase.js` 的 appId 選取 `DT-Action-App`，執行互動式 `init ailogic` 成功，CLI 回報已為該 Web App 啟用 Firebase AI Logic。原始 `npx -y` 不可用，因此使用相同 Firebase CLI 的 pnpm dlx 入口完成。
+- Google 帳戶登入後實際生成行程仍待瀏覽器驗收；Firebase Console 的 Google 登入、App Check／reCAPTCHA Enterprise 網域與正式網站來源仍需確認。尚未以真實帳戶驗證。手動桌機／手機圖表視覺驗收也尚未完成。
 - `index.html`、Service Worker 預快取資源版號及快取名稱統一升至 v146；部署與線上狀態未驗證。

@@ -15,7 +15,7 @@
 
 - 城市資訊區前移近十年每月氣候參考，以氣溫與雨量雙折線呈現；兩組資料採各自垂直刻度，附來源、歷史參考提醒與逐月數值檢視。
 - 圖表以原生 SVG 繪製，保留小螢幕橫向瀏覽與讀屏標題／描述，沒有新增圖表套件。
-- AI 行程使用的 `gemini-3.8-flash` 目前列於 [Firebase AI Logic 支援模型](https://firebase.google.com/docs/ai-logic/models)；Firebase 專案啟用及 Google 帳戶實際生成仍待已登入 CLI／瀏覽器環境完成驗收。
+- AI 行程使用的 `gemini-3.8-flash` 目前列於 [Firebase AI Logic 支援模型](https://firebase.google.com/docs/ai-logic/models)；Firebase AI Logic 已啟用於網站使用的 Web App，Google 帳戶實際生成及 App Check 網域仍待瀏覽器驗收。
 - 網站與 Service Worker 快取版號升至 v146；檢查結果記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ### v145 AI 行程產生可靠性
