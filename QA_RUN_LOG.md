@@ -377,3 +377,18 @@
 - Firebase CLI 預檢透過內建 pnpm 的 `dlx firebase-tools@latest` 執行（環境有 Node.js v24.22.3，但無 npm／npx）：已驗證登入狀態可存取 `dt-action-app`，並找到 2 個 Web App。依 `src/js/firebase.js` 的 appId 選取 `DT-Action-App`，執行互動式 `init ailogic` 成功，CLI 回報已為該 Web App 啟用 Firebase AI Logic。原始 `npx -y` 不可用，因此使用相同 Firebase CLI 的 pnpm dlx 入口完成。
 - 使用者於 2026-11-30 回報 Google 帳戶登入與 AI 行程生成實測成功，端對端功能驗收通過。Firebase Console 的 provider／App Check 設定未另行逐項檢視；手動桌機／手機圖表視覺驗收仍未完成。
 - `index.html`、Service Worker 預快取資源版號及快取名稱統一升至 v146；部署與線上狀態未驗證。
+
+
+## v147 氣候資料缺值修正（本機，未推送）
+
+- `climateService.js` 將 null、undefined、空字串視為缺值；氣溫無有效讀數時保留 null，雨量只平均完整日資料的年月，避免缺值變成 0°C／0 mm；快取鍵升至 v2，舊版快取不會重用。
+- 氣候服務合成資料驗證：缺值維持 null；完整月份的真實 0 mm 維持 0；不完整月份不納入雨量平均。
+- 驗證通過：44 個 JS／MJS 語法；AI 規劃及 AI 復原 smoke；200 城、839 筆合格景點（資料問題 0）；793 張圖片署名（缺漏 0）；Firestore 白名單 200 城一致。HTML 有 102 個唯一 ID、34 個本機資源參照；42 個 Service Worker 預快取檔案存在，HTML／資源／快取名稱均為 v147。氣候合成資料確認缺值為 null、完整的 0 mm 保持為零、不完整月份雨量不納入。
+- 尚未做瀏覽器桌機／手機視覺驗收；未推送。
+
+
+## v148 手機氣候圖表操作提示（本機，未推送）
+
+- 氣候圖表在小螢幕保留可讀的 620px 圖寬，加入左右滑動提示；捲動容器標記為具名稱的 region，設為鍵盤可聚焦並呈現 focus-visible 外框。
+- 驗證通過：44 個 JS／MJS 語法；AI 規劃與 Firebase AI 復原 smoke；折線圖操作結構（手機提示、鍵盤可聚焦、具名稱的捲動區）；HTML 102 個唯一 ID、34 個本機參照；42 個預快取檔案存在，HTML／Service Worker／資源查詢均為 v148。
+- 尚未做瀏覽器桌機／手機實際視覺驗收；未推送。

@@ -2,7 +2,7 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v146`，下一次發布遞增為 `v147`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v148`，下一次發布遞增為 `v149`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
@@ -10,6 +10,16 @@
 
 
 ## 更新摘要
+
+### v148 手機氣候圖表操作提示
+
+- 保留圖表在窄螢幕的可讀寬度，增加左右滑動提示；圖表捲動區可聚焦並以鍵盤水平捲動。
+- `index.html`、Service Worker 預快取資源與快取名稱統一升至 v148；視覺驗收狀態記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
+
+### v147 氣候資料缺值處理
+
+- Open-Meteo 的 null、未提供或空字串數值不再轉成零；雨量月累積只納入每日數值完整的年度月份，缺值不會形成虛假的 0 mm；氣候快取鍵升至 v2，舊版可能含錯誤零值的快取不會被重用。
+- `index.html`、Service Worker 預快取資源與快取名稱統一升至 v147；本機驗證及發布狀態記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ### v146 城市氣候趨勢圖與資料檢視
 

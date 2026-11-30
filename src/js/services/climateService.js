@@ -5,7 +5,7 @@ window.ClimateService = {
     sourceLabel: "Open-Meteo Historical Weather API",
     sourceUrl: "https://open-meteo.com/en/docs/historical-weather-api"
   },
-  storageKey: "journey-atlas-climate-monthly-v1",
+  storageKey: "journey-atlas-climate-monthly-v2",
   timeoutMs: 12000,
   retentionMs: 60 * 24 * 60 * 60 * 1000,
   getMonthlyNormals: async function(latitude, longitude) {
@@ -39,16 +39,17 @@ window.ClimateService = {
       const temperatures = payload.daily?.temperature_2m_mean || [];
       const precipitation = payload.daily?.precipitation_sum || [];
       const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, years: new Map() }));
+      const asClimateNumber = value => value === null || value === undefined || (typeof value === "string" && value.trim() === "") ? NaN : Number(value);
       dates.forEach((date, index) => {
         const year = Number(String(date).slice(0, 4));
         const monthIndex = Number(String(date).slice(5, 7)) - 1;
         const bucket = months[monthIndex];
         if (!bucket || !Number.isInteger(year)) return;
-        if (!bucket.years.has(year)) bucket.years.set(year, { tempTotal: 0, tempCount: 0, rainTotal: 0 });
+        if (!bucket.years.has(year)) bucket.years.set(year, { tempTotal: 0, tempCount: 0, rainTotal: 0, rainCount: 0 });
         const annualMonth = bucket.years.get(year);
-        const temp = Number(temperatures[index]), rain = Number(precipitation[index]);
+        const temp = asClimateNumber(temperatures[index]), rain = asClimateNumber(precipitation[index]);
         if (Number.isFinite(temp)) { annualMonth.tempTotal += temp; annualMonth.tempCount += 1; }
-        if (Number.isFinite(rain)) annualMonth.rainTotal += rain;
+        if (Number.isFinite(rain)) { annualMonth.rainTotal += rain; annualMonth.rainCount += 1; }
       });
       const data = months.map(item => {
         const yearly = [...item.years.values()];
@@ -56,7 +57,10 @@ window.ClimateService = {
         return {
           month: item.month,
           temperatureC: temperatureYears.length ? Math.round(temperatureYears.reduce((sum, year) => sum + year.tempTotal / year.tempCount, 0) / temperatureYears.length * 10) / 10 : null,
-          precipitationMm: yearly.length ? Math.round(yearly.reduce((sum, year) => sum + year.rainTotal, 0) / yearly.length) : null,
+          precipitationMm: (() => {
+            const completeYears = [...item.years.entries()].filter(([sampleYear, sample]) => sample.rainCount === new Date(Date.UTC(sampleYear, item.month, 0)).getUTCDate());
+            return completeYears.length ? Math.round(completeYears.reduce((sum, [, sample]) => sum + sample.rainTotal, 0) / completeYears.length) : null;
+          })(),
           sampleYears: yearly.length
         };
       });

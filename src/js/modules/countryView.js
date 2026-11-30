@@ -497,8 +497,15 @@ window.CountryView = {
         legend.className = "city-climate-legend";
         legend.setAttribute("aria-label", "圖表圖例");
         legend.innerHTML = '<span class="climate-legend-temperature">平均氣溫（°C）</span><span class="climate-legend-precipitation">平均月雨量（mm）</span>';
+        const chartHint = document.createElement("small");
+        chartHint.className = "climate-chart-scroll-hint";
+        chartHint.setAttribute("aria-hidden", "true");
+        chartHint.textContent = "左右滑動圖表可查看全年各月份";
         const chartWrap = document.createElement("div");
         chartWrap.className = "climate-chart-scroll";
+        chartWrap.setAttribute("role", "region");
+        chartWrap.setAttribute("aria-label", "氣候趨勢圖，可左右捲動查看全年月份");
+        chartWrap.setAttribute("tabindex", "0");
         chartWrap.appendChild(createClimateChart(months));
         const monthlyDetails = document.createElement("details");
         monthlyDetails.className = "city-climate-monthly-details";
@@ -527,7 +534,7 @@ window.CountryView = {
         sourceLink.rel = "noopener noreferrer";
         sourceLink.textContent = currentCity.climateSource.sourceLabel;
         note.appendChild(sourceLink);
-        climatePanel.replaceChildren(header, legend, chartWrap, monthlyDetails, note);
+        climatePanel.replaceChildren(header, legend, chartHint, chartWrap, monthlyDetails, note);
       }).catch(() => {
         if (state.selectedCityId !== cityId) return;
         climatePanel.hidden = true;
