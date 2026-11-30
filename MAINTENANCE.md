@@ -2,13 +2,20 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v141`，下一次發布遞增為 `v142`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v142`，下一次發布遞增為 `v143`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
 - 發布前依 [`QA_CHECKLIST.md`](./QA_CHECKLIST.md) 驗證；每次檢查結果與部署狀態記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ## 更新摘要
+
+### v142 README 精簡與頂部導覽列整理
+
+- 精簡 README，集中呈現功能、架構、資料原則與文件索引；詳細維運步驟保留於各專門文件。
+- 導覽列改為左側所在位置、中央搜尋、右側帳戶三欄配置；搜尋框加入清晰圖示與焦點樣式，手機版維持可用搜尋寬度及觸控尺寸。
+- `index.html` 與 Service Worker 網站資源快取版號升至 v142。
+- 檢查結果與正式發布狀態記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ### v141 導覽列帳戶入口與維護文件整理
 

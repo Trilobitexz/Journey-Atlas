@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light">
 
   <meta name="description" content="從互動地圖開始，慢慢探索世界城市、旅行風格、航班預算與精選景點。">
-  <link rel="manifest" href="manifest.json?v=141">
-  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.svg?v=141">
+  <link rel="manifest" href="manifest.json?v=142">
+  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.svg?v=142">
   <title>旅途指南 Journey Atlas｜目的地探索與旅行規劃</title>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <!-- MapLibre GL JS：單一 WebGL 畫布支援平面與 globe 投影。 -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-    <link rel="stylesheet" href="src/css/style.css?v=141">
+    <link rel="stylesheet" href="src/css/style.css?v=142">
 
 </head>
 <body>
@@ -44,8 +44,8 @@
 
         <div class="header-actions">
           <div class="global-search-wrap" id="global-search-wrap">
-            <span aria-hidden="true">⌕</span>
-            <input id="global-search" type="search" role="combobox" aria-label="搜尋全球城市或國家" aria-autocomplete="list" aria-controls="global-search-results" aria-expanded="false" placeholder="想去哪裡？搜尋城市或國家" autocomplete="off">
+            <span class="global-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg></span>
+            <input id="global-search" type="search" role="combobox" aria-label="搜尋全球城市或國家" aria-autocomplete="list" aria-controls="global-search-results" aria-expanded="false" placeholder="搜尋城市或國家" autocomplete="off">
             <div class="global-search-results" id="global-search-results" role="listbox" hidden></div>
           </div>
         </div>
@@ -329,43 +329,43 @@
       });
       window.mapLibreReady.catch(error => console.error(error));
     </script>
-    <script src="src/js/map/geoContinents.js?v=141" defer></script>
-    <script src="src/js/map/mapManager.js?v=141" defer></script>
+    <script src="src/js/map/geoContinents.js?v=142" defer></script>
+    <script src="src/js/map/mapManager.js?v=142" defer></script>
 
     <!-- 載入資料庫與各洲資料模組 -->
-    <script src="src/data/travelData.js?v=141" defer></script>
-    <script src="src/data/countries/asia.js?v=141" defer></script>
-    <script src="src/data/countries/europe.js?v=141" defer></script>
-    <script src="src/data/countries/others.js?v=141" defer></script>
-    <script src="src/data/globalCities.js?v=141" defer></script>
-    <script src="src/data/cityCatalogExpansion.js?v=141" defer></script>
-    <script src="src/data/cityGeonames.js?v=141" defer></script>
-    <script src="src/data/cityCoordinates.js?v=141" defer></script>
-    <script src="src/data/cityEnrichment.js?v=141" defer></script>
+    <script src="src/data/travelData.js?v=142" defer></script>
+    <script src="src/data/countries/asia.js?v=142" defer></script>
+    <script src="src/data/countries/europe.js?v=142" defer></script>
+    <script src="src/data/countries/others.js?v=142" defer></script>
+    <script src="src/data/globalCities.js?v=142" defer></script>
+    <script src="src/data/cityCatalogExpansion.js?v=142" defer></script>
+    <script src="src/data/cityGeonames.js?v=142" defer></script>
+    <script src="src/data/cityCoordinates.js?v=142" defer></script>
+    <script src="src/data/cityEnrichment.js?v=142" defer></script>
     <!-- 載入資料層與即時 API 服務 (階段二) -->
-    <script src="src/js/services/currencyService.js?v=141" defer></script>
-    <script src="src/js/services/spotTextService.js?v=141" defer></script>
-    <script src="src/js/services/nationalInfoService.js?v=141" defer></script>
-    <script src="src/js/services/climateService.js?v=141" defer></script>
-    <script src="src/js/services/roadRouteService.js?v=141" defer></script>
-    <script src="src/js/services/weatherService.js?v=141" defer></script>
-    <script src="src/js/services/flightService.js?v=141" defer></script>
-    <script src="src/js/services/spotService.js?v=141" defer></script>
-    <script src="src/js/services/cityCatalogService.js?v=141" defer></script>
+    <script src="src/js/services/currencyService.js?v=142" defer></script>
+    <script src="src/js/services/spotTextService.js?v=142" defer></script>
+    <script src="src/js/services/nationalInfoService.js?v=142" defer></script>
+    <script src="src/js/services/climateService.js?v=142" defer></script>
+    <script src="src/js/services/roadRouteService.js?v=142" defer></script>
+    <script src="src/js/services/weatherService.js?v=142" defer></script>
+    <script src="src/js/services/flightService.js?v=142" defer></script>
+    <script src="src/js/services/spotService.js?v=142" defer></script>
+    <script src="src/js/services/cityCatalogService.js?v=142" defer></script>
     <!-- 載入狀態管理 Store (階段三) -->
-    <script src="src/js/store/appStore.js?v=141" defer></script>
+    <script src="src/js/store/appStore.js?v=142" defer></script>
 
 
     <!-- 載入視圖模組 -->
-    <script src="src/js/modules/continentView.js?v=141" defer></script>
-    <script src="src/js/modules/countryView.js?v=141" defer></script>
-    <script src="src/js/modules/globalCitiesView.js?v=141" defer></script>
-    <script src="src/js/modules/plannerView.js?v=141" defer></script>
-    <script src="src/js/modules/worldHighlightsView.js?v=141" defer></script>
-    <script src="src/js/firebase-ai-config.js?v=141" defer></script>
-    <script src="src/js/firebase.js?v=141" defer></script>
-    <script src="src/js/app.js?v=141" defer></script>
-    <script src="src/js/pwa.js?v=141" defer></script>
+    <script src="src/js/modules/continentView.js?v=142" defer></script>
+    <script src="src/js/modules/countryView.js?v=142" defer></script>
+    <script src="src/js/modules/globalCitiesView.js?v=142" defer></script>
+    <script src="src/js/modules/plannerView.js?v=142" defer></script>
+    <script src="src/js/modules/worldHighlightsView.js?v=142" defer></script>
+    <script src="src/js/firebase-ai-config.js?v=142" defer></script>
+    <script src="src/js/firebase.js?v=142" defer></script>
+    <script src="src/js/app.js?v=142" defer></script>
+    <script src="src/js/pwa.js?v=142" defer></script>
   </div>
 </body>
 </html>
