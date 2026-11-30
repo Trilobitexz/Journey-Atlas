@@ -367,4 +367,4 @@
 - `node scripts/smoke-ai-response-recovery.mjs` 通過：啟動 readiness、格式錯誤重試一次、無效索引恢復、持續無效時安全失敗、網路錯誤不重試。
 - `node scripts/smoke-ai-planning.mjs` 通過：200 城 AI 候選、來源與座標驗證、資料補載、行程保存及路線輸出回歸通過。
 - `firebase-ai-config.js` 已設定 App Check 網站金鑰；`gemini-3.8-flash` 符合 [Firebase AI Logic 官方支援模型清單](https://firebase.google.com/docs/ai-logic/models)。本機已確認 App Check 網站金鑰欄位有值；尚未以登入帳戶實際呼叫 Gemini，也未確認 Firebase 專案中的 AI Logic 啟用、App Check 網域與正式金鑰是否相符。此環境沒有 npm／npx／Firebase CLI，未能執行 Firebase AI Logic provisioning 檢查。
-- `index.html`、Service Worker 快取名稱與預快取資源版號統一升至 v145；部署結果待推送後確認。
+- `index.html`、Service Worker 快取名稱與預快取資源版號統一升至 v145。GitHub Pages workflow [#46412605692](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46412605692) 對應提交 `9b744a5` 並成功；正式首頁 HTTP 200、CSS v145，Service Worker 快取名稱為 v145。
