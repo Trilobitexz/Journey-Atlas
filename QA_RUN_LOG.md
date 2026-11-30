@@ -356,5 +356,6 @@
 - 手機頂欄改用三欄 grid，為帳戶按鈕保留 40px，並為世界地圖入口保留 70–92px；搜尋使用其餘寬度。`index.html`、`sw.js` 與快取名升至 v144。
 - Edge 桌面截圖確認搜尋在左側，單行帳戶與世界地圖入口在右側；登入面板為不帶霧面背景的白色面板。
 - 自動檢查通過：42 個 JS／MJS 語法、`node --check sw.js`、`git diff --check`、AI 規劃 smoke、200 城景點稽核（839 筆合格候選，問題 0）、793 張圖片署名檢查（缺漏 0）、Firestore 預算白名單檢查（200 城）。
+- GitHub Pages workflow [#46357509577](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46357509577) 對應提交 `250673a` 並成功；正式首頁與 Service Worker 回應 HTTP 200，CSS 資源及快取名稱均為 v144。
 - 手機版截圖以 390px 輸出時，Edge headless 回報 492–504 CSS px 版面寬度，截圖無法作為精確 390px 驗收；窄螢幕 CSS 已為世界地圖入口保留獨立欄位，仍需在真機或 viewport 可控的瀏覽器完成 320／375／390／430px 視覺驗收。
 - Google 登入、跨帳戶隔離、Firebase Console 設定及真機 PWA 更新仍屬需有效帳戶／裝置的人工驗收，未由本輪自動檢查代替。
