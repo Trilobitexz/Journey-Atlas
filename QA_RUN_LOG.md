@@ -328,4 +328,4 @@
 - `node --check sw.js`、`git diff --check` 與 DOM／版號結構檢查通過；HTML 內 102 個 ID 均唯一，`index.html` 與 Service Worker 預快取參數一致為 v141。
 - `node scripts/smoke-ai-planning.mjs` 通過；`node scripts/audit-city-spots.mjs` 驗證 200 城、839 筆合格 AI 候選且資料問題為 0；圖片署名檢查驗證 793 張、缺署名 0。
 - `node scripts/seed-city-catalog.mjs --validate-only` 驗證 200 城、839 筆景點通過；未連線 Firebase 或寫入 Firestore。尚未以登入帳戶呼叫 Firebase AI Logic。
-- GitHub Pages workflow 與正式網站 v141 狀態待推送後確認。
+- GitHub Pages workflow [#46346039655](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46346039655) 對應提交 `1cb2296` 並成功；正式網站回應 HTTP 200，標題正常，CSS 資源參數為 v141。
