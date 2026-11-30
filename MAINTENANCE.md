@@ -2,7 +2,7 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v145`，下一次發布遞增為 `v146`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v146`，下一次發布遞增為 `v147`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
@@ -10,6 +10,13 @@
 
 
 ## 更新摘要
+
+### v146 城市氣候趨勢圖與資料檢視
+
+- 城市資訊區前移近十年每月氣候參考，以氣溫與雨量雙折線呈現；兩組資料採各自垂直刻度，附來源、歷史參考提醒與逐月數值檢視。
+- 圖表以原生 SVG 繪製，保留小螢幕橫向瀏覽與讀屏標題／描述，沒有新增圖表套件。
+- AI 行程使用的 `gemini-3.8-flash` 目前列於 [Firebase AI Logic 支援模型](https://firebase.google.com/docs/ai-logic/models)；Firebase 專案啟用及 Google 帳戶實際生成仍待已登入 CLI／瀏覽器環境完成驗收。
+- 網站與 Service Worker 快取版號升至 v146；檢查結果記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ### v145 AI 行程產生可靠性
 

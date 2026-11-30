@@ -4,6 +4,75 @@ function getSpotImageAttributionText(spot) {
   return attribution ? `圖片來源：${attribution}` : "圖片來源";
 }
 
+function createClimateChart(months) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("class", "climate-line-chart");
+  svg.setAttribute("viewBox", "0 0 760 300");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-labelledby", "city-climate-chart-title city-climate-chart-description");
+  const add = (name, attributes = {}, text = "") => {
+    const element = document.createElementNS(namespace, name);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
+    if (text) element.textContent = text;
+    return element;
+  };
+  svg.append(
+    add("title", { id: "city-climate-chart-title" }, "近十年每月平均氣溫與雨量折線圖"),
+    add("desc", { id: "city-climate-chart-description" }, "上下兩條折線分別顯示每月平均氣溫與平均月雨量，兩者使用各自刻度；可展開下方清單查看完整逐月數值。")
+  );
+
+  const left = 62, right = 738, width = right - left;
+  const tracks = [
+    { key: "temperatureC", label: "平均氣溫（°C）", color: "#c66b4e", top: 40, bottom: 112, minimum: Math.min(...months.map(item => item.temperatureC).filter(Number.isFinite)), maximum: Math.max(...months.map(item => item.temperatureC).filter(Number.isFinite)) },
+    { key: "precipitationMm", label: "平均月雨量（mm）", color: "#397b9b", top: 164, bottom: 236, minimum: 0, maximum: Math.max(...months.map(item => item.precipitationMm).filter(Number.isFinite)) }
+  ];
+  tracks.forEach(track => {
+    const available = Number.isFinite(track.minimum) && Number.isFinite(track.maximum);
+    if (!available) return;
+    const span = track.maximum - track.minimum || 1;
+    const min = track.key === "temperatureC" ? track.minimum - span * 0.12 : 0;
+    const max = track.maximum + span * 0.12 || 1;
+    const plotHeight = track.bottom - track.top;
+    const yFor = value => track.bottom - (value - min) / (max - min) * plotHeight;
+    svg.appendChild(add("text", { x: left, y: track.top - 13, class: "climate-axis-title", fill: track.color }, track.label));
+    for (let tick = 0; tick <= 2; tick++) {
+      const value = min + (max - min) * (2 - tick) / 2;
+      const y = track.top + plotHeight * tick / 2;
+      svg.appendChild(add("line", { x1: left, y1: y, x2: right, y2: y, class: "climate-gridline" }));
+      svg.appendChild(add("text", { x: left - 8, y: y + 4, "text-anchor": "end", class: "climate-axis-value" }, track.key === "temperatureC" ? value.toFixed(0) : value.toFixed(0)));
+    }
+    let segment = [];
+    const lines = [];
+    const points = [];
+    const flushSegment = () => {
+      if (segment.length > 1) {
+        const d = segment.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
+        lines.push(add("path", { d, class: "climate-series-line", stroke: track.color }));
+      }
+      segment = [];
+    };
+    months.forEach((item, index) => {
+      const value = item[track.key];
+      if (!Number.isFinite(value)) { flushSegment(); return; }
+      const point = { x: left + width * index / (months.length - 1), y: yFor(value) };
+      segment.push(point);
+      const label = track.key === "temperatureC" ? `${item.month}月：${value}°C` : `${item.month}月：${value} mm`;
+      const circle = add("circle", { cx: point.x, cy: point.y, r: 3.5, class: "climate-series-point", fill: track.color });
+      circle.appendChild(add("title", {}, label));
+      points.push(circle);
+    });
+    flushSegment();
+    lines.forEach(line => svg.appendChild(line));
+    points.forEach(point => svg.appendChild(point));
+  });
+  months.forEach((item, index) => {
+    const x = left + width * index / (months.length - 1);
+    svg.appendChild(add("text", { x, y: 270, "text-anchor": "middle", class: "climate-month-label" }, `${item.month}月`));
+  });
+  return svg;
+}
+
 window.CountryView = {
   getGlobalCityProfile: function(city) {
     return {
@@ -20,7 +89,7 @@ window.CountryView = {
       && window.SpotTextService?.isValidHttpUrl(city.descriptionSource.pageUrl));
     if (climateStatus === "available") {
       return hasSourcedDescription
-        ? "附來源城市介紹與歷史氣候參考均已載入；可查看上方介紹與下方氣候資料卡。"
+        ? "附來源城市介紹與歷史氣候參考均已載入；可查看上方氣候圖表與城市介紹。"
         : "歷史氣候參考已載入；附來源城市介紹尚未取得。";
     }
     if (climateStatus === "loading") {
@@ -415,10 +484,42 @@ window.CountryView = {
         currentCity.climateSource = { ...window.ClimateService.source };
         currentCity.climate = months.map(item => `${item.month}月 ${item.temperatureC === null ? "—" : `${item.temperatureC}°C`}, 雨量 ${item.precipitationMm === null ? "—" : `${item.precipitationMm} mm/月`}`).join(" · ");
         updateCityDepthStatus();
-        const heading = document.createElement("strong"); heading.textContent = "🌦️ 每月氣候參考（近十年歷史平均）";
-        const summary = document.createElement("p");
-        summary.textContent = months.map(item => `${item.month}月 ${item.temperatureC === null ? "—" : `${item.temperatureC}°C`}, 雨量 ${item.precipitationMm === null ? "—" : `${item.precipitationMm} mm/月`}`).join("　·　");
+        const heading = document.createElement("h4");
+        heading.className = "city-climate-heading";
+        heading.textContent = "🌦️ 每月氣候參考";
+        const period = document.createElement("span");
+        period.className = "city-climate-period";
+        period.textContent = "近十年歷史平均";
+        const header = document.createElement("div");
+        header.className = "city-climate-header";
+        header.append(heading, period);
+        const legend = document.createElement("div");
+        legend.className = "city-climate-legend";
+        legend.setAttribute("aria-label", "圖表圖例");
+        legend.innerHTML = '<span class="climate-legend-temperature">平均氣溫（°C）</span><span class="climate-legend-precipitation">平均月雨量（mm）</span>';
+        const chartWrap = document.createElement("div");
+        chartWrap.className = "climate-chart-scroll";
+        chartWrap.appendChild(createClimateChart(months));
+        const monthlyDetails = document.createElement("details");
+        monthlyDetails.className = "city-climate-monthly-details";
+        const monthlySummary = document.createElement("summary");
+        monthlySummary.textContent = "查看各月數值";
+        const monthlyValues = document.createElement("ul");
+        monthlyValues.className = "city-climate-monthly-values";
+        months.forEach(item => {
+          const row = document.createElement("li");
+          const monthLabel = document.createElement("strong");
+          monthLabel.textContent = `${item.month}月`;
+          const temperature = document.createElement("span");
+          temperature.textContent = item.temperatureC === null ? "—" : `${item.temperatureC}°C`;
+          const precipitation = document.createElement("span");
+          precipitation.textContent = item.precipitationMm === null ? "—" : `${item.precipitationMm} mm`;
+          row.append(monthLabel, temperature, precipitation);
+          monthlyValues.appendChild(row);
+        });
+        monthlyDetails.append(monthlySummary, monthlyValues);
         const note = document.createElement("small");
+        note.className = "city-climate-source-note";
         note.append("歷史氣候平均僅供季節規劃參考，不是出發日天氣預報。資料來源：");
         const sourceLink = document.createElement("a");
         sourceLink.href = currentCity.climateSource.sourceUrl;
@@ -426,7 +527,7 @@ window.CountryView = {
         sourceLink.rel = "noopener noreferrer";
         sourceLink.textContent = currentCity.climateSource.sourceLabel;
         note.appendChild(sourceLink);
-        climatePanel.replaceChildren(heading, summary, note);
+        climatePanel.replaceChildren(header, legend, chartWrap, monthlyDetails, note);
       }).catch(() => {
         if (state.selectedCityId !== cityId) return;
         climatePanel.hidden = true;
