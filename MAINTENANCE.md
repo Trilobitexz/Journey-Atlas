@@ -2,13 +2,20 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v143`，下一次發布遞增為 `v144`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v144`，下一次發布遞增為 `v145`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
 - 發布前依 [`QA_CHECKLIST.md`](./QA_CHECKLIST.md) 驗證；每次檢查結果與部署狀態記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ## 更新摘要
+
+### v144 手機頂欄世界地圖入口空間
+
+- 手機頂欄改為三欄配置，固定保留帳戶按鈕 40px 與世界地圖入口 70–92px，搜尋欄使用剩餘寬度。
+- Edge headless 的 390px 輸出實際以 492–504 CSS px 排版，無法驗證真正 390px 裝置畫面；相關限制記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
+- `index.html` 與 Service Worker 網站資源快取版號升至 v144。
+- 桌面畫面與自動資料檢查記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。
 
 ### v143 導覽列排序與登入選單樣式
 

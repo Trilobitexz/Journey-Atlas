@@ -3766,11 +3766,12 @@ body.sidebar-collapsed .app-sidebar { width: 100%; }
     padding-top: max(.45rem, env(safe-area-inset-top));
   }
   .header-inner {
+    display: grid;
     min-height: 44px;
-    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 22vw);
+    grid-template-columns: minmax(0, 1fr) 40px clamp(70px, 22vw, 92px);
     gap: .45rem;
   }
-  .header-actions { width: 100%; }
+  .header-actions { grid-column: 1; width: 100%; min-width: 0; margin: 0; }
   .global-search-wrap {
     width: 100%;
     max-width: none;
@@ -3795,7 +3796,9 @@ body.sidebar-collapsed .app-sidebar { width: 100%; }
   .breadcrumb-nav {
     grid-column: 3;
     justify-self: end;
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
     font-size: .67rem;
   }
   .global-search-results {
