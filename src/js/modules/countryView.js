@@ -192,46 +192,54 @@ window.CountryView = {
     const flightSearch = window.FlightService?.generateSearchUrls(currentCity?.name || country.name);
 
     const flightEl = document.getElementById("detail-flight-content");
+    const routeText = country.flightInfo.hasDirect === null
+      ? [currentCity?.name || country.name, country.flightInfo.flightTime].filter(Boolean).join("：")
+      : [country.flightInfo.departureFrom, country.flightInfo.flightTime].filter(Boolean).join(" ｜ ");
     flightEl.innerHTML = `
-      <div class="data-status-row" style="margin-bottom: 0.75rem;">
+      <div class="data-status-row travel-info-status">
         ${country.flightInfo.hasDirect === true
-          ? '<span class="badge-tag badge-direct" style="font-size:0.85rem;">✅ 台灣出發支援直飛</span>'
+          ? '<span class="badge-tag badge-direct">✅ 台灣出發支援直飛</span>'
           : country.flightInfo.hasDirect === false
-            ? '<span class="badge-tag badge-transit" style="font-size:0.85rem;">⚠️ 台灣出發需轉機</span>'
+            ? '<span class="badge-tag badge-transit">⚠️ 台灣出發需轉機</span>'
             : '<span class="data-source-badge">依城市與出發日期即時查詢</span>'}
         <span class="data-source-badge" title="實際航班與班表請以航空公司和即時查詢結果為準。">班表資訊 ⓘ</span>
       </div>
-      <p style="margin-bottom: 0.4rem; font-size: 0.9rem;"><strong>出發與航程：</strong>${country.flightInfo.hasDirect === null ? `${currentCity?.name || country.name}：${country.flightInfo.flightTime}` : `${country.flightInfo.departureFrom} ｜ ${country.flightInfo.flightTime}`}</p>
-      <p style="margin-bottom: 0.4rem; font-size: 0.9rem;"><strong>執飛航空公司：</strong>${country.flightInfo.airlines.length ? country.flightInfo.airlines.join("、") : "請以即時航班查詢結果為準"}</p>
-      <p style="font-size: 0.85rem; color: var(--text-muted); background: #f8fafc; padding: 0.5rem; border-radius: 6px; margin: 0.5rem 0;">💡 貼心提醒：${country.flightInfo.tips}</p>
-      <div style="display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap;">
-        <a href="${flightSearch?.googleFlightsUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-action" style="text-decoration:none; display:inline-block; text-align:center; padding:6px 12px; font-size:0.8rem; width:auto;">
-          🔍 Google 航班即時比價
-        </a>
-        <a href="${flightSearch?.skyscannerUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-action" style="text-decoration:none; display:inline-block; text-align:center; padding:6px 12px; font-size:0.8rem; background:#e0f2fe; color:#0369a1; width:auto;">
-          ✈️ Skyscanner 查價
-        </a>
+      <dl class="travel-info-list">
+        <div><dt>出發與航程</dt><dd>${routeText}</dd></div>
+        <div><dt>執飛航空公司</dt><dd>${country.flightInfo.airlines.length ? country.flightInfo.airlines.join("、") : "請以即時航班查詢結果為準"}</dd></div>
+      </dl>
+      <p class="travel-info-note">💡 貼心提醒：${country.flightInfo.tips}</p>
+      <div class="flight-search-actions">
+        <a href="${flightSearch?.googleFlightsUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-action flight-search-link">🔍 Google 航班即時比價</a>
+        <a href="${flightSearch?.skyscannerUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-action flight-search-link flight-search-link-secondary">✈️ Skyscanner 查價</a>
       </div>
     `;
+
   },
 
   // 畫面 3：物價資訊卡片
   renderPriceInfo: function(country) {
     const priceEl = document.getElementById("detail-price-content");
     if (country.priceLevel.verified === false) {
-      priceEl.innerHTML = `<div class="data-status-row" style="margin-bottom:0.75rem;"><span class="data-source-badge">城市消費依日期與區域變動</span></div><p><strong>${country.cities[0]?.name || country.name}</strong>：${country.priceLevel.budget || "餐飲、交通與住宿價格會隨日期、區域及供應商變動，請使用下方城市行程與即時服務查詢。"} </p><p style="font-size:0.85rem; color:var(--text-muted);">航班、匯率、天氣與景點資料會分別連結至其來源；頁面不以國家平均值冒充城市即時價格。</p>`;
+      priceEl.innerHTML = `
+        <div class="data-status-row travel-info-status"><span class="data-source-badge">城市消費依日期與區域變動</span></div>
+        <p class="travel-info-summary"><strong>${country.cities[0]?.name || country.name}</strong>：${country.priceLevel.budget || "餐飲、交通與住宿價格會隨日期、區域及供應商變動，請使用下方城市行程與即時服務查詢。"}</p>
+        <p class="travel-info-note">航班、匯率、天氣與景點資料會分別連結至其來源；頁面不以國家平均值冒充城市即時價格。</p>
+      `;
       return;
     }
     priceEl.innerHTML = `
-      <div class="data-status-row" style="margin-bottom: 0.75rem;">
-        <span class="badge-tag" style="background:#e0f2fe; color:#0369a1; font-size:0.85rem;">相對物價參考級距：${country.priceLevel.tier} (${country.priceLevel.rating})</span>
+      <div class="data-status-row travel-info-status">
+        <span class="badge-tag price-tier-badge">相對物價參考級距：${country.priceLevel.tier} (${country.priceLevel.rating})</span>
         <span class="data-source-badge" title="以上為專案整理的概略範圍，不是經統計計算的城市評分或即時報價；實際費用依日期、區域、匯率與消費方式而異。">參考資料 ⓘ</span>
       </div>
-      <p style="margin-bottom: 0.4rem; font-size: 0.9rem;"><strong>日均預算：</strong>${country.priceLevel.dailyBudgetTwd}</p>
-      <p style="margin-bottom: 0.4rem; font-size: 0.9rem;"><strong>餐飲物價：</strong>${country.priceLevel.dining}</p>
-      <p style="margin-bottom: 0.4rem; font-size: 0.9rem;"><strong>市區交通：</strong>${country.priceLevel.transit}</p>
-      <p style="margin-bottom: 0.4rem; font-size: 0.9rem;"><strong>住宿參考：</strong>${country.priceLevel.hotel}</p>
-      <p style="font-size:0.82rem; color:var(--text-muted);">以上是專案整理的概略範圍，不是經統計計算的城市評分或即時報價。實際費用會因城市區域、旅行日期、匯率與消費方式而異，請依出發日期向服務提供者確認。</p>
+      <dl class="travel-info-list price-details-list">
+        <div><dt>日均預算</dt><dd>${country.priceLevel.dailyBudgetTwd}</dd></div>
+        <div><dt>餐飲物價</dt><dd>${country.priceLevel.dining}</dd></div>
+        <div><dt>市區交通</dt><dd>${country.priceLevel.transit}</dd></div>
+        <div><dt>住宿參考</dt><dd>${country.priceLevel.hotel}</dd></div>
+      </dl>
+      <p class="travel-info-note">以上為概略參考，並非城市即時報價；實際費用依城市區域、旅行日期、匯率與消費方式變動，請向服務提供者確認。</p>
     `;
   },
 
@@ -392,7 +400,7 @@ window.CountryView = {
         cityDescription.append(document.createElement("br"), retry);
       }
     }
-    const cityHeading = document.querySelector("#view-country .city-tabs-card h3");
+    const cityHeading = document.getElementById("city-overview-title");
     if (cityHeading) cityHeading.textContent = `🏙️ ${currentCity.name}：${currentCity.destinationType === "island" ? "目的地資訊" : "城市資訊"}與景點資料`;
     const detail = document.getElementById("city-detail-facts");
     let depthStatus = null;

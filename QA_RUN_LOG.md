@@ -392,3 +392,9 @@
 - 氣候圖表在小螢幕保留可讀的 620px 圖寬，加入左右滑動提示；捲動容器標記為具名稱的 region，設為鍵盤可聚焦並呈現 focus-visible 外框。
 - 驗證通過：44 個 JS／MJS 語法；AI 規劃與 Firebase AI 復原 smoke；折線圖操作結構（手機提示、鍵盤可聚焦、具名稱的捲動區）；HTML 102 個唯一 ID、34 個本機參照；42 個預快取檔案存在，HTML／Service Worker／資源查詢均為 v148。
 - 2026-12-01：提交 `0c5a43b` 推送成功；GitHub Pages 部署工作 [#46457661531](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46457661531) 成功。正式首頁與 v148 index、climateService、countryView、CSS、Service Worker 均 HTTP 200，版本／功能標記符合預期。桌機／手機實際畫面視覺驗收仍待完成。
+
+
+## v149 城市旅行儀表板整合（本機）
+
+- 城市概覽與天氣／空品移到航班及物價卡片前方；航程與預算摘要使用一致的雙欄標籤列、等高卡片與對齊的查價按鈕。城市深度資訊、氣候圖及景點資料另成下一層區塊，手機改為單欄。
+- 驗證通過：43 個 JS／MJS 語法、AI 規劃與 Firebase AI 復原 smoke；200 城／839 筆景點稽核無資料問題；793 張預建圖片署名完整；Firestore 預算白名單 200 城一致。HTML 有 104 個唯一 ID、34 個本機參照且均存在；43 個 Service Worker 預快取項目均存在，HTML 與快取版本統一為 v149；`git diff --check` 通過。桌機／手機實際瀏覽器視覺驗收仍待完成。
