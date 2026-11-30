@@ -3625,3 +3625,24 @@ body.sidebar-collapsed .app-sidebar { width: 100%; }
     transform: none !important;
   }
 }
+
+
+/* Keep the account control in the top-right corner, separate from search. */
+.header-inner { position: relative; padding-right: 54px; }
+.header-actions { min-width: 0; }
+.auth-menu {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 60;
+  flex: 0 0 auto;
+  min-width: 0;
+  transform: translateY(-50%);
+}
+#auth-menu-trigger::after { content: none !important; }
+@media (max-width: 760px) {
+  .header-inner { padding-right: 46px; }
+  .auth-menu { right: 0; }
+  .btn-auth.auth-menu-trigger { flex: 0 0 40px; width: 40px; min-width: 40px; justify-content: center; padding: .25rem; }
+  .auth-menu-panel { right: -.2rem; }
+}

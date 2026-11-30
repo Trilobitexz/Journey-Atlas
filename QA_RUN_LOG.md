@@ -318,3 +318,14 @@
 - `node scripts/audit-city-spots.mjs` 通過：839 筆合格 AI 候選全部具來源、有效座標、分類與 40 字以上介紹；200 城每城至少 3 筆；缺來源、介紹、座標、超距、非景點、重複名稱及城市中心錯置皆為 0。
 - `node scripts/smoke-ai-planning.mjs`、`node scripts/enrich-image-attributions.mjs --check`（793 張，缺署名 0）、`node scripts/seed-city-catalog.mjs --validate-only` 均通過。Firestore 匯入驗證未連線 Firebase、未寫入 Firestore；未以登入帳戶呼叫真實 Firebase AI Logic。
 - 本地網站資源與 Service Worker 快取升至 v140；`git diff --check` 通過。正式部署結果待本輪推送後確認。
+
+
+## v141 帳戶入口定位與維護文件整理
+
+- 將帳戶選單移出全球搜尋容器並固定在頂部導覽列右上角；保留原 DOM ID、ARIA 狀態及帳戶面板行為，手機版使用 40px 點按目標並為搜尋保留空間。
+- README 移除發布版本規則與舊版更新摘要，集中至 `MAINTENANCE.md`；更新 `AGENTS.md` 的文件維護規則。
+- `index.html` 資源查詢參數、`sw.js` 預快取資源與 Service Worker 快取名稱統一升至 v141。
+- `node --check sw.js`、`git diff --check` 與 DOM／版號結構檢查通過；HTML 內 102 個 ID 均唯一，`index.html` 與 Service Worker 預快取參數一致為 v141。
+- `node scripts/smoke-ai-planning.mjs` 通過；`node scripts/audit-city-spots.mjs` 驗證 200 城、839 筆合格 AI 候選且資料問題為 0；圖片署名檢查驗證 793 張、缺署名 0。
+- `node scripts/seed-city-catalog.mjs --validate-only` 驗證 200 城、839 筆景點通過；未連線 Firebase 或寫入 Firestore。尚未以登入帳戶呼叫 Firebase AI Logic。
+- GitHub Pages workflow 與正式網站 v141 狀態待推送後確認。

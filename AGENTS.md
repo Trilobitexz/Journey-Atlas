@@ -25,5 +25,5 @@
 - 修改 JavaScript 後，對每個變更檔執行 `node --check <檔案路徑>`；提交前執行 `git diff --check`。修改 HTML 綁定時，交叉檢查對應的 DOM selector 與事件。
 - 不為執行檢查而引入測試框架或建置工具。資料處理邏輯若適合獨立驗證，優先用輕量 Node 驗證；依任務要求決定是否新增測試檔。
 - 保持差異聚焦，不使用會丟棄使用者修改的 `git checkout .`、`git reset --hard` 或等效操作。
-- 會發布到 GitHub Pages 的程式變更，統一遞增 `index.html`、`sw.js` 的本地資源查詢版號及 Service Worker 快取名稱，並同步 README／QA 記錄。文件專屬變更不必改動網站快取版號。
+- 會發布到 GitHub Pages 的程式變更，統一遞增 `index.html`、`sw.js` 的本地資源查詢版號及 Service Worker 快取名稱，並同步 MAINTENANCE.md／QA 記錄；README 維持專案說明、架構與使用資訊。文件專屬變更不必改動網站快取版號。
 - 使用者已授權專案工作直接提交並推送至 `origin/main`；完成必要檢查後可直接執行。不可 force-push 或改寫遠端歷史。
