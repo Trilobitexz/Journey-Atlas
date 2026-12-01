@@ -343,9 +343,11 @@ window.CountryView = {
           [cityKey, displayCityKey].forEach(key => {
             localStorage.removeItem(`journey-atlas-city-spots-v2-${key}`);
             localStorage.removeItem(`journey-atlas-city-spots-v3-${key}`);
+            localStorage.removeItem(`journey-atlas-city-spots-v4-${key}`);
             localStorage.removeItem(`journey-atlas-verified-places-v4-${key}`);
             localStorage.removeItem(`journey-atlas-verified-places-v5-${key}`);
             localStorage.removeItem(`journey-atlas-verified-places-v6-${key}`);
+            localStorage.removeItem(`journey-atlas-verified-places-v7-${key}`);
           });
         } catch (error) { /* 私密瀏覽模式不支援快取 */ }
         window.CountryView.render(state);

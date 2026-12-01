@@ -1423,7 +1423,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .city-detail-facts > div { padding: 0.8rem; border: 1px solid #eeeae3; border-radius: 10px; background: #fcfbf9; }
 .city-detail-facts strong { color: var(--primary); font-size: 0.82rem; }
 .city-detail-facts p { margin-top: 0.3rem; color: #5f6b6d; font-size: 0.78rem; line-height: 1.55; }
-#city-climate-panel { display: grid; gap: 0.45rem; margin: 0.75rem 0 1rem; padding: 1rem 1.1rem; border: 1px solid #e8e5df; border-radius: 14px; background: linear-gradient(145deg, #fffefa, #f5f8f7); }
+#city-climate-panel { display: grid; width: 100%; max-width: 1040px; gap: 0.35rem; margin: 0.75rem auto 1rem; padding: 0.75rem 0.85rem; border: 1px solid #e8e5df; border-radius: 14px; background: linear-gradient(145deg, #fffefa, #f5f8f7); }
 .city-climate-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
 .city-climate-heading { margin: 0; color: var(--text-main); font-size: 0.98rem; }
 .city-climate-period { color: var(--text-muted); font-size: 0.7rem; }
@@ -1435,7 +1435,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .climate-chart-scroll { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
 .climate-chart-scroll:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 8px; }
 .climate-chart-scroll-hint { display: none; margin: 0; color: var(--text-muted); font-size: 0.7rem; }
-.climate-line-chart { display: block; width: 100%; min-width: 620px; height: auto; overflow: visible; }
+.climate-line-chart { display: block; width: 100%; max-width: 900px; min-width: 620px; height: auto; margin-inline: auto; overflow: visible; }
 .climate-gridline { stroke: #e4e8e5; stroke-width: 1; }
 .climate-axis-title { font-size: 12px; font-weight: 700; }
 .climate-axis-value, .climate-month-label { fill: #758184; font-size: 11px; }
@@ -1444,7 +1444,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .city-climate-monthly-details { color: #58666a; font-size: 0.72rem; }
 .city-climate-monthly-details summary { width: fit-content; color: var(--primary); font-weight: 700; cursor: pointer; }
 .city-climate-monthly-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
-.city-climate-monthly-values li { display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.35rem; padding: 0.4rem 0.5rem; border-radius: 8px; background: rgba(255,255,255,0.8); }
+.city-climate-monthly-values li { display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.35rem; padding: 0.32rem 0.4rem; border-radius: 8px; background: rgba(255,255,255,0.8); }
 .city-climate-monthly-values strong { color: var(--text-main); }
 .city-climate-monthly-values span { text-align: right; white-space: nowrap; }
 .city-climate-source-note { color: var(--text-muted); line-height: 1.6; }
@@ -1942,7 +1942,7 @@ body {
   .travel-planning-heading { align-items: flex-start; flex-direction: column; gap: 0.2rem; }
   .travel-planning-heading > p { text-align: left; }
   .city-detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .city-climate-panel { padding: 0.85rem; }
+  .city-climate-panel { padding: 0.65rem; }
   .climate-chart-scroll-hint { display: block; }
   .city-climate-monthly-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .city-insight-chart { grid-template-columns: repeat(2, minmax(0, 1fr)); }

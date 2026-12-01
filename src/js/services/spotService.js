@@ -101,9 +101,55 @@ window.SpotService = {
     return earthRadiusKm * 2 * Math.atan2(Math.sqrt(value), Math.sqrt(1 - value));
   },
 
+  fetchTraditionalWikiPage: async function (baseUrl, title, timeoutMs = this.requestTimeoutMs, signal = null) {
+    const apiRoot = `${new URL(baseUrl).origin}/w/api.php`;
+    const params = new URLSearchParams({
+      action: "query", prop: "extracts|coordinates|pageimages|info|pageprops",
+      exintro: "1", explaintext: "1", titles: title, variant: "zh-tw",
+      format: "json", formatversion: "2", inprop: "url", piprop: "thumbnail", pithumbsize: "600",
+      redirects: "1", origin: "*"
+    });
+    const data = await this.requestJson(`${apiRoot}?${params}`, timeoutMs, signal);
+    const page = data.query?.pages?.[0];
+    if (!page || page.missing !== undefined || !String(page.extract || "").trim()) {
+      throw new Error("繁體中文維基資料沒有可用摘要");
+    }
+    const pageUrl = page.fullurl || `${new URL(baseUrl).origin}/wiki/${encodeURIComponent(String(page.title || title).replaceAll(" ", "_"))}`;
+    const coordinate = page.coordinates?.[0];
+    return {
+      title: page.title || title,
+      extract: page.extract,
+      type: page.pageprops?.disambiguation !== undefined ? "disambiguation" : "",
+      thumbnail: page.thumbnail?.source || null,
+      pageUrl,
+      location: Number.isFinite(Number(coordinate?.lat)) && Number.isFinite(Number(coordinate?.lon))
+        ? { latitude: Number(coordinate.lat), longitude: Number(coordinate.lon), category: "attraction", pageUrl }
+        : null
+    };
+  },
+
   fetchSource: async function (baseUrl, spotName, timeoutMs = this.requestTimeoutMs, signal = null) {
     const cleanName = spotName.split("(")[0].trim();
     const deadline = Date.now() + timeoutMs;
+    const isTraditionalWiki = /^https:\/\/zh\.(?:wikipedia|wikivoyage)\.org\/api\/rest_v1\/page\/summary\//i.test(baseUrl);
+    if (isTraditionalWiki) {
+      const apiRoot = `${new URL(baseUrl).origin}/w/api.php`;
+      try {
+        return await this.fetchTraditionalWikiPage(baseUrl, cleanName, Math.max(1, deadline - Date.now()), signal);
+      } catch (error) {
+        if (signal?.aborted || error?.name === "AbortError") throw error;
+        const remainingMs = deadline - Date.now();
+        if (remainingMs <= 0) throw error;
+        const params = new URLSearchParams({ action: "query", list: "search", srsearch: cleanName,
+          srlimit: "1", variant: "zh-tw", format: "json", origin: "*" });
+        const searchData = await this.requestJson(`${apiRoot}?${params}`, remainingMs, signal);
+        const match = searchData.query?.search?.[0];
+        if (!match?.title) throw error;
+        const finalRemainingMs = deadline - Date.now();
+        if (finalRemainingMs <= 0) throw error;
+        return this.fetchTraditionalWikiPage(baseUrl, match.title, finalRemainingMs, signal);
+      }
+    }
     let data;
     try {
       data = await this.requestJson(`${baseUrl}${encodeURIComponent(cleanName)}`, Math.max(1, deadline - Date.now()), signal);
@@ -127,12 +173,7 @@ window.SpotService = {
       thumbnail: data.thumbnail?.source || null,
       pageUrl: data.content_urls?.desktop?.page || null,
       location: Number.isFinite(Number(data.coordinates?.lat)) && Number.isFinite(Number(data.coordinates?.lon))
-        ? {
-          latitude: Number(data.coordinates.lat),
-          longitude: Number(data.coordinates.lon),
-          category: "attraction",
-          pageUrl: data.content_urls?.desktop?.page || null
-        }
+        ? { latitude: Number(data.coordinates.lat), longitude: Number(data.coordinates.lon), category: "attraction", pageUrl: data.content_urls?.desktop?.page || null }
         : null
     };
   },
@@ -472,7 +513,7 @@ window.SpotService = {
 
   fetchNearbyPlaces: async function (city, { radius = 20000, limit = 250, forceRefresh = false } = {}) {
     if (!Number.isFinite(city?.lat) || !Number.isFinite(city?.lng)) return [];
-    const cacheKey = `journey-atlas-verified-places-v6-${city.id || `${city.lat.toFixed(2)}-${city.lng.toFixed(2)}`}`;
+    const cacheKey = `journey-atlas-verified-places-v7-${city.id || `${city.lat.toFixed(2)}-${city.lng.toFixed(2)}`}`;
     const cacheTtl = 7 * 24 * 60 * 60 * 1000;
     try {
       const legacyCacheKey = `journey-atlas-osm-places-v3-${city.id || `${city.lat.toFixed(2)}-${city.lng.toFixed(2)}`}`;
@@ -480,6 +521,7 @@ window.SpotService = {
       localStorage.removeItem(legacyCacheKey.replace("-v3-", "-v2-"));
       localStorage.removeItem(`journey-atlas-verified-places-v4-${city.id || `${city.lat.toFixed(2)}-${city.lng.toFixed(2)}`}`);
       localStorage.removeItem(`journey-atlas-verified-places-v5-${city.id || `${city.lat.toFixed(2)}-${city.lng.toFixed(2)}`}`);
+      localStorage.removeItem(`journey-atlas-verified-places-v6-${city.id || `${city.lat.toFixed(2)}-${city.lng.toFixed(2)}`}`);
       if (!forceRefresh) {
         const saved = JSON.parse(localStorage.getItem(cacheKey) || "null");
         const savedTtl = saved?.places?.length
@@ -663,38 +705,42 @@ window.SpotService = {
       clshow: "!hidden",
       format: "json",
       formatversion: "2",
+      variant: "zh-tw",
       origin: "*"
     });
     const fetchedAt = Date.now();
-    const data = await this.requestJson(`https://en.wikipedia.org/w/api.php?${params.toString()}`, timeoutMs);
-    const attractionCategory = /tourist attraction|museum|gallery|monument|memorial|park|garden|temple|church|mosque|cathedral|castle|palace|historic|heritage|archaeolog|landmark|monastery|shrine|square|bridge|tower|theatre|theater|zoo|aquarium|fort|beach|waterfall|mountain|botanical|island|cave|stadium|opera|library|market|district|plaza|building|protected area/i;
+    const data = await this.requestJson(`https://zh.wikipedia.org/w/api.php?${params.toString()}`, timeoutMs);
+    const attractionCategory = /tourist attraction|museum|gallery|monument|memorial|park|garden|temple|church|mosque|cathedral|castle|palace|historic|heritage|archaeolog|landmark|monastery|shrine|square|bridge|tower|theatre|theater|zoo|aquarium|fort|beach|waterfall|mountain|botanical|island|cave|stadium|opera|library|market|district|plaza|building|protected area|博物館|博物馆|美術館|美术馆|紀念館|纪念馆|紀念碑|纪念碑|公園|公园|花園|花园|植物園|植物园|寺廟|寺庙|教堂|主教座堂|清真寺|修道院|神社|歷史|历史|遺產|遗产|遺址|遗址|古蹟|古迹|城堡|宮殿|宫殿|廣場|广场|橋|桥|塔|動物園|动物园|水族館|水族馆|海灘|海滩|瀑布|山岳|島嶼|岛屿|洞穴|體育場|体育场|歌劇院|歌剧院|圖書館|图书馆|市集|市場|市场|街區|街区|地標|地标|建築|建筑|保護區|保护区/i;
     return (data.query?.pages || []).map(page => {
       const point = page.coordinates?.[0];
       const lat = Number(point?.lat);
       const lng = Number(point?.lon);
       if (!page.title || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-      const categories = (page.categories || []).map(item => String(item.title || "").replace(/^Category:/, ""));
+      const traditional = value => window.SpotTextService?.toTraditional(value) || String(value || "");
+      const categories = (page.categories || []).map(item => traditional(String(item.title || "").replace(/^Category:/, "")));
       if (!categories.some(category => attractionCategory.test(category))) return null;
       const distanceKm = this.distanceKm(city.lat, city.lng, lat, lng);
       if (distanceKm > radiusMeters / 1000) return null;
       const categoryText = categories.join(" ").toLocaleLowerCase();
-      const category = /museum|gallery/i.test(categoryText) ? "博物館與藝術"
-        : /park|garden|botanical|protected area|waterfall|mountain|beach|island|cave/i.test(categoryText) ? "公園與自然"
-          : /temple|church|mosque|cathedral|monastery|shrine/i.test(categoryText) ? "宗教建築"
-            : /historic|heritage|archaeolog|castle|palace|fort|monument|memorial/i.test(categoryText) ? "歷史與文化遺產"
-              : /district|square|plaza|market/i.test(categoryText) ? "街區與市集" : "地標與建築";
-      const pageUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title.replaceAll(" ", "_"))}`;
+      const category = /museum|gallery|博物館|美術館/i.test(categoryText) ? "博物館與藝術"
+        : /park|garden|botanical|protected area|waterfall|mountain|beach|island|cave|公園|花園|植物園|保護區|瀑布|山岳|海灘|島嶼|洞穴/i.test(categoryText) ? "公園與自然"
+          : /temple|church|mosque|cathedral|monastery|shrine|寺廟|教堂|清真寺|修道院|神社/i.test(categoryText) ? "宗教建築"
+            : /historic|heritage|archaeolog|castle|palace|fort|monument|memorial|歷史|遺產|遺址|古蹟|城堡|宮殿|紀念碑/i.test(categoryText) ? "歷史與文化遺產"
+              : /district|square|plaza|market|街區|廣場|市集|市場/i.test(categoryText) ? "街區與市集" : "地標與建築";
+      const pageUrl = `https://zh.wikipedia.org/wiki/${encodeURIComponent(page.title.replaceAll(" ", "_"))}`;
+      const name = traditional(page.title);
+      const description = traditional(String(page.extract || "").replace(/\s+/g, " ").trim());
       return {
-        name: page.title,
+        name,
         category,
         lat,
         lng,
-        note: String(page.extract || "").replace(/\s+/g, " ").trim() || "Wikipedia 收錄的地點；暫無補充介紹。",
-        description: String(page.extract || "").replace(/\s+/g, " ").trim(),
-        wikipedia: page.title,
+        note: description || "Wikipedia 收錄的地點；暫無補充介紹。",
+        description,
+        wikipedia: name,
         wikipediaUrl: pageUrl,
-        sourceId: "en-wikipedia",
-        sourceLabel: "English Wikipedia geosearch",
+        sourceId: "zh-wikipedia",
+        sourceLabel: "繁體中文 Wikipedia 地理搜尋",
         sourceUrl: pageUrl,
         fetchedAt,
         distanceKm
@@ -780,8 +826,8 @@ window.SpotService = {
       },
       {
         id: "wikivoyage",
-        label: "Wikivoyage 旅遊指南",
-        fetch: () => this.fetchSource("https://en.wikivoyage.org/api/rest_v1/page/summary/", spotName)
+        label: "中文 Wikivoyage 旅遊指南",
+        fetch: () => this.fetchSource("https://zh.wikivoyage.org/api/rest_v1/page/summary/", spotName)
       },
       {
         id: "wikipedia",

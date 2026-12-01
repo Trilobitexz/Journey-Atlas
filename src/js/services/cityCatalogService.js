@@ -380,8 +380,11 @@
       }
 
       const request = (async () => {
-        const localKey = `journey-atlas-city-spots-v3-${key}`;
-        try { localStorage.removeItem(`journey-atlas-city-spots-v2-${key}`); }
+        const localKey = `journey-atlas-city-spots-v4-${key}`;
+        try {
+          localStorage.removeItem(`journey-atlas-city-spots-v2-${key}`);
+          localStorage.removeItem(`journey-atlas-city-spots-v3-${key}`);
+        }
         catch (error) { /* 舊版 localStorage 清理不應阻斷離線目錄載入。 */ }
         let cacheReadTimer;
         const [saved, prebuiltSpots] = await Promise.all([

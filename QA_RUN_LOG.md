@@ -399,3 +399,11 @@
 - 城市概覽與天氣／空品移到航班及物價卡片前方；航程與預算摘要使用一致的雙欄標籤列、等高卡片與對齊的查價按鈕。城市深度資訊、氣候圖及景點資料另成下一層區塊，手機改為單欄。
 - 驗證通過：43 個 JS／MJS 語法、AI 規劃與 Firebase AI 復原 smoke；200 城／839 筆景點稽核無資料問題；793 張預建圖片署名完整；Firestore 預算白名單 200 城一致。HTML 有 104 個唯一 ID、34 個本機參照且均存在；43 個 Service Worker 預快取項目均存在，HTML 與快取版本統一為 v149；`git diff --check` 通過。桌機／手機實際瀏覽器視覺驗收仍待完成。
 - 2026-12-01：提交 `64df1e5` 推送成功；GitHub Pages 工作流程 [#46462747457](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46462747457) 成功。正式首頁、v149 CSS、城市模組與 Service Worker 均 HTTP 200，首頁載入 v149；桌機／手機實際瀏覽器視覺驗收仍待完成。
+
+
+## v150 氣候參考縮小與 Wiki 語系（本機）
+
+- 每月氣候卡片最大寬度設為 1040px、圖表設為 900px，縮小卡片與手機內距；小螢幕保留可橫向檢視的 620px 圖表。
+- 中文 Wikipedia 與 Wikivoyage 摘要透過 MediaWiki `zh-tw` 變體取得；保留英文 Wikipedia 與 Wikidata 備援。附近景點及城市目錄快取升版，避免繼續使用舊語系快取。既有離線目錄保留來源提供的中／英文內容。
+- 驗證通過：43 個 JS／MJS 語法；AI 規劃及 Firebase AI 復原 smoke；200 城、839 筆景點稽核無資料問題；793 張圖片署名完整；Firestore 白名單 200 城一致。HTML 有 104 個唯一 ID、34 個本機參照且均存在；43 個 Service Worker 預快取項目存在並統一為 v150；`git diff --check` 通過。MediaWiki `zh-tw` API 範例回傳繁體「喀土穆是蘇丹首都」。
+- 桌機／手機真實瀏覽器視覺驗收尚未執行；本版尚未推送。

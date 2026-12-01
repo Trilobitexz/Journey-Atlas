@@ -509,7 +509,7 @@ if (concurrentLiveCalls !== 2
   throw new Error("A forced refresh during an in-flight catalog load reused stale results instead of querying live sources.");
 }
 
-const getSpotCacheKey = city => `journey-atlas-verified-places-v6-${city.id}`;
+const getSpotCacheKey = city => `journey-atlas-verified-places-v7-${city.id}`;
 const cachedPlaceCity = { id: "spot-force-cache-test", name: "快取略過測試城市", lat: 35, lng: 139 };
 const cachedPlace = { name: "Cached museum", sourceUrl: "https://example.org/cached-museum" };
 storedPlaceCaches.set(getSpotCacheKey(cachedPlaceCity), JSON.stringify({

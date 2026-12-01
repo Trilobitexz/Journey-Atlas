@@ -2,7 +2,7 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v149`，下一次發布遞增為 `v150`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v150`，下一次發布遞增為 `v151`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
@@ -10,6 +10,12 @@
 
 
 ## 更新摘要
+
+### v150 氣候參考版面與 Wiki 語系
+
+- 每月氣候參考卡片限制最大寬度並縮小圖表及內距；保留手機水平捲動與可讀圖表寬度。
+- 中文 Wikipedia／Wikivoyage 摘要採用 `zh-tw` 變體；仍保留英文 Wikipedia 與 Wikidata 備援，維持資料覆蓋。
+- 城市目錄與附近地點快取版本更新，HTML 與 Service Worker 全站資源升至 v150。
 
 ### v149 城市旅行儀表板整合
 
