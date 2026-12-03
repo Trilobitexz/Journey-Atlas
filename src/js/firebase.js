@@ -469,6 +469,6 @@
       error: aiError,
       generateItinerary: function () { return Promise.reject(aiError); }
     };
-    resolveFirebaseAIReady({ available: false, error: aiError });
+
   });
 })();

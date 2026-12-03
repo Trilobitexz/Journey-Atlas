@@ -2,7 +2,7 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v150`，下一次發布遞增為 `v151`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v152`，下一次發布遞增為 `v153`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
@@ -10,6 +10,19 @@
 
 
 ## 更新摘要
+
+### v152 城市分頁 DOM 注入防護
+
+- 城市分頁不再把城市 ID 和名稱串入 HTML／inline `onclick`；改用 DOM 屬性、`textContent` 與事件監聽器，避免受污染的城市中繼資料跳脫 JavaScript 字串執行程式。
+- AI planning smoke 加入城市分頁注入防回歸檢查；本機 Playwright 使用惡意城市 ID 驗證沒有 inline handler 或程式執行。
+- `index.html` 與 Service Worker 本地資源參照、快取名稱升至 v152；本輪尚未提交、推送或部署。
+
+
+### v151 手機導覽選單狀態修正
+
+- 手機功能選單的 `aria-controls` 只控制導覽列自身，不再被通用抽屜處理器誤認為側邊抽屜；展開、Escape 收合及開啟城市目錄後，遮罩與選單按鈕狀態保持一致。 Firebase SDK 載入失敗時移除過時的 readiness helper 呼叫，避免降級流程出現未捕捉錯誤，並以 smoke 檢查涵蓋。
+- `index.html` 與 Service Worker 本地資源參照、快取名稱統一升至 v151；本機 Playwright、資料品質與 Firestore Emulator 檢查結果記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。此修改尚未推送。
+
 
 ### v150 氣候參考版面與 Wiki 語系
 

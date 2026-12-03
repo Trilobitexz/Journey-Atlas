@@ -44,6 +44,17 @@ for (const relative of [
   vm.runInNewContext(fs.readFileSync(path.join(root, relative), "utf8"), sandbox, { filename: relative });
 }
 
+const countryViewSource = fs.readFileSync(path.join(root, "src/js/modules/countryView.js"), "utf8");
+const cityTabRendererStart = countryViewSource.indexOf("const cityTabs = country.cities.map(city => {");
+const cityTabRendererEnd = countryViewSource.indexOf("const currentCity = country.cities.find", cityTabRendererStart);
+const cityTabRenderer = cityTabRendererStart >= 0 && cityTabRendererEnd > cityTabRendererStart
+  ? countryViewSource.slice(cityTabRendererStart, cityTabRendererEnd) : "";
+if (!cityTabRenderer.includes("button.textContent =")
+  || !cityTabRenderer.includes('button.addEventListener("click"')
+  || /onclick\\s*=/.test(cityTabRenderer)) {
+  throw new Error("City tabs must render names as text and bind selection without inline JavaScript.");
+}
+console.log("City tab injection guard passed: city metadata is rendered as text without inline event handlers.");
 const getCityDepthDataStatus = sandbox.window.CountryView.getCityDepthDataStatus;
 const climateSource = sandbox.window.ClimateService.source;
 const sourcedDescriptionCity = {

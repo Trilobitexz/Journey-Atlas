@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
     drawer.querySelector(".drawer-close")?.focus();
   };
   // Only explicit buttons open drawers; inputs such as the global search also use aria-controls.
-  document.querySelectorAll("button[aria-controls]:not([data-sidebar-action])").forEach(button => {
+  document.querySelectorAll("button[aria-controls]:not([data-sidebar-action]):not(#mobile-nav-toggle)").forEach(button => {
     button.addEventListener("click", () => {
       const drawerId = button.getAttribute("aria-controls");
       if (drawerId === "city-rankings-drawer") setSidebarActive("cities");

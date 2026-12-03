@@ -68,5 +68,6 @@ assert.ok(firebaseSource.indexOf("window.FirebaseAuthReady = firebaseAuthReadine
 assert.match(firebaseSource, /firebaseAIReadiness\.settle\(result\)/, "successful AI initialization must settle the shared promise");
 assert.match(firebaseSource, /firebaseAuthReadiness\.settle\(user \|\| null\)/, "the initial Auth state must settle the shared promise");
 assert.ok(plannerSource.indexOf("await window.FirebaseAIReady") < plannerSource.indexOf("await window.FirebaseAuthReady"), "planner must resolve AI setup and restored Auth state before starting generation");
-assert.match(firebaseSource, /ai\/firebase-sdk-unavailable/, "SDK load failures must settle the shared promise with a safe error");
+assert.match(firebaseSource, /ai\/firebase-sdk-unavailable/, "SDK load failures must settle the shared promise with a safe error");assert.match(firebaseSource, /firebaseAIReadiness\.settle\(\{ available: false, error: aiError \}\)/, 'Firebase SDK load failure must settle AI readiness.');
+assert.doesNotMatch(firebaseSource, /resolveFirebaseAIReady/, 'Firebase SDK fallback must not call an undefined readiness helper.');
 console.log("Firebase AI recovery smoke check passed: early readiness, one structured-output retry, index validation, and no retry for API failures.");

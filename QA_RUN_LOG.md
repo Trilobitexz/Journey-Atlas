@@ -407,3 +407,21 @@
 - 中文 Wikipedia 與 Wikivoyage 摘要透過 MediaWiki `zh-tw` 變體取得；保留英文 Wikipedia 與 Wikidata 備援。附近景點及城市目錄快取升版，避免繼續使用舊語系快取。既有離線目錄保留來源提供的中／英文內容。
 - 驗證通過：43 個 JS／MJS 語法；AI 規劃及 Firebase AI 復原 smoke；200 城、839 筆景點稽核無資料問題；793 張圖片署名完整；Firestore 白名單 200 城一致。HTML 有 104 個唯一 ID、34 個本機參照且均存在；43 個 Service Worker 預快取項目存在並統一為 v150；`git diff --check` 通過。MediaWiki `zh-tw` API 範例回傳繁體「喀土穆是蘇丹首都」。
 - 2026-12-01：提交 `8eaa31b` 推送成功；GitHub Pages 工作流程 [#46565276463](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/46565276463) 成功。正式首頁、CSS、Wiki 服務模組、城市模組與 Service Worker 均 HTTP 200，首頁載入 v150；桌機／手機真實瀏覽器視覺驗收仍待完成。
+
+## v151 手機導覽選單與離線降級修正（本機，尚未推送）
+
+- Playwright 重現手機選單按鈕同時觸發通用抽屜處理器，造成 `drawer-open` 狀態殘留、Escape 關閉後選單按鈕消失；已排除 `#mobile-nav-toggle`，並把此情境加入手機驗收清單。
+- Firebase SDK 外部載入失敗時降級流程呼叫未定義的 `resolveFirebaseAIReady`；移除過期呼叫，並擴充 AI response recovery smoke 驗證失敗時 readiness 已安全完成且沒有未定義 helper。
+- Playwright／Chrome 離線檢查通過：1440、430、375、320 CSS px；世界頁、Tokyo 搜尋建議、城市目錄抽屜開關、手機選單展開／Escape 收合／再次開啟均正常，無水平溢出與未捕捉瀏覽器錯誤。外部服務請求由測試封鎖，因此未重測 Google OAuth 與 Gemini 線上生成；使用者先前已回報登入與生成成功。
+- 檢查通過：43 個 JS／MJS 與 `sw.js` 語法；AI 規劃及 AI 回應修復 smoke；200 城／839 筆景點稽核（問題 0）；793 張圖片署名（缺漏 0）；Firestore 預算白名單 200 城；HTML 104 個唯一 ID、34 個本機參照，Service Worker 43 個預快取項目均存在且版號一致為 v151。
+- Firestore Emulator v1.22.0 以 JDK 21 在本機啟動，19 項 REST 規則斷言通過：訪客拒絕、本人讀寫／列出、跨使用者隔離、預算 ID 白名單、大小上限、伺服器時間戳、公開城市讀取與唯讀及舊預算刪除。測試資料僅在關閉即清除的模擬器中；未連正式 Firestore、部署規則或寫入正式資料。
+- 此環境沒有 Firebase CLI；`pnpm dlx` 取用 npm registry 時遇到 DNS `ENOTFOUND`，所以直接以快取中的 Emulator JAR 完成規則測試。`git status`／`git diff --check` 在此 shell 回報 `must be run in a work tree`，雖 `git rev-parse --is-inside-work-tree` 回報 `true`；改用 HEAD 基準的 no-index 空白檢查確認修改內容。
+- 網站資源與 Service Worker 快取升至 v151；本輪只保留本機修改，未提交、未推送、未部署。
+## v152 城市分頁注入防護（本機，尚未推送）
+
+- Firestore Rules Auditor 評估：5/5（安全）。所有者 UID 綁定文件讀寫；create/update 同用欄位白名單、型別、長度及伺服器時間戳檢查；城市目錄公開唯讀，其餘路徑預設拒絕。上一輪本機 Emulator 19 項授權斷言通過，本輪未修改規則。
+- 發現城市分頁把 `city.id` 插入 inline `onclick` 字串的注入面；改以 `createElement`、`textContent`、DOM 屬性及事件監聽器建立分頁，AI planning smoke 加入來源碼防回歸檢查。
+- Playwright 惡意 ID 探測通過：`tab');window.__cityTabXss=1;window.switchCity('` 僅作為城市 ID 傳遞，沒有 inline handler、沒有執行測試標記，也沒有瀏覽器例外。
+- 憑證檢查：`.codex-tools` 被 `.gitignore` 排除且沒有追蹤檔；未發現已追蹤的 Service Account／ADC／credentials 類檔案。使用者保留的本機 gcloud 設定沒有讀取或輸出內容。
+- v152 完整回歸通過：43 個 JS／MJS 與 Service Worker 語法；AI 規劃／復原 smoke；200 城、839 筆景點稽核無資料問題；793 張圖片署名完整；Firestore allowlist 200 城；HTML 104 個唯一 ID、34 個本機參照及 43 個預快取資源均為 v152。Playwright 1440／430／375／320 CSS px 均通過，沒有橫向溢出或未捕捉錯誤。
+- 更新到 v152；尚未推送或部署。Google 登入、Gemini 線上生成與外部 API 未在本輪重測。

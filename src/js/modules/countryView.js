@@ -298,14 +298,21 @@ window.CountryView = {
     tabList.setAttribute("aria-label", "選擇城市");
     spotsContainer?.setAttribute("role", "tabpanel");
     spotsContainer?.setAttribute("aria-labelledby", `city-tab-${state.selectedCityId}`);
-    tabList.innerHTML = country.cities.map(city => `
-      <button class="city-tab-btn ${city.id === state.selectedCityId ? 'active' : ''}"
-              id="city-tab-${city.id}" role="tab" aria-selected="${city.id === state.selectedCityId}"
-              aria-controls="city-spots-list" tabindex="${city.id === state.selectedCityId ? 0 : -1}"
-              onclick="window.switchCity('${city.id}')">
-        🏙️ ${city.name} (${city.englishName})
-      </button>
-    `).join("");
+    const cityTabs = country.cities.map(city => {
+      const button = document.createElement("button");
+      const selected = city.id === state.selectedCityId;
+      button.type = "button";
+      button.className = `city-tab-btn ${selected ? "active" : ""}`;
+      button.id = `city-tab-${city.id}`;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-selected", String(selected));
+      button.setAttribute("aria-controls", "city-spots-list");
+      button.tabIndex = selected ? 0 : -1;
+      button.textContent = `🏙️ ${city.name} (${city.englishName})`;
+      button.addEventListener("click", () => window.switchCity(city.id));
+      return button;
+    });
+    tabList.replaceChildren(...cityTabs);
 
     const currentCity = country.cities.find(ci => ci.id === state.selectedCityId) || country.cities[0];
     if (!currentCity) return;
