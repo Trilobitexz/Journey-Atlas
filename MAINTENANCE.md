@@ -15,13 +15,13 @@
 
 - 城市分頁不再把城市 ID 和名稱串入 HTML／inline `onclick`；改用 DOM 屬性、`textContent` 與事件監聽器，避免受污染的城市中繼資料跳脫 JavaScript 字串執行程式。
 - AI planning smoke 加入城市分頁注入防回歸檢查；本機 Playwright 使用惡意城市 ID 驗證沒有 inline handler 或程式執行。
-- `index.html` 與 Service Worker 本地資源參照、快取名稱升至 v152；本輪尚未提交、推送或部署。
+- `index.html` 與 Service Worker 本地資源參照、快取名稱升至 v152；提交 `0c38465` 已推送，GitHub Pages 工作流程 [#47127304123](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47127304123) 成功。正式首頁、CSS、城市模組、主程式、Firebase 模組與 Service Worker 均 HTTP 200，首頁載入 v152。
 
 
 ### v151 手機導覽選單狀態修正
 
 - 手機功能選單的 `aria-controls` 只控制導覽列自身，不再被通用抽屜處理器誤認為側邊抽屜；展開、Escape 收合及開啟城市目錄後，遮罩與選單按鈕狀態保持一致。 Firebase SDK 載入失敗時移除過時的 readiness helper 呼叫，避免降級流程出現未捕捉錯誤，並以 smoke 檢查涵蓋。
-- `index.html` 與 Service Worker 本地資源參照、快取名稱統一升至 v151；本機 Playwright、資料品質與 Firestore Emulator 檢查結果記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)。此修改尚未推送。
+- `index.html` 與 Service Worker 本地資源參照、快取名稱統一升至 v151；本機 Playwright、資料品質與 Firestore Emulator 檢查結果記錄於 [`QA_RUN_LOG.md`](./QA_RUN_LOG.md)；此修改與 v152 一併推送發布。
 
 
 ### v150 氣候參考版面與 Wiki 語系
