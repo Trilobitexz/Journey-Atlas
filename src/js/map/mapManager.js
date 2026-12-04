@@ -661,13 +661,26 @@ class MapManager {
       this.applyMarkersVisibility();
     });
   }
+  getResponsiveMarkerProfile() {
+    const container = this.map?.getContainer?.();
+    const width = Math.max(1, Number(container?.clientWidth) || Number(window.innerWidth) || 1024);
+    const height = Math.max(1, Number(container?.clientHeight) || Number(window.innerHeight) || 640);
+    const compactness = Math.max(0, Math.min(1, (820 - width) / 460));
+    const spotDensityScale = Math.max(0.85, Math.min(1, Math.sqrt((width * height) / (1024 * 640))));
+    return {
+      globalCityMinZoom: 4.4 - (compactness * 0.7),
+      localCityZoomOffset: compactness * 0.35,
+      spotDensityScale
+    };
+  }
   applyMarkersVisibility() {
     if (!this.map || !this.layersReady) return;
     const world = !this.currentCityContext, zoom = this.map.getZoom();
+    const responsive = this.getResponsiveMarkerProfile();
     this.updateCityBuildingView();
     this.map.getLayer("continent-symbols")?.setLayoutProperty("visibility", world && zoom < 2.8 ? "visible" : "none");
     ["city-circles", "city-symbols"].forEach(id => this.map.getLayer(id)?.setLayoutProperty("visibility", "none"));
-    const showClusters = world && zoom < 4.4;
+    const showClusters = world && zoom < responsive.globalCityMinZoom;
     const showGlobalCities = false;
     this.map.getLayer("global-city-clusters")?.setLayoutProperty("visibility", showClusters ? "visible" : "none");
     this.map.getLayer("global-city-cluster-count")?.setLayoutProperty("visibility", showClusters ? "visible" : "none");
@@ -688,9 +701,9 @@ class MapManager {
     this.localCityDomMarkers.forEach(marker => {
       const element = marker.getElement();
       const tier = element.classList.contains("city-tier-major") ? "major" : element.classList.contains("city-tier-medium") ? "medium" : "small";
-      const minimumZoom = tier === "major" ? 3.2 : tier === "medium" ? 4.0 : 4.8;
+      const minimumZoom = Math.max(2.8, (tier === "major" ? 3.2 : tier === "medium" ? 4.0 : 4.8) - responsive.localCityZoomOffset);
       element.hidden = !world || zoom < minimumZoom;
-      element.classList.toggle("labels-visible", zoom >= (tier === "major" ? 3.2 : tier === "medium" ? 4.2 : 5.2));
+      element.classList.toggle("labels-visible", zoom >= Math.max(2.8, (tier === "major" ? 3.2 : tier === "medium" ? 4.2 : 5.2) - responsive.localCityZoomOffset));
     });
     const cityMarkers = [...this.globalCityDomMarkers.values()].map(marker => ({ marker, element: marker.getElement() }))
       .sort((a, b) => Number(b.element.classList.contains("city-tier-major")) - Number(a.element.classList.contains("city-tier-major"))
@@ -702,8 +715,8 @@ class MapManager {
       const point = this.map.project(marker.getLngLat());
       const inViewport = point.x >= -20 && point.y >= -20 && point.x <= this.map.getContainer().clientWidth + 20 && point.y <= this.map.getContainer().clientHeight + 20;
       const overlaps = minDistance > 0 && accepted.some(other => (point.x - other.x) ** 2 + (point.y - other.y) ** 2 < minDistance ** 2);
-      element.hidden = !world || zoom < 4.4 || !inViewport || overlaps;
-      element.classList.toggle("labels-visible", world && zoom >= 3.0 && !overlaps);
+      element.hidden = !world || zoom < responsive.globalCityMinZoom || !inViewport || overlaps;
+      element.classList.toggle("labels-visible", world && zoom >= Math.max(4.2, responsive.globalCityMinZoom) && !overlaps);
       if (!element.hidden) accepted.push(point);
     });
   }
@@ -712,7 +725,8 @@ class MapManager {
     // Keep every location reachable while reducing overlapping pins at city scale.
     // At neighborhood zoom all pins return; at wider zoom keep a stable, spatially
     // distributed subset, recalculated as the map moves or zooms.
-    const minDistance = zoom < 8 ? 52 : zoom < 9 ? 42 : zoom < 10 ? 32 : zoom < 11 ? 24 : zoom < 12 ? 14 : 0;
+    const baseMinDistance = zoom < 8 ? 52 : zoom < 9 ? 42 : zoom < 10 ? 32 : zoom < 11 ? 24 : zoom < 12 ? 14 : 0;
+    const minDistance = baseMinDistance * this.getResponsiveMarkerProfile().spotDensityScale;
     const pins = [...this.cityContextDomMarkers.values()]
       .map(marker => ({ marker, element: marker.getElement() }))
       .filter(item => item.element.dataset.cityMarkerType === "spot"
@@ -1441,7 +1455,7 @@ class MapManager {
     if (this.currentCityContext && this.map.getZoom() - 1 <= this.cityContextExitZoom) this.cityContextZoomOutPending = true;
     this.map.zoomOut({ duration: this.animateAllowed(true) ? 250 : 0 });
   }
-  invalidateSize() { if (!this.map || this.invalidateSizeTimer !== null) return; this.invalidateSizeTimer = window.setTimeout(() => { this.invalidateSizeTimer = null; this.map?.resize(); }, 80); }
+  invalidateSize() { if (!this.map || this.invalidateSizeTimer !== null) return; this.invalidateSizeTimer = window.setTimeout(() => { this.invalidateSizeTimer = null; this.map?.resize(); this.updateMarkersVisibility(); this.scheduleVisibleCityUpdate(); }, 80); }
   recordCurrentView(scope) {
     if (!this.map || !window.AppStore || this.map.isMoving()) return;
     const center = this.map.getCenter(); window.AppStore.saveMapView(scope, [center.lat, center.lng], this.map.getZoom());

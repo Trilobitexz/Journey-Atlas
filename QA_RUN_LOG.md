@@ -425,3 +425,10 @@
 - 憑證檢查：`.codex-tools` 被 `.gitignore` 排除且沒有追蹤檔；未發現已追蹤的 Service Account／ADC／credentials 類檔案。使用者保留的本機 gcloud 設定沒有讀取或輸出內容。
 - v152 完整回歸通過：43 個 JS／MJS 與 Service Worker 語法；AI 規劃／復原 smoke；200 城、839 筆景點稽核無資料問題；793 張圖片署名完整；Firestore allowlist 200 城；HTML 104 個唯一 ID、34 個本機參照及 43 個預快取資源均為 v152。Playwright 1440／430／375／320 CSS px 均通過，沒有橫向溢出或未捕捉錯誤。
 - 2026-12-03：提交 `0c38465` 推送成功；GitHub Pages 部署工作 [#47127304123](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47127304123) 成功。正式首頁、CSS、城市模組、主程式、Firebase 模組與 Service Worker 均 HTTP 200，首頁載入 v152。Google 登入、Gemini 線上生成與外部 API 未在本輪重測。
+## v153 地圖標記依介面尺寸調整（待部署）
+
+- 以地圖容器寬高決定標記密度；世界城市顯示門檻會隨寬度從小螢幕約 zoom 3.7 漸進到寬版 4.4，城市點位先顯示圓點，名稱於 zoom 4.2 起顯示。城市景點避讓距離按可視面積調整，最小為原值 85%。
+- 地圖尺寸改變後重新計算標記可見狀態，支援視窗縮放與裝置方向變更。
+- 定向 Node 檢查通過：390×600 手機地圖於 zoom 4.0 顯示城市圓點但不顯示名稱；1280×800 桌面仍保留原 zoom 4.4 門檻。兩個景點相距 48px 時，手機顯示兩個標記，桌面仍抑制較密標記。
+- `node --check src/js/map/mapManager.js`、`node --check sw.js`、AI 規劃／復原 smoke、`git diff --check` 及 HTML／Service Worker v153 版號同步檢查通過。
+- 本次發布待 GitHub Pages 部署驗證；未重測 Google OAuth、Gemini 線上生成與外部地圖 API。
