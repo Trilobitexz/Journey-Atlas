@@ -16,6 +16,7 @@
 - 世界城市圖標顯示門檻依地圖容器寬度在 zoom 3.7–4.4 間連續調整；小螢幕先顯示圓點，名稱到 zoom 4.2 後再顯示，並同步調整群集切換與次要城市門檻。
 - 城市景點標記的重疊避讓距離依地圖可視面積縮放，小畫面最低使用原距離的 85%；地圖容器尺寸改變後重新計算標記可見狀態。
 - `index.html` 與 Service Worker 的本地資源查詢版號及快取名稱升至 v153。
+- 2026-12-04：提交 `2ca3386` 推送成功；GitHub Pages 工作流程 [#47253943150](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47253943150) 成功。正式首頁、v153 地圖模組、CSS、manifest 與 Service Worker 均 HTTP 200。
 
 ### v152 城市分頁 DOM 注入防護
 
