@@ -440,4 +440,4 @@
 - 本機完整檢查通過：104 個 HTML ID 無重複；200 城／839 筆景點資料無問題；793 張圖片署名完整；Firestore allowlist 200 城一致。
 - `QA_CHECKLIST.md` 新增鍵盤操作、NVDA／VoiceOver、200% 放大、文字對比、320 CSS px 與減少動態效果的人工驗收項目。
 - 目前 Pages 由 `main` 分支自動發布；工作流程會回報品質結果。要阻擋合併，仍需在 GitHub 將 `project-quality / quality` 設為必要檢查並限制直接推送。
-- 本次修改尚未推送；GitHub Actions 首次執行待推送後確認。
+- 首次推送驗證（2026-12-05）：品質工作流程 [#47524324029](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47524324029) 與 Pages 部署 [#47524321103](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47524321103) 均成功；正式首頁回應 HTTP 200 並載入 v153。
