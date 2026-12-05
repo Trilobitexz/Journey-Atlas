@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light">
 
   <meta name="description" content="從互動地圖開始，慢慢探索世界城市、旅行風格、航班預算與精選景點。">
-  <link rel="manifest" href="manifest.json?v=153">
-  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.svg?v=153">
+  <link rel="manifest" href="manifest.json?v=154">
+  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.svg?v=154">
   <title>旅途指南 Journey Atlas｜目的地探索與旅行規劃</title>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <!-- MapLibre GL JS：單一 WebGL 畫布支援平面與 globe 投影。 -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-    <link rel="stylesheet" href="src/css/style.css?v=153">
+    <link rel="stylesheet" href="src/css/style.css?v=154">
 
 </head>
 <body>
@@ -69,18 +69,18 @@
     <div id="connectivity-status" class="connectivity-status" role="status" aria-live="polite" hidden></div>
 
     <!-- 畫面 1：世界地圖 (World Map View) -->
-    <main id="view-world" class="view-panel active" tabindex="-1">
+    <main id="view-world" class="view-panel active" tabindex="-1" aria-labelledby="world-heading">
       <section class="world-intro" aria-labelledby="world-heading">
         <div class="world-intro-copy">
           <span class="eyebrow"><span class="status-dot" aria-hidden="true"></span> 開始一段探索</span>
-          <h2 id="world-heading">先看見世界，<span>再找到你的下一站。</span></h2>
+          <h1 id="world-heading">先看見世界，<span>再找到你的下一站。</span></h1>
           <p>從地圖上的一個地方開始。放大看看附近的城市，點開感興趣的目的地，再慢慢了解航班、花費與景點。</p>
         </div>
       </section>
       <div id="map-world-slot">
       <section id="map-hero-card" class="map-hero-card map-first-card" aria-labelledby="map-heading">
         <div class="map-toolbar">
-          <h2 id="map-heading" class="visually-hidden">探索世界地圖</h2>
+          <span id="map-heading" class="visually-hidden">探索世界地圖</span>
           <div class="map-controls" aria-label="地圖控制">
             <div class="map-control-cluster map-style-cluster">
               <span class="map-control-caption">底圖風格</span>
@@ -147,11 +147,11 @@
     </main>
 
     <!-- 畫面 2：大洲層級視圖 (Continent View) -->
-    <section id="view-continent" class="view-panel">
+    <main id="view-continent" class="view-panel" tabindex="-1" aria-labelledby="continent-page-title" aria-hidden="true">
       <div id="map-continent-slot" class="map-context-slot"></div>
       <!-- 篩選列與文字方框 (落實 V2 元件) -->
       <div class="continent-page-heading">
-        <div><span class="section-kicker">FIND YOUR DESTINATION</span><h2>世界靈感，從一個地方開始。</h2><p>以你在意的航班與預算條件，找到合適的下一站。</p></div>
+        <div><span class="section-kicker">FIND YOUR DESTINATION</span><h1 id="continent-page-title">世界靈感，從一個地方開始。</h1><p>以你在意的航班與預算條件，找到合適的下一站。</p></div>
         <span class="continent-heading-mark" aria-hidden="true">✳</span>
       </div>
       <div class="filter-bar-card">
@@ -189,17 +189,17 @@
         <p>試試不同的關鍵字，或移除部分篩選條件。</p>
         <button class="btn-reset" id="btn-clear-filters" type="button">清除所有篩選</button>
       </div>
-    </section>
+    </main>
 
     <!-- 畫面 3：國家與城市層級 (Country & City View) -->
-    <section id="view-country" class="view-panel">
+    <main id="view-country" class="view-panel" tabindex="-1" aria-labelledby="detail-country-name" aria-hidden="true">
       <div id="map-country-slot" class="map-context-slot"></div>
       <!-- 國家摘要標頭 -->
       <div class="detail-header-card">
         <div class="detail-title-wrap">
           <span class="detail-flag" id="detail-country-flag">🇯🇵</span>
           <div>
-            <h2 id="detail-country-name" style="font-size:1.5rem; font-weight:800;">日本 (Japan)</h2>
+            <h1 id="detail-country-name" style="font-size:1.5rem; font-weight:800;">日本 (Japan)</h1>
             <p id="detail-currency-visa" style="font-size:0.9rem; color:var(--text-muted);">幣別資訊與簽證要求</p>
           </div>
         </div>
@@ -209,7 +209,7 @@
         <div class="city-overview-header">
           <div class="city-overview-copy">
             <span class="section-kicker">DESTINATION OVERVIEW</span>
-            <h3 id="city-overview-title">🏙️ 城市資訊與景點</h3>
+            <h2 id="city-overview-title">🏙️ 城市資訊與景點</h2>
             <p id="city-description-text" class="city-overview-description">城市特色與風貌介紹</p>
           </div>
           <div id="city-weather-widget" class="weather-badge" style="display:none;"></div>
@@ -235,7 +235,7 @@
       <div class="city-tabs-card">
         <div class="city-details-heading">
           <span class="section-kicker">CITY DETAILS</span>
-          <h3>氣候、行前資訊與精選景點</h3>
+          <h2>氣候、行前資訊與精選景點</h2>
         </div>
         <section id="city-climate-panel" class="city-climate-panel" aria-label="歷史氣候參考" hidden></section>
         <div id="city-detail-facts" class="city-detail-facts" aria-label="城市深度資料"></div>
@@ -243,7 +243,7 @@
           <summary>資料完整度與來源</summary>
           <div class="city-insight-panel">
             <div class="city-insight-header">
-              <div><span class="section-kicker">TRAVEL INSIGHT</span><h4>用一眼看懂這座城市</h4></div>
+              <div><span class="section-kicker">TRAVEL INSIGHT</span><h3>用一眼看懂這座城市</h3></div>
               <span class="source-badge" title="景點資料來自不同公開來源；部分來源沒有提供更新日期">來源更新日期未完整提供</span>
             </div>
             <div id="city-insight-chart" class="city-insight-chart" role="img" aria-label="城市旅遊面向圖表"></div>
@@ -261,7 +261,7 @@
         <div class="city-tab-list" id="city-tab-list"></div>
         <div class="spot-list" id="city-spots-list"></div>
       </div>
-    </section>
+    </main>
 
     <main id="view-highlight-detail" class="view-panel highlight-detail-view" tabindex="-1" aria-labelledby="highlight-detail-title" aria-hidden="true">
       <button type="button" class="highlight-back-button" id="highlight-back-button">← 返回世界之最名錄</button>
@@ -333,44 +333,44 @@
       });
       window.mapLibreReady.catch(error => console.error(error));
     </script>
-    <script src="src/js/map/geoContinents.js?v=153" defer></script>
-    <script src="src/js/map/mapManager.js?v=153" defer></script>
+    <script src="src/js/map/geoContinents.js?v=154" defer></script>
+    <script src="src/js/map/mapManager.js?v=154" defer></script>
 
     <!-- 載入資料庫與各洲資料模組 -->
-    <script src="src/data/travelData.js?v=153" defer></script>
-    <script src="src/data/countries/asia.js?v=153" defer></script>
-    <script src="src/data/countries/europe.js?v=153" defer></script>
-    <script src="src/data/countries/others.js?v=153" defer></script>
-    <script src="src/data/globalCities.js?v=153" defer></script>
-    <script src="src/data/cityCatalogExpansion.js?v=153" defer></script>
-    <script src="src/data/cityGeonames.js?v=153" defer></script>
-    <script src="src/data/cityCoordinates.js?v=153" defer></script>
-    <script src="src/data/cityEnrichment.js?v=153" defer></script>
+    <script src="src/data/travelData.js?v=154" defer></script>
+    <script src="src/data/countries/asia.js?v=154" defer></script>
+    <script src="src/data/countries/europe.js?v=154" defer></script>
+    <script src="src/data/countries/others.js?v=154" defer></script>
+    <script src="src/data/globalCities.js?v=154" defer></script>
+    <script src="src/data/cityCatalogExpansion.js?v=154" defer></script>
+    <script src="src/data/cityGeonames.js?v=154" defer></script>
+    <script src="src/data/cityCoordinates.js?v=154" defer></script>
+    <script src="src/data/cityEnrichment.js?v=154" defer></script>
     <!-- 載入資料層與即時 API 服務 (階段二) -->
-    <script src="src/js/services/currencyService.js?v=153" defer></script>
-    <script src="src/js/services/spotTextService.js?v=153" defer></script>
-    <script src="src/js/services/nationalInfoService.js?v=153" defer></script>
-    <script src="src/js/services/climateService.js?v=153" defer></script>
-    <script src="src/js/services/roadRouteService.js?v=153" defer></script>
-    <script src="src/js/services/weatherService.js?v=153" defer></script>
-    <script src="src/js/services/flightService.js?v=153" defer></script>
-    <script src="src/js/services/spotService.js?v=153" defer></script>
-    <script src="src/js/services/cityCatalogService.js?v=153" defer></script>
+    <script src="src/js/services/currencyService.js?v=154" defer></script>
+    <script src="src/js/services/spotTextService.js?v=154" defer></script>
+    <script src="src/js/services/nationalInfoService.js?v=154" defer></script>
+    <script src="src/js/services/climateService.js?v=154" defer></script>
+    <script src="src/js/services/roadRouteService.js?v=154" defer></script>
+    <script src="src/js/services/weatherService.js?v=154" defer></script>
+    <script src="src/js/services/flightService.js?v=154" defer></script>
+    <script src="src/js/services/spotService.js?v=154" defer></script>
+    <script src="src/js/services/cityCatalogService.js?v=154" defer></script>
     <!-- 載入狀態管理 Store (階段三) -->
-    <script src="src/js/store/appStore.js?v=153" defer></script>
+    <script src="src/js/store/appStore.js?v=154" defer></script>
 
 
     <!-- 載入視圖模組 -->
-    <script src="src/js/modules/continentView.js?v=153" defer></script>
-    <script src="src/js/modules/countryView.js?v=153" defer></script>
-    <script src="src/js/modules/globalCitiesView.js?v=153" defer></script>
-    <script src="src/js/modules/plannerView.js?v=153" defer></script>
-    <script src="src/js/modules/worldHighlightsView.js?v=153" defer></script>
-    <script src="src/js/firebase-ai-config.js?v=153" defer></script>
-    <script src="src/js/services/aiItineraryResponse.js?v=153" defer></script>
-    <script src="src/js/firebase.js?v=153" defer></script>
-    <script src="src/js/app.js?v=153" defer></script>
-    <script src="src/js/pwa.js?v=153" defer></script>
+    <script src="src/js/modules/continentView.js?v=154" defer></script>
+    <script src="src/js/modules/countryView.js?v=154" defer></script>
+    <script src="src/js/modules/globalCitiesView.js?v=154" defer></script>
+    <script src="src/js/modules/plannerView.js?v=154" defer></script>
+    <script src="src/js/modules/worldHighlightsView.js?v=154" defer></script>
+    <script src="src/js/firebase-ai-config.js?v=154" defer></script>
+    <script src="src/js/services/aiItineraryResponse.js?v=154" defer></script>
+    <script src="src/js/firebase.js?v=154" defer></script>
+    <script src="src/js/app.js?v=154" defer></script>
+    <script src="src/js/pwa.js?v=154" defer></script>
   </div>
 </body>
 </html>

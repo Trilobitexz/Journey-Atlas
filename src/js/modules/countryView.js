@@ -605,13 +605,13 @@ window.CountryView = {
         <div style="display:flex; gap:1rem; align-items:center; width:100%;">
           <div class="spot-media"><div id="spot-thumb-${idx}" class="spot-thumbnail" data-image-category="${imageFallback(spot.category).tone}"><span class="spot-image-fallback" role="img" aria-label="${imageFallback(spot.category).label}"><span aria-hidden="true">${imageFallback(spot.category).icon}</span><small>${imageFallback(spot.category).label}</small></span></div><a id="spot-image-source-${idx}" class="spot-image-source" target="_blank" rel="noopener noreferrer" hidden>${escapeHtml(getSpotImageAttributionText(spot))}</a></div>
           <div class="spot-main" style="flex:1;">
-            <h5>
+            <h3>
               <span style="color:var(--primary); font-weight:800;">#${idx + 1}</span>
               ${escapeHtml(displayText(spot.name))}
               ${spot.tag && !/公開資料|地圖搜尋|即時地圖|資料編目/i.test(spot.tag) ? `<span class="spot-badge">${escapeHtml(displayText(spot.tag))}</span>` : ""}
               <span class="spot-badge" style="background:#f1f5f9; color:#475569;">${escapeHtml(displayText(spot.category || "景點"))}</span>
               ${spot.isSearchSuggestion ? '<span class="spot-badge" style="background:#fff7ed;color:#9a3412;">地圖搜尋入口</span>' : ""}
-            </h5>
+            </h3>
             <div class="spot-note" id="spot-note-${idx}">${escapeHtml(displayText(spot.note || ""))}</div>
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.4rem;">
@@ -990,7 +990,7 @@ window.CountryView = {
           card.dataset.spotIndex = String(index);
           const copy = document.createElement("div");
           copy.className = "spot-main";
-          const title = document.createElement("h5");
+          const title = document.createElement("h3");
           title.textContent = `#${index + 1} ${place.name}`;
           const category = document.createElement("span");
           category.className = "spot-badge";

@@ -991,7 +991,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .city-summary-dashboard { display: grid; gap: 1rem; margin-bottom: 1rem; min-width: 0; }
 .city-overview-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr); align-items: center; gap: 1.25rem; padding: clamp(1rem, 2vw, 1.4rem); border: 1px solid #e8e5df; border-radius: 14px; background: linear-gradient(120deg, #fff, #f6f8f5); }
 .city-overview-copy { min-width: 0; }
-.city-overview-copy h3 { margin-top: 0.35rem; color: var(--text-main); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 750; letter-spacing: -0.025em; }
+.city-overview-copy h2 { margin-top: 0.35rem; color: var(--text-main); font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 750; letter-spacing: -0.025em; }
 .city-overview-description { max-width: 48rem; margin-top: 0.35rem; color: var(--text-muted); font-size: 0.86rem; line-height: 1.65; }
 .city-overview-header .weather-badge { width: 100%; max-width: 500px; justify-self: end; flex: 0 1 auto; box-sizing: border-box; border-radius: 12px; line-height: 1.55; }
 .travel-planning-dashboard { min-width: 0; }
@@ -999,7 +999,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .travel-planning-heading h3 { margin-top: 0.28rem; color: var(--text-main); font-size: 1.02rem; font-weight: 750; }
 .travel-planning-heading > p { max-width: 28rem; color: var(--text-muted); font-size: 0.74rem; text-align: right; }
 .city-details-heading { margin-bottom: 0.85rem; }
-.city-details-heading h3 { margin-top: 0.3rem; color: var(--text-main); font-size: 1.05rem; font-weight: 750; }
+.city-details-heading h2 { margin-top: 0.3rem; color: var(--text-main); font-size: 1.05rem; font-weight: 750; }
 .detail-header-card {
   background: white;
   border-radius: var(--radius-lg);
@@ -1184,7 +1184,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .spot-extra-links a { color: #416b5a; text-decoration: none; }
 .spot-extra-links a:hover { text-decoration: underline; }
 
-.spot-main h5 {
+.spot-main h3 {
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -1343,8 +1343,8 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 .world-intro-copy { position: relative; z-index: 1; max-width: 790px; }
 .eyebrow, .section-kicker { display: inline-flex; align-items: center; gap: 0.55rem; color: #a1533d; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.17em; }
 .status-dot { width: 7px; height: 7px; background: #188675; border-radius: 50%; box-shadow: 0 0 0 4px rgba(24, 134, 117, 0.11); }
-.world-intro h2 { margin: 0.8rem 0 0.45rem; color: #192d38; font-family: "Noto Serif TC", Georgia, serif; font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.045em; }
-.world-intro h2 span { color: var(--primary); }
+.world-intro h1 { margin: 0.8rem 0 0.45rem; color: #192d38; font-family: "Noto Serif TC", Georgia, serif; font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.045em; }
+.world-intro h1 span { color: var(--primary); }
 .world-intro-copy > p { color: var(--text-muted); font-size: 0.98rem; }
 .intro-trust-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.35rem; margin-top: 1.2rem; color: #4c5d60; font-size: 0.78rem; font-weight: 550; }
 .intro-coordinate { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; min-width: 125px; color: #929184; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.14em; }
@@ -1361,7 +1361,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 
 
 .continent-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: 0 0 1.15rem; padding: 0.4rem 0 0.2rem; }
-.continent-page-heading h2 { margin-top: 0.3rem; font-family: "Noto Serif TC", Georgia, serif; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -0.035em; }
+.continent-page-heading h1 { margin-top: 0.3rem; font-family: "Noto Serif TC", Georgia, serif; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -0.035em; }
 .continent-page-heading p { margin-top: 0.2rem; color: var(--text-muted); font-size: 0.86rem; }
 .continent-heading-mark { color: #c98267; font-family: Georgia, serif; font-size: 3rem; line-height: 1; }
 .filter-bar-card { display: grid; grid-template-columns: minmax(210px, 0.78fr) minmax(0, 1.5fr); align-items: center; gap: 1.3rem 2rem; margin-bottom: 1.2rem; padding: 1.25rem clamp(1rem, 2.4vw, 1.6rem); border-color: #e8e3dc; box-shadow: 0 5px 19px rgba(31, 43, 42, 0.035); }
@@ -1453,7 +1453,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
 #itinerary-holiday-note { margin: 0 0 0.8rem; }
 .city-insight-panel { margin: 1rem 0; padding: 1rem; border: 1px solid #eeeae3; border-radius: 12px; background: linear-gradient(135deg, #fffdfb, #f8f6f1); }
 .city-insight-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.city-insight-header h4 { margin-top: 0.25rem; font-size: 1rem; }
+.city-insight-header h3 { margin-top: 0.25rem; font-size: 1rem; }
 .source-badge { padding: 0.25rem 0.55rem; border-radius: 20px; background: #e8f3ef; color: #27705f; font-size: 0.68rem; font-weight: 700; }
 .city-insight-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin-top: 0.9rem; }
 .city-data-completeness-label { grid-column: 1 / -1; margin: 0; color: var(--text-main); font-size: 0.82rem; font-weight: 750; }
@@ -1810,8 +1810,8 @@ body {
 }
 
 .world-intro-copy { max-width: 840px; }
-.world-intro h2 { color: #f4fbf9; }
-.world-intro h2 span { color: #ffb49c; }
+.world-intro h1 { color: #f4fbf9; }
+.world-intro h1 span { color: #ffb49c; }
 .world-intro-copy > p { color: rgba(231, 244, 242, 0.76); }
 .eyebrow, .section-kicker { color: #72d9ca; }
 .status-dot { background: #62e2cf; box-shadow: 0 0 0 4px rgba(98, 226, 207, 0.16), 0 0 14px rgba(98, 226, 207, 0.8); }
@@ -1968,7 +1968,7 @@ body {
   .header-actions .btn-reset { padding: 0.4rem 0.65rem; font-size: 0.75rem; }
   .view-panel { padding: 1rem 0.85rem 1.6rem; }
   .world-intro { min-height: 0; margin-bottom: 0.9rem; padding: 1.6rem 1.25rem; }
-  .world-intro h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .world-intro h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
   .world-intro-copy > p { max-width: 39rem; font-size: 0.88rem; }
   .intro-coordinate { display: none; }
   .intro-trust-row { gap: 0.4rem 0.9rem; font-size: 0.69rem; }
@@ -1983,7 +1983,7 @@ body {
   .map-continent-chips { gap: 0.5rem; padding: 0.8rem; }
   .quick-pick-label { flex-basis: 100%; }
   .continent-chip-btn { padding: 0.4rem 0.65rem; font-size: 0.72rem; }
-  .continent-page-heading h2 { font-size: 1.5rem; }
+  .continent-page-heading h1 { font-size: 1.5rem; }
   .filter-bar-card { grid-template-columns: 1fr; gap: 0.85rem; padding: 1rem; }
   .filter-inputs-row { align-items: stretch; }
   .search-input-wrap { min-width: 100%; }
@@ -2095,7 +2095,7 @@ body {
   .header-actions .btn-reset { margin-left: auto; padding: 0.4rem 0.65rem; font-size: 0.75rem; }
   .view-panel { padding: 1rem 0.85rem 1.6rem; }
   .world-intro { min-height: 0; margin-bottom: 0.9rem; padding: 1.6rem 1.25rem; }
-  .world-intro h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+  .world-intro h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
   .world-intro-copy > p { max-width: 39rem; font-size: 0.88rem; }
   .intro-coordinate { display: none; }
   .intro-trust-row { gap: 0.4rem 0.9rem; font-size: 0.69rem; }
@@ -2111,7 +2111,7 @@ body {
   .map-continent-chips { gap: 0.5rem; padding: 0.8rem; }
   .quick-pick-label { flex-basis: 100%; }
   .continent-chip-btn { padding: 0.4rem 0.65rem; font-size: 0.72rem; }
-  .continent-page-heading h2 { font-size: 1.5rem; }
+  .continent-page-heading h1 { font-size: 1.5rem; }
   .filter-bar-card { grid-template-columns: 1fr; gap: 0.85rem; padding: 1rem; }
   .filter-inputs-row { align-items: stretch; }
   .search-input-wrap { min-width: 100%; }
@@ -2376,7 +2376,7 @@ body {
 /* Map-first exploration flow: map is the first actionable content, tools follow it. */
 #view-world { padding-top: clamp(0.8rem, 2vw, 1.5rem); }
 #view-world > .world-intro { min-height: 0; margin-bottom: 0.8rem; padding: clamp(1.2rem, 3.6vw, 2.25rem); }
-#view-world > .world-intro h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); }
+#view-world > .world-intro h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); }
 #view-world > .world-intro .intro-trust-row { margin-top: 0.75rem; }
 #map-hero-card { position: relative; margin: 0 0 1rem; }
 #map-hero-card .map-toolbar { gap: 1rem; }
@@ -3116,7 +3116,7 @@ body.sidebar-collapsed .app-sidebar { width: 100%; }
 
   .view-panel { padding: .85rem .7rem 1.3rem; }
   .world-intro { padding: 1.25rem 1rem; border-radius: 18px; }
-  .world-intro h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); line-height: 1.28; }
+  .world-intro h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); line-height: 1.28; }
   .world-intro-copy > p { font-size: .84rem; line-height: 1.65; }
   #map-hero-card #leaflet-map { height: clamp(320px, 68svh, 520px); }
 
@@ -3140,7 +3140,7 @@ body.sidebar-collapsed .app-sidebar { width: 100%; }
   }
   .spot-media { width: 84px; flex-basis: 84px; }
   .spot-main { min-width: 0; }
-  .spot-main h5 { flex-wrap: wrap; gap: .3rem; font-size: .96rem; line-height: 1.4; }
+  .spot-main h3 { flex-wrap: wrap; gap: .3rem; font-size: .96rem; line-height: 1.4; }
   .spot-note { font-size: .8rem; line-height: 1.55; }
   .spot-item > div:first-child > div:last-child {
     grid-column: 1 / -1;
