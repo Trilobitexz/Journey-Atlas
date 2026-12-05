@@ -2,7 +2,7 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v153`，下一次發布遞增為 `v154`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v154`，下一次發布遞增為 `v155`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
@@ -14,7 +14,8 @@
 ### 品質檢查與無障礙驗收
 
 - GitHub Actions `project-quality` 會在 `main` 推送、PR 及手動觸發時，以 Node.js 24 執行語法、HTML／PWA 版本與資源、靜態可存取名稱、AI smoke、城市資料、圖片署名及 Firestore allowlist 檢查；不安裝專案套件或新增執行期依賴。
-- 無障礙手動項目已加入 [`QA_CHECKLIST.md`](./QA_CHECKLIST.md)。若要讓品質檢查阻擋合併，需在 GitHub 分支保護中將 `project-quality / quality` 設為必要檢查。
+- 2026-12-05：`project-quality` 與 `deployed-site-smoke` 的 `actions/checkout`、`actions/setup-node` 升至 v7；Node.js 工作執行環境維持 24，避免沿用 Node 20 Action 執行環境。
+- 無障礙手動項目已加入 [`QA_CHECKLIST.md`](./QA_CHECKLIST.md)。GitHub `Protect main branch` ruleset 已啟用：`main` 必須經 PR、`project-quality / quality` 通過並保持最新；必要核准為 0，無繞過名單，且禁止強推與刪除。
 - deployed-site-smoke 會在 main 推送後啟動，等待正式站發布與該提交相同的首頁資源版本，再檢查首頁、Service Worker 版本及 HTML／預快取的本機資源 HTTP 狀態；不會呼叫 Google 登入或 Gemini API。
 ### v154 無障礙標題與主內容語意
 
