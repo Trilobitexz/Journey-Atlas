@@ -432,3 +432,12 @@
 - 定向 Node 檢查通過：390×600 手機地圖於 zoom 4.0 顯示城市圓點但不顯示名稱；1280×800 桌面仍保留原 zoom 4.4 門檻。兩個景點相距 48px 時，手機顯示兩個標記，桌面仍抑制較密標記。
 - `node --check src/js/map/mapManager.js`、`node --check sw.js`、AI 規劃／復原 smoke、`git diff --check` 及 HTML／Service Worker v153 版號同步檢查通過。
 - 2026-12-04：提交 `2ca3386` 推送成功；GitHub Pages 工作流程 [#47253943150](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47253943150) 成功。正式首頁、`mapManager.js?v=153`、CSS、manifest 與 Service Worker 均 HTTP 200，首頁載入 v153。Google OAuth、Gemini 線上生成與外部地圖 API 未在本輪重測。
+
+## 2026-12-05 品質自動化與無障礙驗收
+
+- 新增 GitHub Actions `project-quality`，在 `main` 推送、PR 與手動觸發時使用 Node.js 24 執行，不安裝專案依賴。
+- 新增 `scripts/check-project-quality.mjs`，檢查 36 個 JS／MJS 語法、靜態 HTML ID／圖像替代文字／控制項名稱、HTML 與 Service Worker 資源及快取版本、AI smoke、城市資料、圖片署名和 Firestore allowlist。
+- 本機完整檢查通過：104 個 HTML ID 無重複；200 城／839 筆景點資料無問題；793 張圖片署名完整；Firestore allowlist 200 城一致。
+- `QA_CHECKLIST.md` 新增鍵盤操作、NVDA／VoiceOver、200% 放大、文字對比、320 CSS px 與減少動態效果的人工驗收項目。
+- 目前 Pages 由 `main` 分支自動發布；工作流程會回報品質結果。要阻擋合併，仍需在 GitHub 將 `project-quality / quality` 設為必要檢查並限制直接推送。
+- 本次修改尚未推送；GitHub Actions 首次執行待推送後確認。

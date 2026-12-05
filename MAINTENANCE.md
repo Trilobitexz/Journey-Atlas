@@ -11,6 +11,10 @@
 
 ## 更新摘要
 
+### 品質檢查與無障礙驗收
+
+- GitHub Actions `project-quality` 會在 `main` 推送、PR 及手動觸發時，以 Node.js 24 執行語法、HTML／PWA 版本與資源、靜態可存取名稱、AI smoke、城市資料、圖片署名及 Firestore allowlist 檢查；不安裝專案套件或新增執行期依賴。
+- 無障礙手動項目已加入 [`QA_CHECKLIST.md`](./QA_CHECKLIST.md)。若要讓品質檢查阻擋合併，需在 GitHub 分支保護中將 `project-quality / quality` 設為必要檢查。
 ### v153 地圖標記依介面尺寸調整
 
 - 世界城市圖標顯示門檻依地圖容器寬度在 zoom 3.7–4.4 間連續調整；小螢幕先顯示圓點，名稱到 zoom 4.2 後再顯示，並同步調整群集切換與次要城市門檻。

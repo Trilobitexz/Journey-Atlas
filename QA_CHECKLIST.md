@@ -40,6 +40,13 @@
 - [ ] Firebase 未登入、Firestore 權限拒絕、AI App Check 節流、API 額度與未知 provider 錯誤時，提示不洩漏原始憑證或內部訊息；AI 失敗後原行程保留。
 - [ ] Service Worker 更新後確認載入新版本；重新開啟頁面不會持續使用前一版 HTML／JavaScript。
 
+## 無障礙與可讀性
+
+- [ ] 僅用鍵盤依序完成搜尋、選擇城市、開啟／關閉地圖彈窗與操作行程；焦點可見、順序合理，沒有鍵盤陷阱。
+- [ ] 用 NVDA 或 VoiceOver 檢查導覽、搜尋建議、抽屜、圖表與非同步錯誤提示是否有清楚名稱及狀態播報。
+- [ ] 檢查正文、次要文字、按鈕與焦點外框的色彩對比；文字放大至 200% 時仍可讀且不遮擋主要操作。
+- [ ] 在 320 CSS px 與橫向手機畫面檢查互動控制不裁切；地圖標記可透過替代清單或景點卡操作。
+- [ ] 啟用系統減少動態效果，確認動畫和地圖移動效果遵循偏好。
 ## Firebase 與安全性
 
 - [ ] Firebase Console 的 Authentication Google provider、授權網域、App Check Web App 與 site key 與正式網站相符。
