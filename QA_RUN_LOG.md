@@ -440,4 +440,8 @@
 - 本機完整檢查通過：104 個 HTML ID 無重複；200 城／839 筆景點資料無問題；793 張圖片署名完整；Firestore allowlist 200 城一致。
 - `QA_CHECKLIST.md` 新增鍵盤操作、NVDA／VoiceOver、200% 放大、文字對比、320 CSS px 與減少動態效果的人工驗收項目。
 - 目前 Pages 由 `main` 分支自動發布；工作流程會回報品質結果。要阻擋合併，仍需在 GitHub 將 `project-quality / quality` 設為必要檢查並限制直接推送。
-- 首次推送驗證（2026-12-05）：品質工作流程 [#47524324029](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47524324029) 與 Pages 部署 [#47524321103](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47524321103) 均成功；正式首頁回應 HTTP 200 並載入 v153。
+- 首次推送驗證（2026-12-05）：品質工作流程 [#47524324029](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47524324029) 與 Pages 部署 [#47524321103](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47524321103) 均成功；正式首頁回應 HTTP 200 並載入 v153。## 2026-12-05 正式站部署後 HTTP smoke（本機驗證）
+
+- 新增 `scripts/smoke-deployed-site.mjs` 與 `deployed-site-smoke` 工作流程設計；成功的 main Pages 部署完成後，自動檢查首頁標題／地圖容器、HTML 與 Service Worker 版本一致，以及首頁和預快取的本機資源可用。
+- 本機對正式 v153 站點檢查通過：首頁 HTTP 200、43 個本機 HTML／Service Worker 資源成功、快取版本一致為 v153。外部 OAuth、Gemini 生成與地圖服務語意功能不在此 HTTP smoke 範圍。
+- 此更新尚待推送，雲端 workflow_run 觸發結果待首次部署後確認。
