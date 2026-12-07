@@ -705,7 +705,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-.map-global-city-label { display: none; }
+.map-global-city-label { display: none; max-width: min(120px, 32vw); overflow: hidden; text-overflow: ellipsis; }
 .map-global-city-marker.labels-visible .map-global-city-label { display: inline; }
 .map-global-city-marker[hidden] { display: none; }
 
@@ -748,7 +748,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
   background: #138b80;
 }
 
-.map-local-city-label { display: none; }
+.map-local-city-label { display: none; max-width: min(120px, 32vw); overflow: hidden; text-overflow: ellipsis; }
 .map-local-city-marker.labels-visible .map-local-city-label { display: inline; }
 .map-continent-marker[hidden],
 .map-local-city-marker[hidden] { display: none; }
@@ -773,7 +773,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
   top: 50%;
   left: calc(100% + 4px);
   z-index: 1;
-  max-width: 150px;
+  max-width: min(130px, 34vw);
   padding: 3px 6px;
   border: 1px solid rgba(38, 53, 61, 0.16);
   border-radius: 5px;
@@ -784,6 +784,7 @@ body.sidebar-collapsed .sidebar-nav-item { grid-template-columns: 1fr; justify-i
   transform: translateY(-50%);
   white-space: nowrap;
   pointer-events: none;
+  font-size: .72rem;
 }
 
 .map-context-landmark.labels-visible .map-context-landmark-label,

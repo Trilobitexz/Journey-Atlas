@@ -668,7 +668,7 @@ class MapManager {
     const compactness = Math.max(0, Math.min(1, (820 - width) / 460));
     const spotDensityScale = Math.max(0.85, Math.min(1, Math.sqrt((width * height) / (1024 * 640))));
     return {
-      globalCityMinZoom: 4.4 - (compactness * 0.7),
+      globalCityMinZoom: 3.8 - (compactness * 0.45),
       localCityZoomOffset: compactness * 0.35,
       spotDensityScale
     };
@@ -685,14 +685,18 @@ class MapManager {
     this.map.getLayer("global-city-clusters")?.setLayoutProperty("visibility", showClusters ? "visible" : "none");
     this.map.getLayer("global-city-cluster-count")?.setLayoutProperty("visibility", showClusters ? "visible" : "none");
     this.map.getLayer("global-city-symbols")?.setLayoutProperty("visibility", showGlobalCities ? "visible" : "none");
-    this.map.getLayer("global-city-labels")?.setLayoutProperty("visibility", world && zoom >= 4.2 ? "visible" : "none");
+    this.map.getLayer("global-city-labels")?.setLayoutProperty("visibility", world && zoom >= 3.8 ? "visible" : "none");
     this.cityContextDomMarkers.forEach(marker => {
       const element = marker.getElement();
+      const markerType = element.dataset.cityMarkerType;
       const filteredOut = element.dataset.cityMarkerType === "spot"
         && this.activeCitySpotCategory !== "all"
         && element.dataset.spotCategory !== this.activeCitySpotCategory;
       element.hidden = !this.currentCityContext || filteredOut;
-      element.classList.toggle("labels-visible", Boolean(this.currentCityContext) && zoom >= 10.5);
+      const labelZoom = markerType === "spot"
+        ? (element.dataset.featured === "true" ? 8.4 : 9.4)
+        : markerType === "airport" ? 8.8 : Infinity;
+      element.classList.toggle("labels-visible", Boolean(this.currentCityContext) && zoom >= labelZoom);
     });
     this.applyCitySpotDensity(zoom);
     this.continentDomMarkers.forEach(marker => {
@@ -701,24 +705,33 @@ class MapManager {
     this.localCityDomMarkers.forEach(marker => {
       const element = marker.getElement();
       const tier = element.classList.contains("city-tier-major") ? "major" : element.classList.contains("city-tier-medium") ? "medium" : "small";
-      const minimumZoom = Math.max(2.8, (tier === "major" ? 3.2 : tier === "medium" ? 4.0 : 4.8) - responsive.localCityZoomOffset);
+      const minimumZoom = Math.max(2.8, (tier === "major" ? 3.0 : tier === "medium" ? 3.6 : 4.4) - responsive.localCityZoomOffset);
       element.hidden = !world || zoom < minimumZoom;
-      element.classList.toggle("labels-visible", zoom >= Math.max(2.8, (tier === "major" ? 3.2 : tier === "medium" ? 4.2 : 5.2) - responsive.localCityZoomOffset));
+      element.classList.toggle("labels-visible", zoom >= Math.max(2.8, (tier === "major" ? 3.2 : tier === "medium" ? 3.9 : 4.8) - responsive.localCityZoomOffset));
     });
     const cityMarkers = [...this.globalCityDomMarkers.values()].map(marker => ({ marker, element: marker.getElement() }))
       .sort((a, b) => Number(b.element.classList.contains("city-tier-major")) - Number(a.element.classList.contains("city-tier-major"))
         || String(a.element.dataset.cityId).localeCompare(String(b.element.dataset.cityId)));
     // Show useful city coverage from the initial world view, then relax spacing as the user zooms in.
-    const minDistance = zoom < 2.8 ? 48 : zoom < 3.5 ? 40 : zoom < 4.5 ? 30 : zoom < 5.5 ? 18 : 0;
+    const minDistance = zoom < 2.8 ? 48 : zoom < 3.5 ? 42 : zoom < 4.5 ? 54 : zoom < 5.5 ? 24 : 0;
     const accepted = [];
     cityMarkers.forEach(({ marker, element }) => {
       const point = this.map.project(marker.getLngLat());
       const inViewport = point.x >= -20 && point.y >= -20 && point.x <= this.map.getContainer().clientWidth + 20 && point.y <= this.map.getContainer().clientHeight + 20;
       const overlaps = minDistance > 0 && accepted.some(other => (point.x - other.x) ** 2 + (point.y - other.y) ** 2 < minDistance ** 2);
       element.hidden = !world || zoom < responsive.globalCityMinZoom || !inViewport || overlaps;
-      element.classList.toggle("labels-visible", world && zoom >= Math.max(4.2, responsive.globalCityMinZoom) && !overlaps);
+      element.classList.toggle("labels-visible", world && zoom >= Math.max(3.8, responsive.globalCityMinZoom) && !overlaps);
       if (!element.hidden) accepted.push(point);
     });
+  }
+  getVisibleItineraryCoverage() {
+    if (!this.map) return [];
+    const container = this.map.getContainer();
+    return [...this.itineraryDomMarkers.values()].map(marker => ({
+      nameKey: marker.getElement().dataset.spotNameKey || "",
+      point: this.map.project(marker.getLngLat())
+    })).filter(({ point }) => point.x >= -24 && point.y >= -24
+      && point.x <= container.clientWidth + 24 && point.y <= container.clientHeight + 24);
   }
   applyCitySpotDensity(zoom = this.map?.getZoom() || 0) {
     if (!this.map || !this.currentCityContext) return;
@@ -726,7 +739,9 @@ class MapManager {
     // At neighborhood zoom all pins return; at wider zoom keep a stable, spatially
     // distributed subset, recalculated as the map moves or zooms.
     const baseMinDistance = zoom < 8 ? 52 : zoom < 9 ? 42 : zoom < 10 ? 32 : zoom < 11 ? 24 : zoom < 12 ? 14 : 0;
-    const minDistance = baseMinDistance * this.getResponsiveMarkerProfile().spotDensityScale;
+    const itineraryCoverage = this.getVisibleItineraryCoverage();
+    const densityScale = this.getResponsiveMarkerProfile().spotDensityScale;
+    const minDistance = Math.max(baseMinDistance * densityScale, itineraryCoverage.length ? 34 : 0);
     const pins = [...this.cityContextDomMarkers.values()]
       .map(marker => ({ marker, element: marker.getElement() }))
       .filter(item => item.element.dataset.cityMarkerType === "spot"
@@ -734,18 +749,21 @@ class MapManager {
         && (this.activeCitySpotCategory === "all" || item.element.dataset.spotCategory === this.activeCitySpotCategory))
       .sort((a, b) => Number(b.element.dataset.featured === "true") - Number(a.element.dataset.featured === "true")
         || Number(a.element.dataset.featuredRank || a.element.dataset.spotIndex || 0) - Number(b.element.dataset.featuredRank || b.element.dataset.spotIndex || 0));
-    const accepted = [];
+    const accepted = itineraryCoverage.map(item => item.point);
     pins.forEach(({ marker, element }) => {
       const point = this.map.project(marker.getLngLat());
       const container = this.map.getContainer();
       const inViewport = point.x >= -24 && point.y >= -24
         && point.x <= container.clientWidth + 24 && point.y <= container.clientHeight + 24;
+      const coveredByRoute = itineraryCoverage.some(item => item.nameKey
+        && item.nameKey === element.dataset.spotNameKey
+        && (point.x - item.point.x) ** 2 + (point.y - item.point.y) ** 2 < 34 ** 2);
       const overlaps = inViewport && minDistance > 0 && accepted.some(other => {
         const dx = point.x - other.x;
         const dy = point.y - other.y;
         return dx * dx + dy * dy < minDistance * minDistance;
       });
-      element.hidden = !inViewport || overlaps;
+      element.hidden = !inViewport || coveredByRoute || overlaps;
       if (inViewport && !overlaps) accepted.push(point);
     });
     this.updateCitySpotCount(this.currentCityContext.id);
@@ -941,6 +959,7 @@ class MapManager {
   clearItineraryDomMarkers() {
     this.itineraryDomMarkers.forEach(marker => marker.remove());
     this.itineraryDomMarkers.clear();
+    if (this.currentCityContext) this.applyCitySpotDensity();
   }
   revealItineraryMarkers(count) {
     [...this.itineraryDomMarkers.values()].slice(0, count).forEach(marker => marker.getElement().classList.add("is-visible"));
@@ -979,6 +998,7 @@ class MapManager {
       const element = document.createElement("button");
       element.type = "button";
       element.className = "itinerary-route-marker";
+      element.dataset.spotNameKey = this.normalizeCityIdentity(stop.name);
       element.style.setProperty("--itinerary-marker-color", color);
       element.setAttribute("aria-label", `Day ${dayIndex + 1}，第 ${index + 1} 站：${stop.name}。點擊查看行程卡片`);
       element.title = `${index + 1}. ${stop.name}`;
@@ -1015,6 +1035,7 @@ class MapManager {
       const marker = new window.maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat(stop.coordinates).addTo(this.map);
       this.itineraryDomMarkers.set(`${dayIndex}:${stop.spotIndex}`, marker);
     });
+    this.applyCitySpotDensity();
   }
   animateItineraryLine(coordinates, dayIndex, requestToken, stopFeatures) {
     const line = this.geojson.itinerary.features.find(feature => feature.properties?.kind === "route");
@@ -1088,6 +1109,7 @@ class MapManager {
       element.dataset.cityMarkerType = markerType;
       if (category) element.dataset.spotCategory = category;
       if (metadata.spotIndex !== undefined) element.dataset.spotIndex = String(metadata.spotIndex);
+      if (metadata.spotName) element.dataset.spotNameKey = this.normalizeCityIdentity(metadata.spotName);
       if (metadata.featuredRank !== null && metadata.featuredRank !== undefined) element.dataset.featuredRank = String(metadata.featuredRank);
       if (metadata.featured) element.dataset.featured = "true";
       element.innerHTML = content;
@@ -1114,7 +1136,7 @@ class MapManager {
     }, "center");
     this.geojson.spots.features.filter(feature => feature.properties.kind === "spot").forEach(feature => {
       const properties = feature.properties;
-      addMarker(String(feature.id), feature.geometry.coordinates, "map-spot-marker", `<span class="spot-pin-number"><b>${Number(properties.index) + 1}</b></span><span class="map-context-landmark-label">${this.escapePopupText(properties.name)}</span>`, properties.name, () => this.openSpotPopup(feature), "spot", properties.category || "景點", { spotIndex: properties.index, featured: properties.isFeatured, featuredRank: properties.featuredRank });
+      addMarker(String(feature.id), feature.geometry.coordinates, "map-spot-marker", `<span class="spot-pin-number"><b>${Number(properties.index) + 1}</b></span><span class="map-context-landmark-label">${this.escapePopupText(properties.name)}</span>`, properties.name, () => this.openSpotPopup(feature), "spot", properties.category || "景點", { spotIndex: properties.index, spotName: properties.name, featured: properties.isFeatured, featuredRank: properties.featuredRank });
     });
     this.geojson.airports.features.forEach(feature => {
       const properties = feature.properties;
@@ -1308,10 +1330,12 @@ class MapManager {
     const filteredSpots = this.activeCitySpotCategory === "all"
       ? spots
       : spots.filter(feature => String(feature.properties.category || "景點") === this.activeCitySpotCategory);
+    const visibleRouteSpotNames = new Set(this.getVisibleItineraryCoverage().map(item => item.nameKey).filter(Boolean));
     const visibleCount = [...this.cityContextDomMarkers.values()].filter(marker => {
       const element = marker.getElement();
-      return element.dataset.cityMarkerType === "spot" && !element.hidden
-        && (this.activeCitySpotCategory === "all" || element.dataset.spotCategory === this.activeCitySpotCategory);
+      return element.dataset.cityMarkerType === "spot"
+        && (this.activeCitySpotCategory === "all" || element.dataset.spotCategory === this.activeCitySpotCategory)
+        && (!element.hidden || visibleRouteSpotNames.has(element.dataset.spotNameKey));
     }).length;
     const label = document.querySelector("#map-context-info .map-context-spot-count");
     if (!label) return;
