@@ -2,7 +2,7 @@
 
 ## 發布版本規則
 
-- 網站發布使用全站版本號 `vN`；目前版本為 `v156`，下一次發布遞增為 `v157`。
+- 網站發布使用全站版本號 `vN`；目前版本為 `v157`，下一次發布遞增為 `v158`。
 - `index.html`、`sw.js`、本地 CSS、JavaScript、城市資料、景點 JSON、manifest 與圖示的快取查詢參數維持一致。
 - Service Worker 快取名稱使用 `journey-atlas-shell-vN`，並與預快取清單、資源參數和發布提交中的版本一致。
 - 外部 CDN／API 使用供應商版本或 API URL；`index.html` 與 `sw.js` 自身不加查詢參數，以免影響導覽快取與 Service Worker 更新檢查。
@@ -10,6 +10,13 @@
 
 
 ## 更新摘要
+
+### v157 移除 Firebase AI Logic 網站整合
+
+- 移除 Firebase AI Logic／Gemini 用戶端初始化、App Check 網站金鑰載入及 AI 回應服務；行程頁維持手動安排功能。
+- Firebase Authentication、Firestore、Analytics 初始化保留；本次只修改網站程式，沒有停用或部署 Firebase Console 服務。
+- 更新品質檢查，確認 AI SDK／生成流程已從網站載入清單移除，Auth 與 Firestore 仍正常初始化。
+- 網站 HTML 與 Service Worker 版本升至 v157。
 
 ### v156 移除 AI 行程入口，保留 Firebase AI Logic
 

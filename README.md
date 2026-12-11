@@ -40,7 +40,7 @@ flowchart LR
 | `src/js/app.js`、`src/js/modules/` | 應用啟動、頁面切換、地圖互動及各功能畫面。 |
 | `src/js/map/` | MapLibre 地圖、投影、圖層與標記。 |
 | `src/js/services/`、`src/data/` | 外部資料服務、快取、備援與內建城市資料。 |
-| `src/js/firebase.js`、`src/js/firebase-ai-config.js` | Firebase 登入、資料同步、AI Logic 與公開 App Check 設定。 |
+| `src/js/firebase.js` | Firebase Authentication、Firestore 同步及 Analytics 初始化。 |
 | `scripts/`、`firestore.rules` | 管理者資料整理、匯入驗證及 Firestore 規則。 |
 | `sw.js`、`manifest.json`、`src/js/pwa.js` | PWA 安裝與 Service Worker 快取。 |
 
@@ -56,7 +56,7 @@ flowchart LR
 
 - Google 登入使用 Firebase Authentication。個人資料儲存在 `users/{uid}/appData/{dataId}`，Firestore 規則依 UID 限制存取；公開城市目錄由瀏覽器讀取，不允許一般前端寫入。
 - 城市資料匯入使用 Firebase Admin SDK，只能由管理者在本機執行；服務帳戶憑證、reCAPTCHA secret 與 debug token 不得放入前端或版本控制。
-- GitHub Pages 負責網站發布；Firebase Authentication、Firestore 規則與 App Check 另依維運文件設定。Firebase AI Logic 仍維持啟用，但目前網站不提供 AI 生成入口。雲端實際狀態須在 Firebase Console 核實。
+- GitHub Pages 負責網站發布；Firebase Authentication、Firestore 規則與 App Check 另依維運文件設定。網站已移除 Firebase AI Logic 用戶端整合，不載入模型 SDK 或送出生成請求；Firebase Console 服務狀態不受此次網站變更影響。雲端實際狀態須在 Firebase Console 核實。
 - 專案前端不使用打包器；Node.js 套件僅供本機資料維護與 Firebase 管理腳本使用。
 
 ## 相關文件
