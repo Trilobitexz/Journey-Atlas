@@ -15,6 +15,7 @@
 - [ ] 關閉並重開城市／行程／比較／世界之最抽屜，焦點、遮罩與頁面捲動正常。
 - [ ] 收藏、比較、預算及行程能新增、重新整理後保留；四城比較上限與錯誤提示正確。
 - [ ] 手動行程可選景點加入指定日、變更交通方式、調整順序，重新整理後仍保留；複製與列印內容一致。
+- [ ] 行程頁只有手動安排；不載入 Firebase AI Logic SDK、AI 設定或行程生成服務。
 - [ ] 景點來源連結可開啟原始資料；沒有來源的手動項目會明確提示使用者自行核實。
 - [ ] 選擇出發日期後可查詢目的地國定假日；改日期、重新開啟、手動調整與列印時日期保持一致。
 
@@ -46,8 +47,9 @@
 - [ ] 啟用系統減少動態效果，確認動畫和地圖移動效果遵循偏好。
 ## Firebase 與安全性
 
-- [ ] Firebase Console 的 Authentication Google provider、授權網域、App Check Web App 與 site key 與正式網站相符。
+- [ ] Firebase Console 的 Google provider、授權網域與正式網站相符；Firebase AI Logic 的 Console 服務開關與網站程式部署分開管理，本次網站變更不會修改它。
 - [ ] Firestore Rules 已部署：訪客只讀公開城市目錄；使用者只能讀寫自己的 `users/{uid}/appData/{dataId}`。
+- [ ] 若對 Authentication／Firestore 啟用 App Check enforcement，先確認網站為該 Firebase Web App 初始化相應 provider；目前 v157 不載入 AI 專用 App Check 設定。
 - [ ] 用兩個不同帳戶確認個人收藏／行程不會互相讀取；超出大小限制的資料仍保留在本機並顯示同步錯誤。
 - [ ] 確認前端與 Git 未包含 Service Account JSON、reCAPTCHA secret 或 App Check debug token。
 
