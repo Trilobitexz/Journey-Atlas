@@ -7,7 +7,7 @@
 - 登入：Firebase Authentication，只使用 Google Popup。使用者資料以 Firebase UID 作為隔離邊界。
 - 使用者資料：`users/{uid}/appData/{dataId}`。Firestore 規則限制使用者只能讀寫自己的文件；預算 ID 僅允許現行城市清單的 200 個固定 ID，預算文件上限 20 KB，其他應用資料上限 700 KB。
 - 城市目錄：`cities/{cityId}` 與子集合 `spots` 公開讀取、客戶端禁止寫入；由可信任的 Admin SDK 匯入。
-- AI 行程：Firebase AI Logic；App Check 使用 reCAPTCHA Enterprise 網站金鑰。網站金鑰屬公開設定，secret key 與 debug token 不可提交。
+- Firebase AI Logic：網站目前沒有 AI 行程生成入口；Firebase AI Logic 與 App Check 設定及 Console 啟用狀態保留，沒有停用服務。
 - 網站發布：GitHub Pages。Firebase CLI 部署命令只部署 Authentication/Firestore 設定，不會發布 Hosting 網站。
 
 ## Firebase Console 首次設定／核對
@@ -17,7 +17,7 @@
 1. **Authentication → Sign-in method**：啟用 Google，設定支援電子郵件。若只提供 Google 登入，保持 Email/Password 關閉。
 2. **Authentication → Settings → Authorized domains**：加入 `trilobitexz.github.io`（不含協定、路徑或結尾斜線）；本機測試加入 `localhost`。
 3. **Firestore Database**：確認資料庫已建立、記下資料庫位置與版本；本專案預期使用 Standard。若尚未建立，先在 Console 建立，再部署下方規則。
-4. **App Check → Apps**：選取網站 Web App，註冊 reCAPTCHA Enterprise provider，填入網站金鑰並核對允許網域含 `trilobitexz.github.io`。先監控有效流量及 token，再依 Firebase Console 的 App Check → APIs 頁面逐項啟用 enforcement；確認登入後的 AI 功能正常再強制執行。
+4. **App Check → Apps**：選取網站 Web App，註冊 reCAPTCHA Enterprise provider，填入網站金鑰並核對允許網域含 `trilobitexz.github.io`。先監控有效流量及 token；確認 Google 登入、Firestore 同步及其他仍在使用的 Firebase API 正常後，再依 Firebase Console 的 App Check → APIs 頁面逐項啟用 enforcement。
 5. **Billing**：Cloud Billing 頁顯示「沒有可顯示的項目」代表目前登入帳戶沒有可列出的帳單帳戶，不能據此確認專案是否已連結帳單或是否有權限。請在專案 Billing Overview 查看狀態；未連結時，使用量超過免費額度的付費 API 可能拒絕請求。Cloud Spend cap 不適用於 reCAPTCHA Enterprise，需在 Cloud Billing 的預算／警示中管理可計費服務；預算警示不是硬性消費上限。
 
 ## 在本機部署 Firebase 設定
@@ -52,7 +52,7 @@ npm run seed:city-catalog
 
 1. 本機檢視變更與瀏覽器功能，再提交到 Git。
 2. 推送至 GitHub 預設分支，使用現有 GitHub Pages workflow 發布網站。
-3. 網站發布後以 `https://trilobitexz.github.io/Journey-Atlas/` 驗證 Google Popup、個人資料同步、城市景點讀取及 AI 行程。若 GitHub repository 名稱變更，請同步更新此網址路徑。
+3. 網站發布後以 `https://trilobitexz.github.io/Journey-Atlas/` 驗證 Google Popup、個人資料同步、城市景點讀取及手動行程。若 GitHub repository 名稱變更，請同步更新此網址路徑。
 4. 若 Firebase 規則或登入設定有問題，修正來源檔後重新執行 `npm run deploy:firebase-config`；網站程式則透過 GitHub Pages 回復／重新發布。
 
 ## 發布前核對表
