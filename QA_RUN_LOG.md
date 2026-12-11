@@ -448,3 +448,11 @@
 - 2026-12-05 v154：Playwright／Chrome 檢查世界、大洲與城市視圖各有一個 H1、具名 main 地標、鍵盤導航將焦點移至新主視圖且標題不跳級；320／375／430 CSS px 無水平溢位，prefers-reduced-motion 可偵測，瀏覽器無頁面例外。專案品質全檢、37 個 JavaScript 語法檢查與 git diff --check 通過。NVDA／VoiceOver、對比度及 200% 縮放待人工驗收。雲端驗證：project-quality [#47527334498](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47527334498)、Pages [#47527334236](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47527334236) 與 deployed-site-smoke [#47527334374](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/47527334374) 均成功。
 - 2026-12-05：`project-quality` 與 `deployed-site-smoke` 工作流程改用 `actions/checkout@v7`、`actions/setup-node@v7`；Node.js 仍使用 24。PR 必要品質檢查將驗證更新後的 Action 相容性。
 - 2026-12-07 v155：行程站點與同名重疊景點 pin 去重，清除路線後恢復；世界城市點／名稱及城市景點名稱提早顯示，並縮短標籤控制擁擠。`node --check src/js/map/mapManager.js`、`index.html`／`sw.js` 資源版號及 `git diff --check` 通過；待部署後人工檢查地圖視覺與不同螢幕尺寸。
+
+## 2026-12-11 v157 品質與無障礙檢查
+
+- 版本：v157；main commit `944301ded35ebbf6960a6fda732fe1afcefdd39c`。Firebase AI Logic 網站用戶端已移除，Google Authentication、Firestore 與 Analytics 保留。
+- GitHub Actions 通過：`project-quality` [#48794405774](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/48794405774)、GitHub Pages 部署 [#48794403379](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/48794403379)、正式站 HTTP smoke [#48794405445](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/48794405445)。部署 smoke 確認首頁及本機資源可用、頁面／Service Worker 版本一致；不涵蓋登入或互動式瀏覽器驗收。
+- 目前可讀取的本機副本是 v155。以 Node.js 24 執行 `node scripts/check-project-quality.mjs` 通過：37 個 JS／MJS 語法、AI 移除及 Firebase 保留檢查、城市與景點資料、圖片署名、Firestore 城市白名單等項目皆通過。此結果不代表 v157 本機檔案測試。
+- v157 的 `src/css/style.css` 靜態檢視確認全域 `:focus-visible` 外框、多個地圖／表單／行程控制項焦點樣式，以及多處 `prefers-reduced-motion: reduce` 規則；樣式含 380、430、480、600、620、760 px 等響應式斷點。
+- 本輪沒有 v157 專案工作目錄或可用的互動式瀏覽器測試 helper，因此未將 320 CSS px 溢位、實際鍵盤順序、200% 瀏覽器縮放、文字對比率或 NVDA／VoiceOver 讀屏列為通過。上述項目仍須在 v157 正式站或最新工作目錄人工驗收；本機可用的讀屏工具也未確認。
