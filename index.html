@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light">
 
   <meta name="description" content="從互動地圖開始，慢慢探索世界城市、旅行風格、航班預算與精選景點。">
-  <link rel="manifest" href="manifest.json?v=157">
-  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.svg?v=157">
+  <link rel="manifest" href="manifest.json?v=158">
+  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.svg?v=158">
   <title>旅途指南 Journey Atlas｜目的地探索與旅行規劃</title>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -16,25 +16,25 @@
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <!-- MapLibre GL JS：單一 WebGL 畫布支援平面與 globe 投影。 -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-    <link rel="stylesheet" href="src/css/style.css?v=157">
+    <link rel="stylesheet" href="src/css/style.css?v=158">
 
 </head>
 <body>
+  <a class="skip-link" href="#view-world">跳至主要內容</a>
   <aside class="app-sidebar" aria-label="主要功能導覽">
-    <a class="sidebar-brand" href="#view-world" onclick="window.appNavigate('world'); return false;"><span>✈</span><strong>旅途指南</strong><small>JOURNEY ATLAS</small></a>
+    <a class="sidebar-brand" href="#view-world" aria-label="旅途指南 Journey Atlas" onclick="window.appNavigate('world'); return false;"><span aria-hidden="true">✈</span><strong>旅途指南</strong><small>JOURNEY ATLAS</small></a>
     <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="sidebar-navigation" aria-label="展開功能選單"><span aria-hidden="true">☰</span><small>選單</small></button>
     <nav class="sidebar-nav" id="sidebar-navigation" aria-label="功能選單">
-      <button type="button" class="sidebar-nav-item active" data-sidebar-action="explore" aria-label="探索" aria-current="page"><span>🌍</span><small>探索</small></button>
-      <button type="button" class="sidebar-nav-item" data-sidebar-action="cities" aria-label="城市目錄" aria-controls="city-rankings-drawer" aria-expanded="false"><span>🏙️</span><small>城市目錄</small></button>
-      <button type="button" class="sidebar-nav-item" data-sidebar-action="planner" aria-label="行程規劃" aria-controls="planner-drawer" aria-expanded="false"><span>🧭</span><small>行程規劃</small></button>
-      <button type="button" class="sidebar-nav-item" data-sidebar-action="compare" aria-label="城市比較" aria-controls="comparison-drawer" aria-expanded="false"><span>⚖️</span><small>城市比較</small></button>
-      <button type="button" class="sidebar-nav-item" data-sidebar-action="highlights" aria-label="世界之最" aria-controls="world-highlights-drawer" aria-expanded="false"><span>🏛️</span><small>世界之最</small></button>
+      <button type="button" class="sidebar-nav-item active" data-sidebar-action="explore" aria-label="探索" aria-current="page"><span aria-hidden="true">🌍</span><small>探索</small></button>
+      <button type="button" class="sidebar-nav-item" data-sidebar-action="cities" aria-label="城市目錄" aria-controls="city-rankings-drawer" aria-expanded="false"><span aria-hidden="true">🏙️</span><small>城市目錄</small></button>
+      <button type="button" class="sidebar-nav-item" data-sidebar-action="planner" aria-label="行程規劃" aria-controls="planner-drawer" aria-expanded="false"><span aria-hidden="true">🧭</span><small>行程規劃</small></button>
+      <button type="button" class="sidebar-nav-item" data-sidebar-action="compare" aria-label="城市比較" aria-controls="comparison-drawer" aria-expanded="false"><span aria-hidden="true">⚖️</span><small>城市比較</small></button>
+      <button type="button" class="sidebar-nav-item" data-sidebar-action="highlights" aria-label="世界之最" aria-controls="world-highlights-drawer" aria-expanded="false"><span aria-hidden="true">🏛️</span><small>世界之最</small></button>
     </nav>
     <p class="sidebar-hint" id="sidebar-hint" role="status" aria-live="polite">選擇一項功能開始</p>
   </aside>
   <div class="app-container">
     <!-- 頂部導航列 -->
-    <a class="skip-link" href="#view-world">跳至主要內容</a>
     <header class="app-header">
       <div class="header-inner">
 
@@ -333,42 +333,42 @@
       });
       window.mapLibreReady.catch(error => console.error(error));
     </script>
-    <script src="src/js/map/geoContinents.js?v=157" defer></script>
-    <script src="src/js/map/mapManager.js?v=157" defer></script>
+    <script src="src/js/map/geoContinents.js?v=158" defer></script>
+    <script src="src/js/map/mapManager.js?v=158" defer></script>
 
     <!-- 載入資料庫與各洲資料模組 -->
-    <script src="src/data/travelData.js?v=157" defer></script>
-    <script src="src/data/countries/asia.js?v=157" defer></script>
-    <script src="src/data/countries/europe.js?v=157" defer></script>
-    <script src="src/data/countries/others.js?v=157" defer></script>
-    <script src="src/data/globalCities.js?v=157" defer></script>
-    <script src="src/data/cityCatalogExpansion.js?v=157" defer></script>
-    <script src="src/data/cityGeonames.js?v=157" defer></script>
-    <script src="src/data/cityCoordinates.js?v=157" defer></script>
-    <script src="src/data/cityEnrichment.js?v=157" defer></script>
+    <script src="src/data/travelData.js?v=158" defer></script>
+    <script src="src/data/countries/asia.js?v=158" defer></script>
+    <script src="src/data/countries/europe.js?v=158" defer></script>
+    <script src="src/data/countries/others.js?v=158" defer></script>
+    <script src="src/data/globalCities.js?v=158" defer></script>
+    <script src="src/data/cityCatalogExpansion.js?v=158" defer></script>
+    <script src="src/data/cityGeonames.js?v=158" defer></script>
+    <script src="src/data/cityCoordinates.js?v=158" defer></script>
+    <script src="src/data/cityEnrichment.js?v=158" defer></script>
     <!-- 載入資料層與即時 API 服務 (階段二) -->
-    <script src="src/js/services/currencyService.js?v=157" defer></script>
-    <script src="src/js/services/spotTextService.js?v=157" defer></script>
-    <script src="src/js/services/nationalInfoService.js?v=157" defer></script>
-    <script src="src/js/services/climateService.js?v=157" defer></script>
-    <script src="src/js/services/roadRouteService.js?v=157" defer></script>
-    <script src="src/js/services/weatherService.js?v=157" defer></script>
-    <script src="src/js/services/flightService.js?v=157" defer></script>
-    <script src="src/js/services/spotService.js?v=157" defer></script>
-    <script src="src/js/services/cityCatalogService.js?v=157" defer></script>
+    <script src="src/js/services/currencyService.js?v=158" defer></script>
+    <script src="src/js/services/spotTextService.js?v=158" defer></script>
+    <script src="src/js/services/nationalInfoService.js?v=158" defer></script>
+    <script src="src/js/services/climateService.js?v=158" defer></script>
+    <script src="src/js/services/roadRouteService.js?v=158" defer></script>
+    <script src="src/js/services/weatherService.js?v=158" defer></script>
+    <script src="src/js/services/flightService.js?v=158" defer></script>
+    <script src="src/js/services/spotService.js?v=158" defer></script>
+    <script src="src/js/services/cityCatalogService.js?v=158" defer></script>
     <!-- 載入狀態管理 Store (階段三) -->
-    <script src="src/js/store/appStore.js?v=157" defer></script>
+    <script src="src/js/store/appStore.js?v=158" defer></script>
 
 
     <!-- 載入視圖模組 -->
-    <script src="src/js/modules/continentView.js?v=157" defer></script>
-    <script src="src/js/modules/countryView.js?v=157" defer></script>
-    <script src="src/js/modules/globalCitiesView.js?v=157" defer></script>
-    <script src="src/js/modules/plannerView.js?v=157" defer></script>
-    <script src="src/js/modules/worldHighlightsView.js?v=157" defer></script>
-    <script src="src/js/firebase.js?v=157" defer></script>
-    <script src="src/js/app.js?v=157" defer></script>
-    <script src="src/js/pwa.js?v=157" defer></script>
+    <script src="src/js/modules/continentView.js?v=158" defer></script>
+    <script src="src/js/modules/countryView.js?v=158" defer></script>
+    <script src="src/js/modules/globalCitiesView.js?v=158" defer></script>
+    <script src="src/js/modules/plannerView.js?v=158" defer></script>
+    <script src="src/js/modules/worldHighlightsView.js?v=158" defer></script>
+    <script src="src/js/firebase.js?v=158" defer></script>
+    <script src="src/js/app.js?v=158" defer></script>
+    <script src="src/js/pwa.js?v=158" defer></script>
   </div>
 </body>
 </html>
