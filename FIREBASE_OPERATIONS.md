@@ -7,7 +7,7 @@
 - 登入：Firebase Authentication，只使用 Google Popup。使用者資料以 Firebase UID 作為隔離邊界。
 - 使用者資料：`users/{uid}/appData/{dataId}`。Firestore 規則限制使用者只能讀寫自己的文件；預算 ID 僅允許現行城市清單的 200 個固定 ID，預算文件上限 20 KB，其他應用資料上限 700 KB。
 - 城市目錄：`cities/{cityId}` 與子集合 `spots` 公開讀取、客戶端禁止寫入；由可信任的 Admin SDK 匯入。
-- Firebase AI Logic：網站目前沒有 AI 行程生成入口；Firebase AI Logic 與 App Check 設定及 Console 啟用狀態保留，沒有停用服務。
+- Firebase AI Logic：已移除網站用戶端整合與 App Check 網站金鑰載入；本次沒有停用或修改 Firebase Console 的 AI Logic 服務。
 - 網站發布：GitHub Pages。Firebase CLI 部署命令只部署 Authentication/Firestore 設定，不會發布 Hosting 網站。
 
 ## Firebase Console 首次設定／核對
@@ -17,7 +17,7 @@
 1. **Authentication → Sign-in method**：啟用 Google，設定支援電子郵件。若只提供 Google 登入，保持 Email/Password 關閉。
 2. **Authentication → Settings → Authorized domains**：加入 `trilobitexz.github.io`（不含協定、路徑或結尾斜線）；本機測試加入 `localhost`。
 3. **Firestore Database**：確認資料庫已建立、記下資料庫位置與版本；本專案預期使用 Standard。若尚未建立，先在 Console 建立，再部署下方規則。
-4. **App Check → Apps**：選取網站 Web App，註冊 reCAPTCHA Enterprise provider，填入網站金鑰並核對允許網域含 `trilobitexz.github.io`。先監控有效流量及 token；確認 Google 登入、Firestore 同步及其他仍在使用的 Firebase API 正常後，再依 Firebase Console 的 App Check → APIs 頁面逐項啟用 enforcement。
+4. **App Check → Apps**：本網站已移除 AI Logic 用戶端整合與 reCAPTCHA Enterprise 網站金鑰載入。若未來要對 Authentication 或 Firestore 使用 App Check，須另行將 App Check 初始化加入一般 Firebase Web App 並先監控有效流量；目前勿因 AI Logic 的舊設定改動既有 Console enforcement。
 5. **Billing**：Cloud Billing 頁顯示「沒有可顯示的項目」代表目前登入帳戶沒有可列出的帳單帳戶，不能據此確認專案是否已連結帳單或是否有權限。請在專案 Billing Overview 查看狀態；未連結時，使用量超過免費額度的付費 API 可能拒絕請求。Cloud Spend cap 不適用於 reCAPTCHA Enterprise，需在 Cloud Billing 的預算／警示中管理可計費服務；預算警示不是硬性消費上限。
 
 ## 在本機部署 Firebase 設定
@@ -61,6 +61,6 @@ npm run seed:city-catalog
 - [ ] Google provider 已啟用，GitHub Pages 網域已授權。
 - [ ] Firestore 資料庫存在，規則已部署且預期使用者路徑為 `users/{uid}/appData/{dataId}`。
 - [ ] 城市目錄 seed 已成功完成，公開目錄可讀取。
-- [ ] App Check 網站已註冊、網域允許清單正確，enforcement 是在確認有效流量後逐步啟用。
+- [ ] 若 Firebase App Check 對目前使用的 Authentication／Firestore API 啟用 enforcement，先確認網站已初始化對應 provider 並驗證有效流量。
 - [ ] Cloud Billing 狀態及費用警示由有權限的帳單管理者確認。
 - [ ] GitHub Pages 已發布最新 commit，瀏覽器實際操作成功。

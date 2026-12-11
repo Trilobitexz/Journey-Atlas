@@ -85,7 +85,7 @@ console.log(`HTML quality: ${ids.length} IDs, ${images.length} images, ${interac
 
 const checks = [
   ["AI planning smoke", "scripts/smoke-ai-planning.mjs"],
-  ["AI response recovery smoke", "scripts/smoke-ai-response-recovery.mjs"],
+  ["Firebase AI removal smoke", "scripts/smoke-firebase-ai-removal.mjs"],
   ["City spot data audit", "scripts/audit-city-spots.mjs"],
   ["Image attribution audit", "scripts/enrich-image-attributions.mjs", "--check"],
   ["Firestore budget allowlist", "scripts/sync-firestore-budget-rules.mjs", "--check"]
