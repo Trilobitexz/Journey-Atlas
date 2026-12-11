@@ -15,5 +15,5 @@ assert.doesNotMatch(indexSource, /firebase-ai-config|aiItineraryResponse|Firebas
 assert.doesNotMatch(serviceWorkerSource, /firebase-ai-config|aiItineraryResponse/, "The service worker must not cache Firebase AI Logic client assets.");
 assert.match(firebaseSource, /window\.FirebaseAuthReady = firebaseAuthReadiness\.promise/, "Firebase Auth readiness must remain available.");
 assert.match(firebaseSource, /window\.firebaseFirestore = db/, "Firestore initialization must remain available.");
-assert.match(indexSource, /src\/js\/firebase\.js\?v=157/, "The site must continue to load Firebase Auth and Firestore.");
+assert.match(indexSource, /src\/js\/firebase\.js\?v=\d+/, "The site must continue to load Firebase Auth and Firestore.");
 console.log("Firebase AI removal smoke check passed: app integration removed; Firebase Auth and Firestore preserved.");
