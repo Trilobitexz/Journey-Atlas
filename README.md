@@ -10,7 +10,7 @@ Journey Atlas 是以 GitHub Pages 發布的旅遊探索與行程規劃網站，�
 
 - **地圖探索**：以 2D 地圖或 3D 地球瀏覽城市，支援搜尋、洲別篩選與城市目錄。
 - **目的地資訊**：整合城市資料、景點來源、圖片、氣候參考及可用的即時服務；航班與費用資訊供規劃參考。
-- **行程規劃**：建立手動或 AI 行程、比較最多四座城市、記錄個人預算並列印行程。
+- **行程規劃**：手動安排景點與交通路線、比較最多四座城市、記錄個人預算並列印行程。
 - **世界之最**：瀏覽附有來源的主題景點清單，並可收藏或定位地圖。
 - **帳戶與同步**：Google 登入後，可將收藏、比較、預算與行程同步至個人 Firestore 資料。
 - **PWA**：可安裝網站並快取已下載的網站殼層；地圖底圖和即時外部資料仍需網路。
@@ -29,7 +29,6 @@ flowchart LR
   Services --> External[OSM／Wikipedia／天氣／匯率]
   UI <--> Auth[Firebase Authentication]
   UI <--> DB[Cloud Firestore]
-  UI --> AI[Firebase AI Logic]
   Admin[管理者本機匯入腳本] --> DB
 ```
 
@@ -47,7 +46,6 @@ flowchart LR
 
 ## 資料原則與限制
 
-- AI 行程只使用具備來源網址、有效座標、分類及完整介紹的景點；資料不足時會提示，不會補造景點。
 - 不推測景點評分、營業時間、票價或交通時間。來源未提供時會保留未提供狀態或提示核實。
 - 歷史氣候資料不等同天氣預報；空氣品質可能是模型估值，畫面會標示資料性質。
 - 航班、物價及部分城市資訊屬規劃參考，並非即時報價或官方簽證結果。外部服務可能限流或無法使用，網站會保留可用資料並提供備援。
@@ -58,7 +56,7 @@ flowchart LR
 
 - Google 登入使用 Firebase Authentication。個人資料儲存在 `users/{uid}/appData/{dataId}`，Firestore 規則依 UID 限制存取；公開城市目錄由瀏覽器讀取，不允許一般前端寫入。
 - 城市資料匯入使用 Firebase Admin SDK，只能由管理者在本機執行；服務帳戶憑證、reCAPTCHA secret 與 debug token 不得放入前端或版本控制。
-- GitHub Pages 負責網站發布；Firebase Authentication、Firestore 規則與 App Check 另依維運文件設定。雲端實際狀態須在 Firebase Console 核實。
+- GitHub Pages 負責網站發布；Firebase Authentication、Firestore 規則與 App Check 另依維運文件設定。Firebase AI Logic 仍維持啟用，但目前網站不提供 AI 生成入口。雲端實際狀態須在 Firebase Console 核實。
 - 專案前端不使用打包器；Node.js 套件僅供本機資料維護與 Firebase 管理腳本使用。
 
 ## 相關文件

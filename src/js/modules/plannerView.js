@@ -38,25 +38,6 @@ function formatPlannerDate(value) {
   return normalized ? normalized.replaceAll("-", "/") : "";
 }
 
-function createItineraryError(code, message) {
-  const error = new Error(message);
-  error.code = code;
-  return error;
-}
-
-const AI_ITINERARY_SAFE_ERROR_MESSAGES = Object.freeze({
-  "ai/no-spots": "這座城市目前沒有可供 AI 安排的景點資料。",
-  "ai/no-candidates": "尚未取得可安排的景點，請確認網路後再試。",
-  "ai/no-sourced-spots": "目前沒有同時附來源、有效座標與完整介紹的景點資料，因此未產生 AI 行程；請重新載入景點或改用人工安排。",
-  "ai/incomplete-spots": "AI 候選資料不完整，未送出規劃；請重新載入景點資料後再試。",
-  "ai/invalid-response": "AI 回傳格式不完整，請再試一次。",
-  "ai/invalid-days": "AI 回傳的行程天數不正確，請再試一次。",
-  "ai/invalid-day": "AI 回傳的景點安排格式不正確。",
-  "ai/invalid-spots": "AI 回傳了無效或重複的景點，請再試一次。",
-  "ai/invalid-count": "AI 每日景點數量超出規劃範圍，請再試一次。",
-  "ai/invalid-day-plan": "AI 沒有為每一天選到有效景點，請再試一次。"
-});
-
 function readStoredJson(key, fallback) {
   try {
     const rawValue = localStorage.getItem(key);
@@ -189,49 +170,6 @@ window.PlannerView = {
     const coordinates = Number.isFinite(Number(spot?.lat)) && Number.isFinite(Number(spot?.lng))
       ? `${Number(spot.lat).toFixed(4)},${Number(spot.lng).toFixed(4)}` : "";
     return `${identity}|${name}|${coordinates}`;
-  },
-  getAIPlanCacheKey: function (city, days, mode, preferences, spots, departureDate = "") {
-    const input = JSON.stringify({ city: city.id, days, mode, departureDate: normalizePlannerDate(departureDate), preferences: String(preferences || "").trim(), spots: spots.map(spot => ({
-      key: this.getPlanningSpotKey(spot), category: spot.category || "", summary: spot.description || spot.summary || spot.note || "",
-      openingHours: spot.openingHours || "", imageUrl: spot.imageUrl || spot.image || "", featured: spot.isFeatured === true,
-      sourceLabel: spot.sourceLabel || "", sourceUrl: spot.sourceUrl || "",
-      rating: spot.rating ?? null, ratingSource: spot.ratingSource || ""
-    })) });
-    let first = 2166136261;
-    let second = 0x9e3779b9;
-    for (let index = 0; index < input.length; index++) {
-      const code = input.charCodeAt(index);
-      first = Math.imul(first ^ code, 16777619);
-      second = Math.imul(second ^ code, 2246822519);
-    }
-    return `journey-atlas-ai-plan-v1-${city.id}-${(first >>> 0).toString(36)}${(second >>> 0).toString(36)}`;
-  },
-  readAIPlanCache: function (key, days, candidateCount) {
-    try {
-      const cached = JSON.parse(localStorage.getItem(key) || "null");
-      if (!cached || Date.now() - cached.savedAt > 7 * 24 * 60 * 60 * 1000 || !Array.isArray(cached.response?.days)
-        || cached.response.days.length !== days) return null;
-      const seen = new Set();
-      for (const day of cached.response.days) {
-        if (!Array.isArray(day?.spotIndexes) || day.spotIndexes.length > 3 || (!day.spotIndexes.length && candidateCount >= days)) return null;
-        for (const index of day.spotIndexes) {
-          if (!Number.isInteger(index) || index < 0 || index >= candidateCount || seen.has(index)) return null;
-          seen.add(index);
-        }
-      }
-      return cached.response;
-    } catch (error) { return null; }
-  },
-  writeAIPlanCache: function (key, response) {
-    try {
-      localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), response }));
-      const keys = [];
-      for (let index = 0; index < localStorage.length; index++) {
-        const itemKey = localStorage.key(index);
-        if (itemKey?.startsWith("journey-atlas-ai-plan-v1-")) keys.push(itemKey);
-      }
-      if (keys.length > 12) keys.slice(0, keys.length - 12).forEach(itemKey => localStorage.removeItem(itemKey));
-    } catch (error) { console.warn("AI 行程快取無法寫入；本次規劃仍可使用。", error); }
   },
   compareIds: readStoredArray("journey-atlas-compare"),
   favoriteIds: readStoredArray("journey-atlas-favorites"),
@@ -634,7 +572,7 @@ window.PlannerView = {
           <label>餐飲總額 <input type="number" min="0" max="10000000" step="500" data-budget="food" value="${budget.food || ""}" placeholder="輸入金額"></label>
           <label>景點／購物 <input type="number" min="0" max="10000000" step="500" data-budget="activity" value="${budget.activity || ""}" placeholder="輸入金額"></label>
         </div><div id="budget-chart" class="budget-chart"></div><p id="budget-total" class="tool-total"></p><small class="planner-disclaimer" title="所有金額都是你輸入的規劃值，不是城市即時報價；每日平均會依所選行程天數計算。">預算說明 ⓘ</small></section></details>
-        <section class="itinerary-tool"><h5>🗓️ 行程規劃</h5><p class="itinerary-help">可自行安排景點，或使用 AI 依出發日期與旅遊偏好規劃每日路線。</p><div class="ai-itinerary-controls"><label for="itinerary-ai-preferences">旅行偏好 <span>選填</span></label><input id="itinerary-ai-preferences" type="text" maxlength="160" placeholder="例如：在地美食、博物館、親子、慢遊"><button type="button" class="tool-outline-btn ai-itinerary-button" id="btn-ai-itinerary">✨ AI 產生行程</button><p class="ai-itinerary-status" id="ai-itinerary-status" role="status" aria-live="polite"></p><small class="planner-disclaimer" title="行程日期會依出發日順延標示；國定假日資料僅供提醒，景點營業與交通資訊仍請以官方來源確認。">行程日期與資料說明 ⓘ</small></div><label class="itinerary-date-control">預計出發日期<input type="date" id="itinerary-departure-date" aria-describedby="itinerary-holiday-note"></label><p id="itinerary-holiday-note" class="itinerary-help" role="status" aria-live="polite">選擇日期後查看目的地國定假日。</p><div class="itinerary-days" role="group" aria-label="選擇旅行天數">${[3, 5, 7].map(days => `<button type="button" data-days="${days}" class="${days === 5 ? "active" : ""}">${days} 天</button>`).join("")}</div><details class="itinerary-options"><summary>調整景點、交通與分享方式</summary><div class="itinerary-options-content"><div class="itinerary-customizer"><label>景點 <select id="itinerary-spot-select" aria-label="選擇景點">${spots.map((spot, index) => `<option value="${index}">${escapePlannerText(spot.name)}${getPlannerSource(spot) ? "" : "\uFF08\u5C1A\u7121\u4F86\u6E90\uFF09"}</option>`).join("")}</select></label><label>加入第 <select id="itinerary-day-select" aria-label="選擇加入天數">${Array.from({ length: 7 }, (_, index) => `<option value="${index}">Day ${index + 1}</option>`).join("")}</select></label><button type="button" class="tool-outline-btn" id="btn-add-itinerary-spot">加入</button></div><label class="itinerary-mode-control">交通方式<select id="itinerary-travel-mode" aria-label="選擇交通方式"><option value="transit">大眾運輸</option><option value="walking">步行</option><option value="driving">開車</option></select><small id="itinerary-mode-recommendation"></small></label><div class="itinerary-actions"><button type="button" class="tool-outline-btn" id="btn-copy-itinerary">複製行程</button><button type="button" class="tool-outline-btn" id="btn-print-itinerary">列印行程</button></div></div></details><div id="itinerary-result" class="itinerary-result"></div></section>
+        <section class="itinerary-tool"><h5>🗓️ 行程規劃</h5><p class="itinerary-help">可自行安排景點，設定出發日期與交通方式，並複製或列印行程。</p><label class="itinerary-date-control">預計出發日期<input type="date" id="itinerary-departure-date" aria-describedby="itinerary-holiday-note"></label><p id="itinerary-holiday-note" class="itinerary-help" role="status" aria-live="polite">選擇日期後查看目的地國定假日。</p><div class="itinerary-days" role="group" aria-label="選擇旅行天數">${[3, 5, 7].map(days => `<button type="button" data-days="${days}" class="${days === 5 ? "active" : ""}">${days} 天</button>`).join("")}</div><details class="itinerary-options"><summary>調整景點、交通與分享方式</summary><div class="itinerary-options-content"><div class="itinerary-customizer"><label>景點 <select id="itinerary-spot-select" aria-label="選擇景點">${spots.map((spot, index) => `<option value="${index}">${escapePlannerText(spot.name)}${getPlannerSource(spot) ? "" : "\uFF08\u5C1A\u7121\u4F86\u6E90\uFF09"}</option>`).join("")}</select></label><label>加入第 <select id="itinerary-day-select" aria-label="選擇加入天數">${Array.from({ length: 7 }, (_, index) => `<option value="${index}">Day ${index + 1}</option>`).join("")}</select></label><button type="button" class="tool-outline-btn" id="btn-add-itinerary-spot">加入</button></div><label class="itinerary-mode-control">交通方式<select id="itinerary-travel-mode" aria-label="選擇交通方式"><option value="transit">大眾運輸</option><option value="walking">步行</option><option value="driving">開車</option></select><small id="itinerary-mode-recommendation"></small></label><div class="itinerary-actions"><button type="button" class="tool-outline-btn" id="btn-copy-itinerary">複製行程</button><button type="button" class="tool-outline-btn" id="btn-print-itinerary">列印行程</button></div></div></details><div id="itinerary-result" class="itinerary-result"></div></section>
       </div>
     `;
     host.querySelector("#btn-favorite-city").addEventListener("click", event => {
@@ -676,132 +614,6 @@ window.PlannerView = {
       departureDate.value = savedDepartureDate;
       departureDate.dispatchEvent(new Event("change"));
     }
-    let aiGenerationInFlight = false;
-    host.querySelector("#btn-ai-itinerary")?.addEventListener("click", async event => {
-      const button = event.currentTarget;
-      const status = host.querySelector("#ai-itinerary-status");
-      let cooldownActive = false;
-      if (aiGenerationInFlight) return;
-      aiGenerationInFlight = true;
-      button.disabled = true;
-      const dayButtons = Array.from(host.querySelectorAll("[data-days]"));
-      dayButtons.forEach(dayButton => { dayButton.disabled = true; });
-      const aiSettings = Array.from(host.querySelectorAll("#itinerary-ai-preferences, #itinerary-departure-date, #itinerary-travel-mode"));
-      aiSettings.forEach(setting => { setting.disabled = true; });
-      const departureDateValue = normalizePlannerDate(host.querySelector("#itinerary-departure-date")?.value);
-      status.dataset.state = "pending";
-      status.textContent = "正在連線 AI 規劃服務…";
-      try {
-        status.textContent = "正在連線 AI 規劃服務…";
-        await window.FirebaseAIReady;
-        if (!window.FirebaseAIPlanner?.available) throw window.FirebaseAIPlanner?.error || new Error("AI 服務尚未完成設定。");
-        status.textContent = "正在確認登入狀態…";
-        await window.FirebaseAuthReady;
-        if (!window.firebaseAuth?.currentUser) {
-          status.textContent = "請先使用 Google 帳戶登入。";
-          const panel = document.getElementById("auth-menu-panel");
-          const trigger = document.getElementById("auth-menu-trigger");
-          if (panel && trigger) { panel.hidden = false; trigger.setAttribute("aria-expanded", "true"); }
-          return;
-        }
-        status.textContent = "正在整理城市景點資料…";
-        // AI only needs the curated Firestore catalog. Avoid holding up generation
-        // while slower live map providers finish their optional enrichment.
-        let usedCatalog = false;
-        if (window.CityCatalogService?.fetchCity) {
-          const catalog = await window.CityCatalogService.fetchCity(city.id);
-          if (catalog?.spots?.length) {
-            const merge = window.CityCatalogService.mergeSpots?.bind(window.CityCatalogService);
-            const sourcedCatalogSpots = catalog.spots.filter(spot => getPlannerSource(spot));
-            city.spots = merge
-              ? merge(sourcedCatalogSpots, city.spots || [], city.spotCandidates || [])
-              : [...sourcedCatalogSpots, ...(city.spots || [])];
-            usedCatalog = sourcedCatalogSpots.length > 0;
-          }
-        }
-        const planningCandidates = await this.loadAIPlanningCandidates(city, this.itineraryDays, currentCount => {
-          status.textContent = `目前有 ${currentCount} 筆合格景點，正在補充可追溯資料以支援 ${this.itineraryDays} 天行程…`;
-        });
-        const planningSpots = planningCandidates.map(item => item.spot);
-        const allPlanningSpots = this.getPlanningSpots(city);
-        if (!planningSpots.length) throw createItineraryError("ai/no-sourced-spots", "\u76EE\u524D\u6C92\u6709\u9644\u53EF\u8FFD\u6EAF\u4F86\u6E90\u7684\u666F\u9EDE\u8CC7\u6599\u3002");
-        if (planningSpots.length < this.itineraryDays) {
-          throw createItineraryError("ai/insufficient-sourced-spots", `目前只有 ${planningSpots.length} 筆同時具備來源、有效座標及 40 字以上介紹的景點，至少需要 ${this.itineraryDays} 筆才能為每天安排景點。請載入更多資料或縮短行程天數；原行程已保留。`);
-        }
-        const spotSelect = host.querySelector("#itinerary-spot-select");
-        if (spotSelect) spotSelect.innerHTML = allPlanningSpots.map((spot, index) => `<option value="${index}">${escapePlannerText(spot.name)}${getPlannerSource(spot) ? "" : "\uFF08\u5C1A\u7121\u4F86\u6E90\uFF09"}</option>`).join("");
-        const preferences = host.querySelector("#itinerary-ai-preferences")?.value || "";
-        const travelMode = this.travelModes[modeSelect?.value || this.getRecommendedTravelMode(city)];
-        const planCacheKey = this.getAIPlanCacheKey(city, this.itineraryDays, travelMode, preferences, planningSpots, departureDateValue);
-        let response = this.readAIPlanCache(planCacheKey, this.itineraryDays, planningSpots.length);
-        const usedPlanCache = Boolean(response);
-        status.textContent = usedCatalog
-          ? (usedPlanCache ? "載入已驗證的行程快取…" : "AI 正在依照城市景點與偏好安排行程…")
-          : (usedPlanCache ? "載入已驗證的行程快取…" : "AI 正在依照目前已載入的景點與偏好安排行程…");
-        if (!response) {
-          response = await window.FirebaseAIPlanner.generateItinerary({
-            cityName: city.name,
-            days: this.itineraryDays,
-            travelMode,
-            preferences,
-            departureDate: departureDateValue,
-            spots: planningSpots
-          });
-          this.writeAIPlanCache(planCacheKey, response);
-        }
-        const currentIndexes = new Map(allPlanningSpots.map((spot, index) => [this.getPlanningSpotKey(spot), index]));
-        const selectedDays = response.days.map(day => day.spotIndexes
-          .map(candidateIndex => currentIndexes.get(planningCandidates[candidateIndex]?.key))
-          .filter(index => Number.isInteger(index)));
-        if (selectedDays.some(day => !day.length) && planningSpots.length >= this.itineraryDays) {
-          throw createItineraryError("ai/invalid-day-plan", "AI 沒有為每一天選到有效景點，請再試一次。");
-        }
-        this.saveItinerary(city, this.itineraryDays, selectedDays, response.days, departureDateValue);
-        this.renderItinerary(city, this.itineraryDays);
-        status.dataset.state = "success";
-        const selectedCount = selectedDays.reduce((sum, day) => sum + day.length, 0);
-        const unplannedCount = Math.max(0, planningSpots.length - selectedCount);
-        const cacheLabel = usedPlanCache ? "（使用已驗證快取）" : "";
-        status.textContent = `AI 已從 ${planningSpots.length} 筆候選挑選 ${selectedCount} 個景點，安排為 ${this.itineraryDays} 天行程${cacheLabel}；${unplannedCount ? `另有 ${unplannedCount} 筆候選未安排，可從手動新增清單挑選。` : "所有候選均已安排。"}`;
-      } catch (error) {
-        console.error("AI 行程規劃失敗。錯誤代碼：", String(error?.code || "unknown").slice(0, 80));
-        status.dataset.state = "error";
-        const errorText = String(error?.message || "");
-        const safeInternalErrorMessage = Object.prototype.hasOwnProperty.call(AI_ITINERARY_SAFE_ERROR_MESSAGES, error?.code)
-          ? AI_ITINERARY_SAFE_ERROR_MESSAGES[error.code]
-          : "AI 暫時無法規劃，請稍後再試；原行程已保留。";
-        const retryMatch = errorText.match(/after\s+(?:(\d+)m:)?(\d+)s/i);
-        const isAppCheckThrottle = /appCheck\/(?:initial-)?throttle|appCheck\/throttled/i.test(String(error?.code || "")) || /appCheck\/(?:initial-)?throttle|appCheck\/throttled/i.test(errorText);
-        if (isAppCheckThrottle) {
-          cooldownActive = true;
-          let secondsLeft = retryMatch ? (Number(retryMatch[1] || 0) * 60 + Number(retryMatch[2] || 0)) : 8;
-          const retryAt = Date.now() + secondsLeft * 1000;
-          button.disabled = secondsLeft > 0;
-          let cooldownTimer = null;
-          const showCooldown = () => {
-            secondsLeft = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
-            status.textContent = secondsLeft
-              ? `App Check 正在暫時限制驗證請求，請等待 ${secondsLeft} 秒後再試。若持續發生，請確認 Firebase App Check 已為此 Web App 註冊正確的 reCAPTCHA Enterprise 網站金鑰，並將 trilobitexz.github.io 加入允許網域。`
-              : "可以重新嘗試了。若仍遇到 App Check 錯誤，請確認 Firebase Console 中註冊的是相同 Web App 與網站金鑰，且允許網域包含 trilobitexz.github.io。";
-            if (!secondsLeft) { cooldownActive = false; button.disabled = false; if (cooldownTimer) window.clearInterval(cooldownTimer); }
-          };
-          showCooldown();
-          if (cooldownActive) cooldownTimer = window.setInterval(showCooldown, 1000);
-        }
-        else if (error?.code === "ai/missing-app-check-site-key") status.textContent = "尚缺 App Check reCAPTCHA Enterprise 網站金鑰，請依設定說明完成啟用。";
-        else if (error?.code === "ai/insufficient-sourced-spots") status.textContent = errorText;
-        else if (error?.code === "ai/auth-required") status.textContent = "請先使用 Google 帳戶登入。";
-        else if (/quota|resource.?exhausted|429/i.test(String(error?.code || "") + " " + errorText)) status.textContent = "AI 目前的使用額度或請求頻率已達上限，請稍後再試。";
-        else if (/network|fetch|offline|unavailable/i.test(String(error?.code || "") + " " + errorText)) status.textContent = "目前連線不穩，請確認網路後再試；已載入的城市景點會保留。";
-        else if (/AppCheck|app.?check|permission-denied/i.test(errorText + " " + String(error?.code || ""))) status.textContent = "Firebase AI 權限或 App Check 驗證失敗。請確認 Firebase AI Logic 已啟用，並檢查 Web App 網站金鑰與授權網域。";
-        else status.textContent = safeInternalErrorMessage;
-      } finally {
-        aiGenerationInFlight = false;
-        dayButtons.forEach(dayButton => { dayButton.disabled = false; });
-        aiSettings.forEach(setting => { setting.disabled = false; });
-        if (!cooldownActive) button.disabled = false;
-      }
-    });
     host.querySelector("#btn-add-itinerary-spot")?.addEventListener("click", () => {
       const spotIndex = Number(host.querySelector("#itinerary-spot-select").value);
       const dayIndex = Number(host.querySelector("#itinerary-day-select").value);
@@ -1216,7 +1028,7 @@ window.PlannerView = {
     const aiMeta = savedCity[`${days}Meta`];
     if (hasSavedSpots && !hasValidKeysByDay) {
       return Array.isArray(aiMeta) && aiMeta.length === days
-        ? "這份舊版 AI 行程沒有保存景點對應資料；為避免顯示錯誤景點，請重新產生行程。"
+        ? "這份舊版 AI 行程沒有保存景點對應資料；為避免顯示錯誤景點，請重新安排手動行程。"
         : "這份舊版手動行程沒有保存景點對應資料；為避免顯示錯誤景點，請重新安排行程。";
     }
     if (!hasValidKeysByDay) return "";
@@ -1224,7 +1036,7 @@ window.PlannerView = {
     const missingCount = keysByDay.flatMap(day => Array.isArray(day) ? day : [])
       .filter(key => key && !currentKeys.has(key)).length;
     return missingCount
-      ? `已保存的行程有 ${missingCount} 個景點目前不在資料清單中；請重新載入景點或產生新行程，避免使用過期資料。`
+      ? `已保存的行程有 ${missingCount} 個景點目前不在資料清單中；請重新載入景點後重新安排行程，避免使用過期資料。`
       : "";
   },
 
