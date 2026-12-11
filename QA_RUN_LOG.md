@@ -453,6 +453,6 @@
 
 - 版本：v157；main commit `944301ded35ebbf6960a6fda732fe1afcefdd39c`。Firebase AI Logic 網站用戶端已移除，Google Authentication、Firestore 與 Analytics 保留。
 - GitHub Actions 通過：`project-quality` [#48794405774](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/48794405774)、GitHub Pages 部署 [#48794403379](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/48794403379)、正式站 HTTP smoke [#48794405445](https://github.com/Trilobitexz/Journey-Atlas/actions/runs/48794405445)。部署 smoke 確認首頁及本機資源可用、頁面／Service Worker 版本一致；不涵蓋登入或互動式瀏覽器驗收。
-- 目前可讀取的本機副本是 v155。以 Node.js 24 執行 `node scripts/check-project-quality.mjs` 通過：37 個 JS／MJS 語法、AI 移除及 Firebase 保留檢查、城市與景點資料、圖片署名、Firestore 城市白名單等項目皆通過。此結果不代表 v157 本機檔案測試。
+- 目前可讀取的本機副本是 v155。以 Node.js 24 執行 `node scripts/check-project-quality.mjs` 通過：37 個 JS／MJS 語法、v155 的 AI 規劃／回應復原 smoke、城市與景點資料、圖片署名、Firestore 城市白名單等項目皆通過；這些 AI smoke 描述的是舊版行為，不代表 v157 仍提供 AI 功能。v157 移除 AI 網站整合並保留 Authentication／Firestore 的檢查，來自上述 v157 `project-quality` GitHub Actions。此結果不代表 v157 本機檔案測試。
 - v157 的 `src/css/style.css` 靜態檢視確認全域 `:focus-visible` 外框、多個地圖／表單／行程控制項焦點樣式，以及多處 `prefers-reduced-motion: reduce` 規則；樣式含 380、430、480、600、620、760 px 等響應式斷點。
 - 本輪沒有 v157 專案工作目錄或可用的互動式瀏覽器測試 helper，因此未將 320 CSS px 溢位、實際鍵盤順序、200% 瀏覽器縮放、文字對比率或 NVDA／VoiceOver 讀屏列為通過。上述項目仍須在 v157 正式站或最新工作目錄人工驗收；本機可用的讀屏工具也未確認。
